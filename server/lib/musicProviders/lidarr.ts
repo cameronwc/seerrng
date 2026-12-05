@@ -52,6 +52,9 @@ import { createSafeHttpRequestOptions } from '@server/utils/security';
 import axios from 'axios';
 
 const LIBRARY_CACHE_TTL_SECONDS = 60;
+// An expired library snapshot younger than this answers at once while a new
+// one is read; an older one waits for the new read.
+const LIBRARY_SNAPSHOT_MAX_STALE_MS = 10 * 60_000;
 const LOOKUP_CACHE_TTL_SECONDS = 600;
 const MAX_LOOKUP_RESULTS = 50;
 const MAX_ARTWORK_BYTES = 10 * 1024 * 1024;
@@ -213,8 +216,13 @@ class LidarrMusicApi extends LidarrAPI {
       : [];
   }
 
+  /**
+   * Every album in Lidarr, read past the shared cache: that cache copies what
+   * it returns, which for a full album list costs more than the request. The
+   * provider's library snapshot is the cache for this list.
+   */
   public async getLibraryAlbums(): Promise<LidarrAlbum[]> {
-    return this.getAlbums(LIBRARY_CACHE_TTL_SECONDS);
+    return this.getAlbums(0);
   }
 
   public async lookupArtists(term: string): Promise<LidarrLookupArtist[]> {
@@ -336,8 +344,9 @@ export class LidarrMusicProvider {
   // --- library ---------------------------------------------------------------
 
   private async loadLibrary(): Promise<LidarrLibrarySnapshot> {
+    // both past the shared cache (see getLibraryAlbums)
     const [artists, albums] = await Promise.all([
-      this.api.getArtists(),
+      this.api.getArtists(true),
       this.api.getLibraryAlbums(),
     ]);
     const artistNames = new Map(
@@ -360,25 +369,51 @@ export class LidarrMusicProvider {
     return { artists, albums, artistNames, owned, partial, ownedArtists };
   }
 
-  private async library(): Promise<LidarrLibrarySnapshot> {
-    const now = Date.now();
-    if (this.librarySnapshot && this.librarySnapshot.expiresAt > now) {
-      return this.librarySnapshot.value;
-    }
+  /** Reads a new snapshot; one read at a time, shared by every caller. */
+  private refreshLibrary(): Promise<LidarrLibrarySnapshot> {
     if (this.libraryLoad) return this.libraryLoad;
-
-    const load = this.loadLibrary();
+    const load: Promise<LidarrLibrarySnapshot> = this.loadLibrary()
+      .then((value) => {
+        // a Follow made while this read ran dropped it: its answer may be older
+        if (this.libraryLoad === load) {
+          this.librarySnapshot = {
+            value,
+            expiresAt: Date.now() + LIBRARY_CACHE_TTL_SECONDS * 1000,
+          };
+        }
+        return value;
+      })
+      .finally(() => {
+        if (this.libraryLoad === load) this.libraryLoad = undefined;
+      });
     this.libraryLoad = load;
-    try {
-      const value = await load;
-      this.librarySnapshot = {
-        value,
-        expiresAt: Date.now() + LIBRARY_CACHE_TTL_SECONDS * 1000,
-      };
-      return value;
-    } finally {
-      if (this.libraryLoad === load) this.libraryLoad = undefined;
+    return load;
+  }
+
+  private dropLibrarySnapshot(): void {
+    this.librarySnapshot = undefined;
+    this.libraryLoad = undefined;
+  }
+
+  /**
+   * The library as of the last minute. A snapshot that expired recently still
+   * answers at once while a new one is read, so no page waits for Lidarr's
+   * lists; an old one (nobody looked for a while) waits for the new read, and
+   * answers anyway when Lidarr cannot be read.
+   */
+  private async library(): Promise<LidarrLibrarySnapshot> {
+    const snapshot = this.librarySnapshot;
+    if (!snapshot) return this.refreshLibrary();
+    const expiredFor = Date.now() - snapshot.expiresAt;
+    if (expiredFor < 0) return snapshot.value;
+
+    const fresh = this.refreshLibrary();
+    if (expiredFor < LIBRARY_SNAPSHOT_MAX_STALE_MS) {
+      // never leave the background read's failure unhandled
+      fresh.catch(() => undefined);
+      return snapshot.value;
     }
+    return fresh.catch(() => snapshot.value);
   }
 
   private albumArtist(
@@ -661,7 +696,7 @@ export class LidarrMusicProvider {
         monitored: follow ? true : artist.monitored,
         monitorNewItems: follow ? 'all' : 'none',
       });
-      this.librarySnapshot = undefined;
+      this.dropLibrarySnapshot();
       return LidarrMusicProvider.followStatus(updated);
     }
     if (!follow) return { inLibrary: false, following: false };
@@ -682,7 +717,7 @@ export class LidarrMusicProvider {
       // unmonitored); nothing already out is fetched by following
       addOptions: { monitor: 'future', searchForMissingAlbums: false },
     });
-    this.librarySnapshot = undefined;
+    this.dropLibrarySnapshot();
     return LidarrMusicProvider.followStatus(added);
   }
 

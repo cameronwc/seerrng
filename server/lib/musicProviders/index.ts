@@ -69,7 +69,22 @@ export const getMusicProvider = ():
   }
   const lidarr = getDefaultLidarrServer(settings.lidarr);
   if (lidarr) {
-    return { kind: 'lidarr', provider: new LidarrMusicProvider(lidarr) };
+    return { kind: 'lidarr', provider: keptLidarrProvider(lidarr) };
   }
   return undefined;
+};
+
+// One Lidarr provider is kept between requests so its library snapshot is
+// reused: a new one per request re-read both full Lidarr lists from the
+// shared cache every time, and that cache copies what it returns (about 0.6 s
+// for a 9 MB album list, with every other request waiting). A change to the
+// server's settings builds a new one.
+let keptLidarr: { key: string; provider: LidarrMusicProvider } | undefined;
+
+const keptLidarrProvider = (settings: LidarrSettings): LidarrMusicProvider => {
+  const key = JSON.stringify(settings);
+  if (keptLidarr?.key !== key) {
+    keptLidarr = { key, provider: new LidarrMusicProvider(settings) };
+  }
+  return keptLidarr.provider;
 };

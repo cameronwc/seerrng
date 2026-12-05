@@ -60932,7 +60932,7 @@
       "callsites": [
         {
           "path": "server/lib/musicProviders/lidarr.ts",
-          "line": 670,
+          "line": 705,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Lidarr needs an artist id and a root folder to follow.'",
@@ -79048,7 +79048,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 634,
+      "line": 669,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      inLibrary: Boolean(artist),\n      // following = new releases are fetched as they come out\n      following: Boolean(\n        artist?.monitored && (artist.monitorNewItems ?? 'all') === 'all'\n      ),\n    }",
@@ -79057,7 +79057,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 647,
+      "line": 682,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "LidarrMusicProvider.followStatus(await this.findArtist(mbid, true))",
@@ -79066,7 +79066,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 710,
+      "line": 745,
       "kind": "authored-message-variable",
       "field": "reason",
       "expression": "[\n        text(record.errorMessage, 300),\n        ...(record.statusMessages ?? []).flatMap((message) =>\n          (message.messages ?? []).map((line) => text(line, 200))\n        ),\n      ]\n        .filter(Boolean)\n        .join('; ')",
@@ -79075,7 +79075,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 1164,
+      "line": 1199,
       "kind": "authored-message-field",
       "field": "because",
       "expression": "seed.artistName",

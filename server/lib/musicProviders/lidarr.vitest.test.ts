@@ -195,6 +195,112 @@ describe('LidarrMusicProvider', () => {
     expect([...groups.partial]).toEqual([PARTIAL]);
   });
 
+  // --- the library snapshot ---------------------------------------------------
+
+  const NEW_ALBUM = 'e1392450-e666-3926-a536-22c65f834436';
+  const withNewAlbum = (endpoint: string) =>
+    endpoint === '/album'
+      ? [
+          ...(library('/album') as unknown[]),
+          albumRecord(24, NEW_ALBUM, 'In Rainbows', 10, 10, '2026-05-01Z'),
+        ]
+      : library(endpoint);
+  const clock = (start = 1_800_000_000_000) => {
+    let now = start;
+    vi.spyOn(Date, 'now').mockImplementation(() => now);
+    return { advance: (ms: number) => (now += ms) };
+  };
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+  it('reads the two full lists without the shared cache, which copies what it returns', async () => {
+    const get = mockLidarr(library);
+    const provider = new LidarrMusicProvider(lidarrSettings());
+
+    await provider.getLibraryArtistReleaseGroups(ARTIST);
+
+    const ttlOf = (wanted: string) =>
+      get.mock.calls.find(([endpoint]) => endpoint === wanted)?.[2];
+    expect(ttlOf('/artist')).toBe(0);
+    expect(ttlOf('/album')).toBe(0);
+  });
+
+  it('answers from a snapshot that just expired at once, and reads a new one meanwhile', async () => {
+    const time = clock();
+    let routes: GetMock = library;
+    let release: () => void = () => undefined;
+    const gate: { held?: Promise<void> } = {};
+    vi.spyOn(
+      LidarrAPI.prototype as unknown as {
+        get: (endpoint: string) => Promise<unknown>;
+      },
+      'get'
+    ).mockImplementation(async (endpoint) => {
+      if (gate.held) await gate.held;
+      return routes(endpoint);
+    });
+    const provider = new LidarrMusicProvider(lidarrSettings());
+    await provider.getLibraryArtistReleaseGroups(ARTIST);
+
+    // Lidarr now has one more album, and is slow to say so
+    time.advance(61_000);
+    routes = withNewAlbum;
+    gate.held = new Promise<void>((resolve) => (release = resolve));
+    const during = await provider.getLibraryArtistReleaseGroups(ARTIST);
+    expect(during.owned.has(ALBUM)).toBe(true);
+    expect(during.owned.has(NEW_ALBUM)).toBe(false);
+
+    release();
+    await settle();
+    const after = await provider.getLibraryArtistReleaseGroups(ARTIST);
+    expect(after.owned.has(NEW_ALBUM)).toBe(true);
+  });
+
+  it('waits for a new read when the snapshot is more than ten minutes old', async () => {
+    const time = clock();
+    let routes: GetMock = library;
+    mockLidarr((endpoint) => routes(endpoint));
+    const provider = new LidarrMusicProvider(lidarrSettings());
+    await provider.getLibraryArtistReleaseGroups(ARTIST);
+
+    time.advance(11 * 60_000);
+    routes = withNewAlbum;
+    const groups = await provider.getLibraryArtistReleaseGroups(ARTIST);
+
+    expect(groups.owned.has(NEW_ALBUM)).toBe(true);
+  });
+
+  it('keeps answering from the last snapshot while Lidarr cannot be read', async () => {
+    const time = clock();
+    let fail = false;
+    mockLidarr((endpoint) => {
+      if (fail) throw new Error('Lidarr is down');
+      return library(endpoint);
+    });
+    const provider = new LidarrMusicProvider(lidarrSettings());
+    await provider.getLibraryArtistReleaseGroups(ARTIST);
+    fail = true;
+
+    time.advance(61_000);
+    const soon = await provider.getLibraryArtistReleaseGroups(ARTIST);
+    await settle();
+    time.advance(11 * 60_000);
+    const later = await provider.getLibraryArtistReleaseGroups(ARTIST);
+
+    expect(soon.owned.has(ALBUM)).toBe(true);
+    expect(later.owned.has(ALBUM)).toBe(true);
+  });
+
+  it('fails when Lidarr cannot be read and there is no snapshot yet', async () => {
+    mockLidarr(() => {
+      throw new Error('Lidarr is down');
+    });
+    const provider = new LidarrMusicProvider(lidarrSettings());
+
+    await expect(
+      provider.getLibraryArtistReleaseGroups(ARTIST)
+    ).rejects.toThrow();
+  });
+
   it('loads the full library once for concurrent reads on one provider', async () => {
     const get = mockLidarr(library);
     const provider = new LidarrMusicProvider(lidarrSettings());
@@ -567,5 +673,50 @@ describe('getMusicProvider', () => {
       lidarr: [],
     } as unknown as ReturnType<typeof getSettings>);
     expect(getMusicProvider()).toBeUndefined();
+  });
+
+  const albumListReads = (get: ReturnType<typeof mockLidarr>) =>
+    get.mock.calls.filter(([endpoint]) => endpoint === '/album').length;
+  // the spy outlives a test: count only this test's reads
+  const mockLidarrLibrary = () => {
+    const get = mockLidarr(library);
+    get.mockClear();
+    return get;
+  };
+
+  it('keeps the Lidarr provider between requests, so its library snapshot is reused', async () => {
+    vi.mocked(getSettings).mockReturnValue({
+      aurral: [],
+      lidarr: [lidarrSettings({ id: 41 })],
+    } as unknown as ReturnType<typeof getSettings>);
+    const get = mockLidarrLibrary();
+
+    // two requests, each asking for the provider as a route does
+    const first =
+      await getMusicProvider()?.provider.getLibraryArtistReleaseGroups(ARTIST);
+    const second =
+      await getMusicProvider()?.provider.getLibraryArtistReleaseGroups(ARTIST);
+
+    expect(first?.owned.has(ALBUM)).toBe(true);
+    expect(second?.owned.has(ALBUM)).toBe(true);
+    expect(albumListReads(get)).toBe(1);
+  });
+
+  it('builds a new Lidarr provider when the server settings change', async () => {
+    const settings = vi.mocked(getSettings);
+    settings.mockReturnValue({
+      aurral: [],
+      lidarr: [lidarrSettings({ id: 42, apiKey: 'old-key' })],
+    } as unknown as ReturnType<typeof getSettings>);
+    const get = mockLidarrLibrary();
+    await getMusicProvider()?.provider.getLibraryArtistReleaseGroups(ARTIST);
+
+    settings.mockReturnValue({
+      aurral: [],
+      lidarr: [lidarrSettings({ id: 42, apiKey: 'new-key' })],
+    } as unknown as ReturnType<typeof getSettings>);
+    await getMusicProvider()?.provider.getLibraryArtistReleaseGroups(ARTIST);
+
+    expect(albumListReads(get)).toBe(2);
   });
 });
