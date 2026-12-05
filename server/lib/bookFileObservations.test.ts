@@ -261,3 +261,48 @@ test('a library larger than one query batch still bridges rows by service link a
   // a row with nothing to bridge is returned as it was
   assert.equal(projected.get(listed[1].id), listed[1]);
 });
+
+test('matching a large owned library gives other requests a turn between database batches', async () => {
+  const count = 620;
+  const listed = await getRepository(Media).save(
+    Array.from(
+      { length: count },
+      (_, n) =>
+        new Media({
+          tmdbId: 0,
+          mediaType: MediaType.BOOK,
+          status: MediaStatus.AVAILABLE,
+          audiobookServiceId: 0,
+          audiobookExternalServiceId: 20_000 + n,
+          availableAudiobookServiceIds: [0],
+        })
+    )
+  );
+  const ids = listed.map((_, n) => makeBookshelfBookId(0, `hc:turn-${n}`));
+  await getRepository(MediaIdentifier).save(
+    listed.map(
+      (media, n) =>
+        new MediaIdentifier({
+          media,
+          provider: MediaIdentifierProvider.BOOKSHELF,
+          value: ids[n],
+        })
+    )
+  );
+
+  // Stands in for another request: it only runs when the event loop gets a
+  // turn. The database driver is synchronous, so without a pause between
+  // batches the whole match is one block and this never runs.
+  let turns = 0;
+  let matching = true;
+  const otherRequest = () => {
+    turns += 1;
+    if (matching) setImmediate(otherRequest);
+  };
+  setImmediate(otherRequest);
+  const matched = await findBookMediaForBookResults(ids.map((id) => ({ id })));
+  matching = false;
+
+  assert.equal(matched.size, count);
+  assert.ok(turns >= 4, `other requests got ${turns} turns`);
+});

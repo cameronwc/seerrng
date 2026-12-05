@@ -5,6 +5,7 @@ import MediaIdentifier, {
   MediaIdentifierProvider,
 } from '@server/entity/MediaIdentifier';
 import { hasBookFileEvidence } from '@server/lib/bookAvailability';
+import { yieldToEventLoop } from '@server/lib/eventLoop';
 import { In } from 'typeorm';
 
 // Older scans can leave a catalog identity and its file observation on different
@@ -23,7 +24,8 @@ const keys = (media: Media): string[] => [
     : []),
 ];
 
-const QUERY_BATCH_SIZE = 500;
+// small enough that one batch is a short pause for everyone else
+const QUERY_BATCH_SIZE = 200;
 const batches = <T>(values: T[]): T[][] =>
   Array.from({ length: Math.ceil(values.length / QUERY_BATCH_SIZE) }, (_, i) =>
     values.slice(i * QUERY_BATCH_SIZE, (i + 1) * QUERY_BATCH_SIZE)
@@ -69,6 +71,8 @@ export async function projectBookFileObservations(
       for (const identifier of identifiers)
         if (identifier.value)
           foreignIds.get(Number(identifier.mediaId))?.push(identifier.value);
+      // the driver is synchronous: let waiting requests run between batches
+      await yieldToEventLoop();
     }
     const pending = [
       ...new Set([...found.values()].flatMap(scopedKeys)),
@@ -103,7 +107,7 @@ export async function projectBookFileObservations(
     const matches: Media[] = [];
     for (const [group, externals] of links) {
       const { format, where } = serviceWhere(group);
-      for (const batch of batches(externals))
+      for (const batch of batches(externals)) {
         matches.push(
           ...(await getRepository(Media).find({
             where: {
@@ -115,6 +119,8 @@ export async function projectBookFileObservations(
             },
           }))
         );
+        await yieldToEventLoop();
+      }
     }
     for (const [group, values] of foreign) {
       const { where } = serviceWhere(group);
@@ -137,6 +143,7 @@ export async function projectBookFileObservations(
               where: { id: In(ids), mediaType: MediaType.BOOK, ...where },
             }))
           );
+        await yieldToEventLoop();
       }
     }
     for (const match of matches)

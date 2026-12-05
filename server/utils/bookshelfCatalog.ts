@@ -4,6 +4,7 @@ import ReadarrAPI, {
 import type Media from '@server/entity/Media';
 import { normalizeBookLanguage } from '@server/lib/bookLanguagePolicy';
 import { withBookLookupBudget } from '@server/lib/bookLookupBudget';
+import { yieldToEventLoop } from '@server/lib/eventLoop';
 import { normalizeValidIsbn } from '@server/lib/isbn';
 import type { ReadarrSettings } from '@server/lib/settings';
 import { timeStep } from '@server/lib/stepTiming';
@@ -782,14 +783,22 @@ export const getBookshelfBookLibrary = async (
       return timeStep(
         'bookLibrary',
         'mapBooks',
-        () =>
-          books
-            .filter((book) => book.foreignBookId)
-            .map((book) =>
-              mapBookshelfBook(book, server.id, server, {
-                libraryRecord: true,
-              })
-            ),
+        async () => {
+          // a few hundred at a time, with a pause: mapping a whole library
+          // in one go holds every other request for its duration
+          const mapped: BookResult[] = [];
+          for (let offset = 0; offset < books.length; offset += 500) {
+            for (const book of books.slice(offset, offset + 500))
+              if (book.foreignBookId)
+                mapped.push(
+                  mapBookshelfBook(book, server.id, server, {
+                    libraryRecord: true,
+                  })
+                );
+            await yieldToEventLoop();
+          }
+          return mapped;
+        },
         { books: books.length }
       );
     })

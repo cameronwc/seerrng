@@ -11,6 +11,7 @@ import MediaIdentifier, {
 import type { User } from '@server/entity/User';
 import { projectBookFileObservations } from '@server/lib/bookFileObservations';
 import { expandBookshelfBookIds } from '@server/lib/bookshelfIdentity';
+import { yieldToEventLoop } from '@server/lib/eventLoop';
 import {
   isValidOpenLibraryResourceId,
   normalizeOpenLibraryEditionId,
@@ -46,7 +47,11 @@ const mapQueryBatches = async <T, R>(
   query: (batch: T[]) => Promise<R[]>
 ): Promise<R[][]> => {
   const results: R[][] = [];
-  for (const batch of batches) results.push(await query(batch));
+  for (const batch of batches) {
+    results.push(await query(batch));
+    // the driver is synchronous: let waiting requests run between batches
+    await yieldToEventLoop();
+  }
   return results;
 };
 const MAX_ISBN_INPUT_LENGTH = 32;
@@ -242,8 +247,10 @@ const findBookMediaByIdentifiers = async (
     'bookMatch',
     'hydrate',
     async () => {
-      for (const batch of chunk(media))
+      for (const batch of chunk(media)) {
         await hydrateMediaSummaryRelations(batch, user);
+        await yieldToEventLoop();
+      }
     },
     { media: media.length }
   );
