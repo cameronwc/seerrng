@@ -1,5 +1,9 @@
 import type { AxiosAdapter } from 'axios';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { join } from 'node:path';
 import { afterEach, describe, it, mock } from 'node:test';
 
 import MusicBrainz, {
@@ -202,6 +206,97 @@ describe('MusicBrainz endpoint configuration', () => {
     assert.deepStrictEqual(
       resolveMusicBrainzEndpointConfig({ MUSICBRAINZ_BASE_URL: '   ' }),
       PUBLIC
+    );
+  });
+});
+
+describe('MusicBrainz client with a configured endpoint', () => {
+  const ENV_KEYS = [
+    'MUSICBRAINZ_BASE_URL',
+    'MUSICBRAINZ_MAX_REQUESTS_PER_SECOND',
+  ] as const;
+  const saved: Record<string, string | undefined> = {};
+  const setEnv = (values: Partial<Record<(typeof ENV_KEYS)[number], string>>) => {
+    for (const key of ENV_KEYS) {
+      saved[key] = process.env[key];
+      if (values[key] === undefined) delete process.env[key];
+      else process.env[key] = values[key];
+    }
+  };
+  afterEach(() => {
+    for (const key of ENV_KEYS) {
+      if (saved[key] === undefined) delete process.env[key];
+      else process.env[key] = saved[key];
+    }
+  });
+
+  const startMirror = async () => {
+    const paths: string[] = [];
+    const started: number[] = [];
+    const server = createServer((request, response) => {
+      paths.push(request.url ?? '');
+      started.push(Date.now());
+      response.setHeader('Content-Type', 'application/json');
+      response.end(JSON.stringify({ artists: [] }));
+    });
+    // Listen and connect by name: the private-address guard works at name
+    // resolution, so an address literal would not exercise it.
+    await new Promise<void>((resolve) => server.listen(0, 'localhost', resolve));
+    const { port } = server.address() as AddressInfo;
+    return {
+      paths,
+      started,
+      origin: `http://localhost:${port}`,
+      close: () =>
+        new Promise<void>((resolve) => {
+          server.closeAllConnections();
+          server.close(() => resolve());
+        }),
+    };
+  };
+
+  it('sends requests to a mirror on a private address', async () => {
+    const mirror = await startMirror();
+    try {
+      setEnv({ MUSICBRAINZ_BASE_URL: `${mirror.origin}/ws/2` });
+      const client = new TestableMusicBrainz();
+
+      assert.deepStrictEqual(await client.requestForTest('/artist'), {
+        artists: [],
+      });
+      assert.deepStrictEqual(mirror.paths, ['/ws/2/artist']);
+    } finally {
+      await mirror.close();
+    }
+  });
+
+  it('does not hold a mirror to one request per second', async () => {
+    const mirror = await startMirror();
+    try {
+      setEnv({ MUSICBRAINZ_BASE_URL: mirror.origin });
+      const first = new TestableMusicBrainz();
+      const second = new TestableMusicBrainz();
+
+      await Promise.all([
+        first.requestForTest('/artist'),
+        second.requestForTest('/release'),
+      ]);
+
+      assert.equal(mirror.started.length, 2);
+      assert.ok(Math.abs(mirror.started[1]! - mirror.started[0]!) < 300);
+    } finally {
+      await mirror.close();
+    }
+  });
+
+  it('keeps the Wikipedia extract on the public site', () => {
+    const source = readFileSync(
+      join(__dirname, 'index.ts'),
+      'utf8'
+    );
+    assert.equal(
+      source.split('https://musicbrainz.org/artist/').length - 1,
+      1
     );
   });
 });

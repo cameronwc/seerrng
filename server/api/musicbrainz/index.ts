@@ -6,6 +6,7 @@ import {
   isValidMusicBrainzResourceId,
   normalizeMusicBrainzId,
 } from '@server/lib/externalIds';
+import logger from '@server/logger';
 import { createSafeHttpRequestOptions } from '@server/utils/security';
 import axios from 'axios';
 import DOMPurify from 'dompurify';
@@ -573,8 +574,9 @@ class MusicBrainz extends ExternalAPI {
     throw new Error('Artist catalogue exceeds its limit');
   }
   constructor() {
+    const endpoint = resolveMusicBrainzEndpointConfig();
     super(
-      'https://musicbrainz.org/ws/2',
+      endpoint.baseUrl,
       {},
       {
         headers: {
@@ -583,15 +585,17 @@ class MusicBrainz extends ExternalAPI {
           Accept: 'application/json',
         },
         nodeCache: cacheManager.getCache('musicbrainz').data,
+        allowPrivateAddresses: endpoint.allowPrivateAddresses,
         // MusicBrainz applies its public API budget per source IP. A limiter
         // on each client instance lets parallel scans and user requests
         // exceed that budget, so coordinate every instance in this process.
-        sharedRateLimit: {
-          key: 'musicbrainz:public-api',
-          limits: [{ maxRequests: 1, perMilliseconds: 1000 }],
-        },
+        // A self-hosted mirror gets its own, configurable budget.
+        sharedRateLimit: endpoint.sharedRateLimit,
       }
     );
+    if (endpoint.warning) {
+      logger.warn(endpoint.warning, { label: 'MusicBrainz' });
+    }
   }
 
   /** Verify the live search endpoint without trusting or populating cached data. */
