@@ -25,6 +25,7 @@ import {
   type MusicReadOptions,
 } from '@server/lib/musicReadCache';
 import { getSettings, type ReadarrSettings } from '@server/lib/settings';
+import { timeStep } from '@server/lib/stepTiming';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
 import logger from '@server/logger';
 import {
@@ -138,12 +139,15 @@ const listOwnedBooks = async (
   format: 'ebook' | 'audiobook',
   user: Express.Request['user']
 ) => {
-  const books = await getBookshelfBookLibrary(
-    getSettings().readarr,
-    format,
-    true
+  const books = await timeStep('bookLibrary', 'readLibrary', () =>
+    getBookshelfBookLibrary(getSettings().readarr, format, true)
   );
-  const media = await findBookMediaForBookResults(books, user);
+  const media = await timeStep(
+    'bookLibrary',
+    'matchMedia',
+    () => findBookMediaForBookResults(books, user),
+    { books: books.length }
+  );
   // Several catalog records (editions, aliases, duplicate media rows) can
   // resolve to one owned manager record; list it once per format (#625).
   const listed = new Set<string>();

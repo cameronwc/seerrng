@@ -6,6 +6,7 @@ import { normalizeBookLanguage } from '@server/lib/bookLanguagePolicy';
 import { withBookLookupBudget } from '@server/lib/bookLookupBudget';
 import { normalizeValidIsbn } from '@server/lib/isbn';
 import type { ReadarrSettings } from '@server/lib/settings';
+import { timeStep } from '@server/lib/stepTiming';
 import logger from '@server/logger';
 import type {
   AuthorDetails,
@@ -774,13 +775,24 @@ export const getBookshelfBookLibrary = async (
   if (!audiobookServers.length) return [];
 
   const responses = await Promise.allSettled(
-    audiobookServers.map(async (server) =>
-      (await getApi(server).getBooks())
-        .filter((book) => book.foreignBookId)
-        .map((book) =>
-          mapBookshelfBook(book, server.id, server, { libraryRecord: true })
-        )
-    )
+    audiobookServers.map(async (server) => {
+      const books = await timeStep('bookLibrary', 'getBooks', () =>
+        getApi(server).getBooks()
+      );
+      return timeStep(
+        'bookLibrary',
+        'mapBooks',
+        () =>
+          books
+            .filter((book) => book.foreignBookId)
+            .map((book) =>
+              mapBookshelfBook(book, server.id, server, {
+                libraryRecord: true,
+              })
+            ),
+        { books: books.length }
+      );
+    })
   );
   if (
     responses.every((response) => response.status === 'rejected') ||

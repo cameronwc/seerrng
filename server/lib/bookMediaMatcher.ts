@@ -19,6 +19,7 @@ import {
 import { normalizeValidIsbn } from '@server/lib/isbn';
 import { restrictMediaOperationalIdentifiersForUser } from '@server/lib/mediaResponse';
 import { hydrateMediaSummaryRelations } from '@server/lib/mediaSummaryHydration';
+import { timeStep } from '@server/lib/stepTiming';
 import { parseBookshelfBookId } from '@server/utils/bookshelfCatalog';
 import { Brackets, In } from 'typeorm';
 
@@ -158,41 +159,47 @@ const findBookMediaByIdentifiers = async (
   // multiplies all of those relation counts into one potentially enormous
   // intermediate result set.
   const identifiers = (
-    await mapQueryBatches(chunk(uniqueLookups), (batch) => {
-      const groupedLookups = batch.reduce((acc, lookup) => {
-        const values = acc.get(lookup.provider) ?? [];
-        values.push(lookup.value);
-        acc.set(lookup.provider, values);
-        return acc;
-      }, new Map<MediaIdentifierProvider, string[]>());
+    await timeStep(
+      'bookMatch',
+      'identifierQuery',
+      () =>
+        mapQueryBatches(chunk(uniqueLookups), (batch) => {
+          const groupedLookups = batch.reduce((acc, lookup) => {
+            const values = acc.get(lookup.provider) ?? [];
+            values.push(lookup.value);
+            acc.set(lookup.provider, values);
+            return acc;
+          }, new Map<MediaIdentifierProvider, string[]>());
 
-      return getRepository(MediaIdentifier)
-        .createQueryBuilder('identifier')
-        .innerJoin('identifier.media', 'media')
-        .select('identifier.provider', 'provider')
-        .addSelect('identifier.value', 'value')
-        .addSelect('media.id', 'mediaId')
-        .where(
-          new Brackets((query) => {
-            [...groupedLookups.entries()].forEach(
-              ([provider, values], index) => {
-                query.orWhere(
-                  `(identifier.provider = :provider${index} AND identifier.value IN (:...values${index}))`,
-                  {
-                    [`provider${index}`]: provider,
-                    [`values${index}`]: values,
+          return getRepository(MediaIdentifier)
+            .createQueryBuilder('identifier')
+            .innerJoin('identifier.media', 'media')
+            .select('identifier.provider', 'provider')
+            .addSelect('identifier.value', 'value')
+            .addSelect('media.id', 'mediaId')
+            .where(
+              new Brackets((query) => {
+                [...groupedLookups.entries()].forEach(
+                  ([provider, values], index) => {
+                    query.orWhere(
+                      `(identifier.provider = :provider${index} AND identifier.value IN (:...values${index}))`,
+                      {
+                        [`provider${index}`]: provider,
+                        [`values${index}`]: values,
+                      }
+                    );
                   }
                 );
-              }
-            );
-          })
-        )
-        .getRawMany<{
-          provider: MediaIdentifierProvider;
-          value: string;
-          mediaId: number | string;
-        }>();
-    })
+              })
+            )
+            .getRawMany<{
+              provider: MediaIdentifierProvider;
+              value: string;
+              mediaId: number | string;
+            }>();
+        }),
+      { lookups: uniqueLookups.length }
+    )
   ).flat();
 
   const mediaIds = [
@@ -203,31 +210,46 @@ const findBookMediaByIdentifiers = async (
     ),
   ];
   const media = (
-    await mapQueryBatches(chunk(mediaIds), (ids) =>
-      getRepository(Media).find({
-        where: { id: In(ids), mediaType: MediaType.BOOK },
-        relations: {
-          ...(options.includeIssues
-            ? {
-                issues: {
-                  createdBy: true,
-                  modifiedBy: true,
-                  comments: {
-                    user: true,
-                  },
-                },
-              }
-            : {}),
-        },
-        // Separate relation queries prevent issues and comments from forming a
-        // cartesian product for the same media row.
-        relationLoadStrategy: 'query',
-      })
+    await timeStep(
+      'bookMatch',
+      'mediaQuery',
+      () =>
+        mapQueryBatches(chunk(mediaIds), (ids) =>
+          getRepository(Media).find({
+            where: { id: In(ids), mediaType: MediaType.BOOK },
+            relations: {
+              ...(options.includeIssues
+                ? {
+                    issues: {
+                      createdBy: true,
+                      modifiedBy: true,
+                      comments: {
+                        user: true,
+                      },
+                    },
+                  }
+                : {}),
+            },
+            // Separate relation queries prevent issues and comments from forming a
+            // cartesian product for the same media row.
+            relationLoadStrategy: 'query',
+          })
+        ),
+      { media: mediaIds.length }
     )
   ).flat();
-  for (const batch of chunk(media))
-    await hydrateMediaSummaryRelations(batch, user);
-  const mediaById = await projectBookFileObservations(media);
+  await timeStep(
+    'bookMatch',
+    'hydrate',
+    async () => {
+      for (const batch of chunk(media))
+        await hydrateMediaSummaryRelations(batch, user);
+    },
+    { media: media.length }
+  );
+  const mediaById = await timeStep('bookMatch', 'projectFiles', () =>
+    projectBookFileObservations(media)
+  );
   // File-observation projection can graft manager-only identifiers from a
   // linked row. Download statuses were already tokenized during hydration.
   for (const projectedMedia of mediaById.values())
@@ -351,11 +373,13 @@ export const findBookMediaForBookResults = async (
   );
   // A ChaptarrNG work can be stored under its bare or its qualified catalog
   // id (rows minted before library ids were qualified); match either.
-  const aliasesByBookId = await expandBookshelfBookIds(
-    lookups.flatMap((lookup) =>
-      lookup.provider === MediaIdentifierProvider.BOOKSHELF
-        ? [lookup.value]
-        : []
+  const aliasesByBookId = await timeStep('bookMatch', 'expandIds', () =>
+    expandBookshelfBookIds(
+      lookups.flatMap((lookup) =>
+        lookup.provider === MediaIdentifierProvider.BOOKSHELF
+          ? [lookup.value]
+          : []
+      )
     )
   );
   const aliasLookups = [...aliasesByBookId.values()].flatMap((aliases) =>
