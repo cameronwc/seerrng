@@ -39410,7 +39410,7 @@
       "callsites": [
         {
           "path": "server/lib/cache.ts",
-          "line": 151,
+          "line": 202,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Cache stale age must be a non-negative integer.'",
@@ -51974,7 +51974,7 @@
       "callsites": [
         {
           "path": "server/lib/cache.ts",
-          "line": 159,
+          "line": 210,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Cache byte limit must be a positive integer.'",
@@ -60894,7 +60894,7 @@
       "callsites": [
         {
           "path": "server/lib/cache.ts",
-          "line": 156,
+          "line": 207,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Cache key limit must be a positive integer.'",

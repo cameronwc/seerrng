@@ -84,6 +84,111 @@ describe('Cache', () => {
   });
 });
 
+describe('Cache value copies', () => {
+  const newCache = () =>
+    new Cache('lidarr', 'Test cache', {
+      checkPeriod: 0,
+      maxBytes: 512 * 1024 * 1024,
+    });
+
+  it('reads a large list in time that grows with its size, not its square', () => {
+    // 60,000 records of two objects each: the cache library's own copy takes
+    // several seconds here and holds every request meanwhile
+    const cache = newCache();
+    const list = Array.from({ length: 60_000 }, (_, id) => ({
+      id,
+      title: `Album ${id}`,
+      statistics: { trackCount: 11, trackFileCount: id % 12 },
+    }));
+    cache.data.set('albums', list);
+
+    const startedAt = Date.now();
+    const read = cache.data.get<typeof list>('albums');
+    const tookMs = Date.now() - startedAt;
+
+    assert.strictEqual(read?.length, 60_000);
+    assert.deepStrictEqual(read?.[59_999], list[59_999]);
+    assert.ok(tookMs < 1_000, `reading the list took ${tookMs} ms`);
+  });
+
+  it('keeps cached values isolated from changes to what was stored or read', () => {
+    const cache = newCache();
+    const stored = { names: ['a'], nested: { count: 1 } };
+    cache.data.set('key', stored);
+    stored.names.push('changed after set');
+    stored.nested.count = 99;
+
+    const first = cache.data.get<typeof stored>('key');
+    assert.deepStrictEqual(first, { names: ['a'], nested: { count: 1 } });
+    first?.names.push('changed after get');
+
+    assert.deepStrictEqual(cache.data.get('key'), {
+      names: ['a'],
+      nested: { count: 1 },
+    });
+  });
+
+  it('keeps dates, maps, sets, buffers and class instances what they are', () => {
+    class Point {
+      constructor(
+        public x: number,
+        public y: number
+      ) {}
+      public sum() {
+        return this.x + this.y;
+      }
+    }
+    const cache = newCache();
+    cache.data.set('key', {
+      at: new Date('2026-12-05T00:00:00Z'),
+      map: new Map([['a', { n: 1 }]]),
+      set: new Set([1, 2]),
+      bytes: Buffer.from('abc'),
+      point: new Point(2, 3),
+      nothing: null,
+      missing: undefined,
+    });
+
+    const read = cache.data.get<{
+      at: Date;
+      map: Map<string, { n: number }>;
+      set: Set<number>;
+      bytes: Buffer;
+      point: Point;
+      nothing: null;
+    }>('key');
+
+    assert.ok(read?.at instanceof Date);
+    assert.strictEqual(read.at.toISOString(), '2026-12-05T00:00:00.000Z');
+    assert.deepStrictEqual(read.map.get('a'), { n: 1 });
+    assert.ok(read.set.has(2));
+    assert.ok(Buffer.isBuffer(read.bytes));
+    assert.strictEqual(read.bytes.toString(), 'abc');
+    assert.ok(read.point instanceof Point);
+    assert.strictEqual(read.point.sum(), 5);
+    assert.strictEqual(read.nothing, null);
+  });
+
+  it('still does not keep values that cannot be measured, such as functions', () => {
+    const cache = newCache();
+    cache.data.set('fn', { run: () => 'ran' });
+
+    assert.strictEqual(cache.data.get('fn'), undefined);
+  });
+
+  it('copies a value that refers to itself', () => {
+    const cache = newCache();
+    const loop: { name: string; self?: unknown } = { name: 'loop' };
+    loop.self = loop;
+    cache.data.set('loop', loop);
+
+    const read = cache.data.get<typeof loop>('loop');
+    assert.strictEqual(read?.name, 'loop');
+    assert.notStrictEqual(read, loop);
+    assert.strictEqual(read?.self, read);
+  });
+});
+
 describe('Cache stale copies', () => {
   const later = (ms: number) => {
     const now = Date.now();

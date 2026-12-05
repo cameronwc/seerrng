@@ -1,4 +1,4 @@
-import { cloneDeep } from 'lodash';
+import { cloneDeepWith } from 'lodash';
 import NodeCache from 'node-cache';
 import { serialize } from 'node:v8';
 
@@ -77,6 +77,57 @@ export interface CacheStore {
   getStats(): CacheStats;
   flushAll(): void;
 }
+
+// Deeper than any provider answer; a value that nests further (or refers to
+// itself) takes the general copy below.
+const MAX_PLAIN_COPY_DEPTH = 200;
+const NOT_PLAIN = Symbol('not plain data');
+
+const copyPlain = (value: unknown, depth: number): unknown => {
+  if (value === null || typeof value !== 'object') {
+    if (typeof value === 'function' || typeof value === 'symbol')
+      throw NOT_PLAIN;
+    return value;
+  }
+  if (depth > MAX_PLAIN_COPY_DEPTH) throw NOT_PLAIN;
+  if (Array.isArray(value)) {
+    const copy = new Array<unknown>(value.length);
+    for (let index = 0; index < value.length; index += 1)
+      copy[index] = copyPlain(value[index], depth + 1);
+    return copy;
+  }
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) throw NOT_PLAIN;
+  const copy: Record<string, unknown> =
+    prototype === null ? Object.create(null) : {};
+  for (const key of Object.keys(value))
+    copy[key] = copyPlain((value as Record<string, unknown>)[key], depth + 1);
+  return copy;
+};
+
+/**
+ * A deep copy of a cached value, in time proportional to its size.
+ *
+ * node-cache copies every value it stores and returns, and its copy looks
+ * each object up in a list of all objects seen so far: the time grows with
+ * the square of the object count (about 0.6 s for a 9 MB list, 8 s for 36 MB),
+ * all of it with the process unable to serve anything else. Provider answers
+ * are plain JSON data, copied here directly; anything else (dates, maps,
+ * class instances, values that refer to themselves) takes lodash's general
+ * copy, with functions and promises handed back as they are.
+ */
+export const copyCacheValue = <T>(value: T): T => {
+  try {
+    return copyPlain(value, 0) as T;
+  } catch (error) {
+    if (error !== NOT_PLAIN && !(error instanceof RangeError)) throw error;
+    return cloneDeepWith(value, (inner: unknown) =>
+      typeof inner === 'function' || inner instanceof Promise
+        ? inner
+        : undefined
+    ) as T;
+  }
+};
 
 export const estimateCacheEntryBytes = (key: string, value: unknown): number =>
   Buffer.byteLength(key, 'utf8') + serialize(value).byteLength;
@@ -161,7 +212,38 @@ export class Cache {
     this.data = new NodeCache({
       stdTTL: options.stdTtl ?? DEFAULT_TTL,
       checkperiod: options.checkPeriod ?? DEFAULT_CHECK_PERIOD,
+      // its own copy is quadratic (see copyCacheValue); values are still
+      // copied on the way in and out, by the wrappers below
+      useClones: false,
     });
+    const store = this.data;
+    const getStored = store.get.bind(store);
+    store.get = <T>(key: NodeCache.Key): T | undefined => {
+      const value = getStored<T>(key);
+      return value === undefined ? undefined : copyCacheValue(value);
+    };
+    const setStored = store.set.bind(store);
+    store.set = <T>(
+      key: NodeCache.Key,
+      value: T,
+      ttl?: number | string
+    ): boolean =>
+      ttl === undefined
+        ? setStored(key, copyCacheValue(value))
+        : setStored(key, copyCacheValue(value), ttl);
+    const takeStored = store.take.bind(store);
+    store.take = <T>(key: NodeCache.Key): T | undefined => {
+      const value = takeStored<T>(key);
+      return value === undefined ? undefined : copyCacheValue(value);
+    };
+    const getManyStored = store.mget.bind(store);
+    store.mget = <T>(keys: NodeCache.Key[]): { [key: string]: T } =>
+      copyCacheValue(getManyStored<T>(keys));
+    const setManyStored = store.mset.bind(store);
+    store.mset = <T>(entries: NodeCache.ValueSetItem<T>[]): boolean =>
+      setManyStored(
+        entries.map((entry) => ({ ...entry, val: copyCacheValue(entry.val) }))
+      );
     // Explicit deletion must invalidate stale-only keys too: node-cache emits
     // no del event when a key has already expired.
     const deleteFresh = this.data.del.bind(this.data);
@@ -269,7 +351,7 @@ export class Cache {
       this.dropStale(key);
       return undefined;
     }
-    return cloneDeep(entry.value) as T;
+    return copyCacheValue(entry.value) as T;
   }
 
   /** Fresh and stale entries, for saving across a restart. */
