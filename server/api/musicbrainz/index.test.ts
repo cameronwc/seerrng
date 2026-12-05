@@ -1,4 +1,5 @@
 import type { AxiosAdapter } from 'axios';
+import axios from 'axios';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -32,6 +33,10 @@ class TestableMusicBrainz extends MusicBrainz {
 
   public requestForTest(endpoint: string) {
     return this.get(endpoint, undefined, 0);
+  }
+
+  public timeoutForTest() {
+    return this.axios.defaults.timeout;
   }
 }
 
@@ -135,7 +140,9 @@ describe('MusicBrainz endpoint configuration', () => {
     assert.deepStrictEqual(config.sharedRateLimit, {
       key: 'musicbrainz:custom:http://192.168.2.100:5800',
       limits: [{ maxRequests: 50, perMilliseconds: 1000 }],
+      maxPendingRequests: 64,
     });
+    assert.equal(config.timeoutMs, 5000);
     assert.equal(config.warning, undefined);
   });
 
@@ -168,6 +175,9 @@ describe('MusicBrainz endpoint configuration', () => {
       'https://musicbrainz.org/ws/2',
       'https://beta.musicbrainz.org/ws/2',
       'https://MusicBrainz.org',
+      'https://musicbrainz.org.',
+      'https://beta.musicbrainz.org.',
+      'https://musicbrainz.org..',
     ]) {
       const config = resolveMusicBrainzEndpointConfig({
         MUSICBRAINZ_BASE_URL: host,
@@ -342,6 +352,82 @@ describe('MusicBrainz client with a configured endpoint', () => {
     } finally {
       mock.restoreAll();
       await mirror.close();
+    }
+  });
+
+  it('queues a burst of requests to a mirror instead of rejecting them', async () => {
+    const mirror = await startMirror();
+    try {
+      setEnv({ MUSICBRAINZ_BASE_URL: mirror.origin });
+      const client = new TestableMusicBrainz();
+
+      const results = await Promise.allSettled(
+        Array.from({ length: 20 }, (_, index) =>
+          client.requestForTest(`/artist/${index}`)
+        )
+      );
+
+      assert.equal(
+        results.filter((result) => result.status === 'fulfilled').length,
+        20
+      );
+    } finally {
+      await mirror.close();
+    }
+  });
+
+  it('gives a mirror a shorter timeout than the public service', () => {
+    setEnv({ MUSICBRAINZ_BASE_URL: 'http://mb.lan:5800' });
+    assert.equal(new TestableMusicBrainz().timeoutForTest(), 5000);
+    setEnv({});
+    assert.equal(new TestableMusicBrainz().timeoutForTest(), 10000);
+  });
+
+  it('warns about an unusable address once, not on every construction', () => {
+    const warnings: string[] = [];
+    mock.method(logger, 'warn', (message: string) => {
+      warnings.push(message);
+      return logger;
+    });
+    try {
+      setEnv({ MUSICBRAINZ_BASE_URL: 'not a url' });
+      new MusicBrainz();
+      new MusicBrainz();
+      new MusicBrainz();
+      assert.equal(
+        warnings.filter((message) => message.includes('MUSICBRAINZ_BASE_URL'))
+          .length,
+        1
+      );
+    } finally {
+      mock.restoreAll();
+    }
+  });
+
+  it('paces Wikipedia extracts from the public site when a mirror is in use', async () => {
+    const started: number[] = [];
+    mock.method(axios, 'get', async () => {
+      started.push(Date.now());
+      return { data: {} };
+    });
+    try {
+      setEnv({ MUSICBRAINZ_BASE_URL: 'http://mb.lan:5800' });
+      const client = new MusicBrainz();
+      const artistMbid = 'a74b1b7f-71a5-4011-9441-d0b5e4122711';
+
+      const results = await Promise.all(
+        Array.from({ length: 4 }, () =>
+          client.getArtistWikipediaExtract({ artistMbid })
+        )
+      );
+
+      // One immediately, one a second later; the rest are skipped rather
+      // than queued, and the page renders without the extract.
+      assert.deepStrictEqual(results, [null, null, null, null]);
+      assert.equal(started.length, 2);
+      assert.ok(started[1]! - started[0]! >= 900);
+    } finally {
+      mock.restoreAll();
     }
   });
 

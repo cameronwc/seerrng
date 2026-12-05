@@ -403,6 +403,18 @@ export interface MusicBrainzReleaseTrack {
 const PUBLIC_MUSICBRAINZ_BASE_URL = 'https://musicbrainz.org/ws/2';
 const DEFAULT_CUSTOM_MUSICBRAINZ_REQUESTS_PER_SECOND = 50;
 const MAX_CUSTOM_MUSICBRAINZ_REQUESTS_PER_SECOND = 1000;
+// A mirror answers in milliseconds, so a stalled one should fail fast, and a
+// burst of page requests should queue for it rather than be rejected.
+const CUSTOM_MUSICBRAINZ_TIMEOUT_MS = 5000;
+const CUSTOM_MUSICBRAINZ_MAX_PENDING_REQUESTS = 64;
+// The Wikipedia extract always comes from the public site. Behind the public
+// API it is paced by the one-per-second budget of the requests around it;
+// with a mirror nothing paces it, so it gets its own spacing and is skipped
+// rather than queued when a slot is not free soon.
+const PUBLIC_WIKIPEDIA_EXTRACT_SPACING_MS = 1000;
+const PUBLIC_WIKIPEDIA_EXTRACT_MAX_WAIT_MS = 1500;
+let nextPublicWikipediaExtractAt = 0;
+const loggedMusicBrainzEndpointWarnings = new Set<string>();
 
 export interface MusicBrainzEndpointConfig {
   /** Always ends in `/ws/2`, with no trailing slash. */
@@ -413,7 +425,10 @@ export interface MusicBrainzEndpointConfig {
   sharedRateLimit: {
     key: string;
     limits: { maxRequests: number; perMilliseconds: number }[];
+    maxPendingRequests?: number;
   };
+  /** Request timeout for a mirror; the public service keeps the default. */
+  timeoutMs?: number;
   /** Set when `MUSICBRAINZ_BASE_URL` was rejected and the public service is used instead. */
   warning?: string;
 }
@@ -466,7 +481,8 @@ export const resolveMusicBrainzEndpointConfig = (
     );
   }
 
-  const hostname = url.hostname.toLowerCase();
+  // A trailing dot names the same host, so it must not pass as a mirror.
+  const hostname = url.hostname.toLowerCase().replace(/\.+$/, '');
   if (hostname === 'musicbrainz.org' || hostname.endsWith('.musicbrainz.org')) {
     return {
       ...publicMusicBrainzEndpointConfig(),
@@ -490,7 +506,9 @@ export const resolveMusicBrainzEndpointConfig = (
     sharedRateLimit: {
       key: `musicbrainz:custom:${url.origin}`,
       limits: [{ maxRequests, perMilliseconds: 1000 }],
+      maxPendingRequests: CUSTOM_MUSICBRAINZ_MAX_PENDING_REQUESTS,
     },
+    timeoutMs: CUSTOM_MUSICBRAINZ_TIMEOUT_MS,
   };
 };
 
@@ -625,6 +643,8 @@ class MusicBrainz extends ExternalAPI {
     }
     throw new Error('Artist catalogue exceeds its limit');
   }
+  private readonly usesMirror: boolean;
+
   constructor() {
     const endpoint = resolveMusicBrainzEndpointConfig();
     super(
@@ -638,6 +658,7 @@ class MusicBrainz extends ExternalAPI {
         },
         nodeCache: cacheManager.getCache('musicbrainz').data,
         allowPrivateAddresses: endpoint.allowPrivateAddresses,
+        timeout: endpoint.timeoutMs,
         // MusicBrainz applies its public API budget per source IP. A limiter
         // on each client instance lets parallel scans and user requests
         // exceed that budget, so coordinate every instance in this process.
@@ -645,7 +666,13 @@ class MusicBrainz extends ExternalAPI {
         sharedRateLimit: endpoint.sharedRateLimit,
       }
     );
-    if (endpoint.warning) {
+    this.usesMirror = !endpoint.isPublicService;
+    // Clients are constructed per request, so say this once per process.
+    if (
+      endpoint.warning &&
+      !loggedMusicBrainzEndpointWarnings.has(endpoint.warning)
+    ) {
+      loggedMusicBrainzEndpointWarnings.add(endpoint.warning);
       logger.warn(endpoint.warning, { label: 'MusicBrainz' });
     }
     if (process.env.MUSICBRAINZ_TIMING_LOG === '1') {
@@ -1212,6 +1239,19 @@ class MusicBrainz extends ExternalAPI {
       )
     ) {
       throw new Error('Invalid MusicBrainz artist ID format');
+    }
+
+    if (this.usesMirror) {
+      const now = Date.now();
+      const wait = Math.max(0, nextPublicWikipediaExtractAt - now);
+      if (wait > PUBLIC_WIKIPEDIA_EXTRACT_MAX_WAIT_MS) {
+        return null;
+      }
+      nextPublicWikipediaExtractAt =
+        now + wait + PUBLIC_WIKIPEDIA_EXTRACT_SPACING_MS;
+      if (wait > 0) {
+        await new Promise((resolve) => setTimeout(resolve, wait));
+      }
     }
 
     try {
