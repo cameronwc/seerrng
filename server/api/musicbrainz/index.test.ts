@@ -2,7 +2,9 @@ import type { AxiosAdapter } from 'axios';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
 
-import MusicBrainz from '@server/api/musicbrainz';
+import MusicBrainz, {
+  resolveMusicBrainzEndpointConfig,
+} from '@server/api/musicbrainz';
 
 const mockMusicBrainzGet = (
   implementation: (...args: unknown[]) => Promise<unknown>
@@ -92,5 +94,114 @@ describe('MusicBrainz process-wide request budget', () => {
 
     assert.equal(started.length, 2);
     assert.ok(started[1]! - started[0]! >= 900);
+  });
+});
+
+describe('MusicBrainz endpoint configuration', () => {
+  const PUBLIC = {
+    baseUrl: 'https://musicbrainz.org/ws/2',
+    isPublicService: true,
+    allowPrivateAddresses: false,
+    sharedRateLimit: {
+      key: 'musicbrainz:public-api',
+      limits: [{ maxRequests: 1, perMilliseconds: 1000 }],
+    },
+  };
+  const withoutWarning = (
+    config: ReturnType<typeof resolveMusicBrainzEndpointConfig>
+  ) => {
+    const { warning: _warning, ...rest } = config;
+    return rest;
+  };
+
+  it('defaults to the public service at one request per second', () => {
+    assert.deepStrictEqual(resolveMusicBrainzEndpointConfig({}), PUBLIC);
+  });
+
+  it('uses a custom host with the default custom rate', () => {
+    const config = resolveMusicBrainzEndpointConfig({
+      MUSICBRAINZ_BASE_URL: 'http://192.168.2.100:5800/ws/2',
+    });
+    assert.equal(config.baseUrl, 'http://192.168.2.100:5800/ws/2');
+    assert.equal(config.isPublicService, false);
+    assert.equal(config.allowPrivateAddresses, true);
+    assert.deepStrictEqual(config.sharedRateLimit, {
+      key: 'musicbrainz:custom:http://192.168.2.100:5800',
+      limits: [{ maxRequests: 50, perMilliseconds: 1000 }],
+    });
+    assert.equal(config.warning, undefined);
+  });
+
+  it('normalises the path of a custom address', () => {
+    for (const value of [
+      'http://mb.lan:5800',
+      'http://mb.lan:5800/',
+      'http://mb.lan:5800/ws/2/',
+    ]) {
+      assert.equal(
+        resolveMusicBrainzEndpointConfig({ MUSICBRAINZ_BASE_URL: value })
+          .baseUrl,
+        'http://mb.lan:5800/ws/2'
+      );
+    }
+  });
+
+  it('honours a custom rate for a custom host', () => {
+    assert.equal(
+      resolveMusicBrainzEndpointConfig({
+        MUSICBRAINZ_BASE_URL: 'http://mb.lan:5800',
+        MUSICBRAINZ_MAX_REQUESTS_PER_SECOND: '200',
+      }).sharedRateLimit.limits[0]!.maxRequests,
+      200
+    );
+  });
+
+  it('never raises the rate for the public service', () => {
+    for (const host of [
+      'https://musicbrainz.org/ws/2',
+      'https://beta.musicbrainz.org/ws/2',
+      'https://MusicBrainz.org',
+    ]) {
+      const config = resolveMusicBrainzEndpointConfig({
+        MUSICBRAINZ_BASE_URL: host,
+        MUSICBRAINZ_MAX_REQUESTS_PER_SECOND: '200',
+      });
+      assert.equal(config.isPublicService, true);
+      assert.equal(config.allowPrivateAddresses, false);
+      assert.deepStrictEqual(config.sharedRateLimit, PUBLIC.sharedRateLimit);
+    }
+  });
+
+  it('ignores an unusable rate', () => {
+    for (const value of ['0', '-5', 'abc', '1.5', '', '1001']) {
+      assert.equal(
+        resolveMusicBrainzEndpointConfig({
+          MUSICBRAINZ_BASE_URL: 'http://mb.lan:5800',
+          MUSICBRAINZ_MAX_REQUESTS_PER_SECOND: value,
+        }).sharedRateLimit.limits[0]!.maxRequests,
+        50
+      );
+    }
+  });
+
+  it('falls back to the public service with a warning on an unusable address', () => {
+    for (const value of [
+      'not a url',
+      'ftp://mb.lan/ws/2',
+      'http://user:pw@mb.lan:5800/ws/2',
+    ]) {
+      const config = resolveMusicBrainzEndpointConfig({
+        MUSICBRAINZ_BASE_URL: value,
+      });
+      assert.deepStrictEqual(withoutWarning(config), PUBLIC);
+      assert.match(config.warning ?? '', /MUSICBRAINZ_BASE_URL/);
+    }
+  });
+
+  it('treats a blank address as unset', () => {
+    assert.deepStrictEqual(
+      resolveMusicBrainzEndpointConfig({ MUSICBRAINZ_BASE_URL: '   ' }),
+      PUBLIC
+    );
   });
 });

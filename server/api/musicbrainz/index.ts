@@ -398,6 +398,96 @@ export interface MusicBrainzReleaseTrack {
   lengthMs?: number;
 }
 
+const PUBLIC_MUSICBRAINZ_BASE_URL = 'https://musicbrainz.org/ws/2';
+const DEFAULT_CUSTOM_MUSICBRAINZ_REQUESTS_PER_SECOND = 50;
+const MAX_CUSTOM_MUSICBRAINZ_REQUESTS_PER_SECOND = 1000;
+
+export interface MusicBrainzEndpointConfig {
+  /** Always ends in `/ws/2`, with no trailing slash. */
+  baseUrl: string;
+  isPublicService: boolean;
+  /** True only for a self-hosted mirror, which normally sits on a private address. */
+  allowPrivateAddresses: boolean;
+  sharedRateLimit: {
+    key: string;
+    limits: { maxRequests: number; perMilliseconds: number }[];
+  };
+  /** Set when `MUSICBRAINZ_BASE_URL` was rejected and the public service is used instead. */
+  warning?: string;
+}
+
+const publicMusicBrainzEndpointConfig = (
+  warning?: string
+): MusicBrainzEndpointConfig => ({
+  baseUrl: PUBLIC_MUSICBRAINZ_BASE_URL,
+  isPublicService: true,
+  allowPrivateAddresses: false,
+  // MusicBrainz allows its public API one request per second per source IP.
+  sharedRateLimit: {
+    key: 'musicbrainz:public-api',
+    limits: [{ maxRequests: 1, perMilliseconds: 1000 }],
+  },
+  ...(warning ? { warning } : {}),
+});
+
+/**
+ * Resolve where MusicBrainz requests go and how fast they may be sent.
+ *
+ * `MUSICBRAINZ_BASE_URL` points SeerrNG at a self-hosted MusicBrainz mirror.
+ * `MUSICBRAINZ_MAX_REQUESTS_PER_SECOND` (default 50) applies to a mirror only:
+ * the public service, including its subdomains, always keeps its one request
+ * per second budget.
+ */
+export const resolveMusicBrainzEndpointConfig = (
+  env: Record<string, string | undefined> = process.env
+): MusicBrainzEndpointConfig => {
+  const configured = env.MUSICBRAINZ_BASE_URL?.trim();
+  if (!configured) {
+    return publicMusicBrainzEndpointConfig();
+  }
+
+  let url: URL;
+  try {
+    url = new URL(configured);
+  } catch {
+    return publicMusicBrainzEndpointConfig(
+      'MUSICBRAINZ_BASE_URL is not a valid URL; using the public MusicBrainz service.'
+    );
+  }
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) {
+    return publicMusicBrainzEndpointConfig(
+      'MUSICBRAINZ_BASE_URL must be an HTTP or HTTPS URL without credentials; using the public MusicBrainz service.'
+    );
+  }
+
+  const hostname = url.hostname.toLowerCase();
+  if (hostname === 'musicbrainz.org' || hostname.endsWith('.musicbrainz.org')) {
+    return {
+      ...publicMusicBrainzEndpointConfig(),
+      baseUrl: `${url.origin}/ws/2`,
+    };
+  }
+
+  const requested = env.MUSICBRAINZ_MAX_REQUESTS_PER_SECOND?.trim() ?? '';
+  const parsed = /^\d+$/.test(requested) ? Number(requested) : NaN;
+  const maxRequests =
+    Number.isSafeInteger(parsed) &&
+    parsed >= 1 &&
+    parsed <= MAX_CUSTOM_MUSICBRAINZ_REQUESTS_PER_SECOND
+      ? parsed
+      : DEFAULT_CUSTOM_MUSICBRAINZ_REQUESTS_PER_SECOND;
+
+  return {
+    baseUrl: `${url.origin}/ws/2`,
+    isPublicService: false,
+    allowPrivateAddresses: true,
+    sharedRateLimit: {
+      key: `musicbrainz:custom:${url.origin}`,
+      limits: [{ maxRequests, perMilliseconds: 1000 }],
+    },
+  };
+};
+
 class MusicBrainz extends ExternalAPI {
   /** Distinguish a release ID from an unrelated release-group ID without hiding outages. */
   public async collectionReleaseGroup(
