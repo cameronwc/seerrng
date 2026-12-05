@@ -49,7 +49,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 819,
+          "line": 756,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search recordings: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -1058,7 +1058,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 773,
+          "line": 710,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search albums: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -3621,7 +3621,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1044,
+          "line": 981,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release labels: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -5129,7 +5129,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 579,
+          "line": 531,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Cannot verify album identity'",
@@ -6152,7 +6152,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 984,
+          "line": 921,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release group ID'",
@@ -6160,7 +6160,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1060,
+          "line": 997,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release group ID'",
@@ -6459,7 +6459,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 914,
+          "line": 851,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search release groups by tag: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -6756,7 +6756,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 720,
+          "line": 657,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'MusicBrainz returned no valid artist result.'",
@@ -6821,7 +6821,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 627,
+          "line": 579,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid album catalogue item'",
@@ -14525,7 +14525,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 539,
+          "line": 601,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API shared rate limit is invalid.'",
@@ -15923,7 +15923,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 598,
+          "line": 550,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Unverified artist'",
@@ -16177,7 +16177,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 968,
+          "line": 905,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search artists: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -16998,7 +16998,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1044,
+          "line": 981,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release labels: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -26090,7 +26090,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 938,
+          "line": 1021,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Provider read cancelled'",
@@ -31087,7 +31087,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 644,
+          "line": 596,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Artist catalogue exceeds its limit'",
@@ -33859,7 +33859,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1026,
+          "line": 963,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -33867,7 +33867,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1117,
+          "line": 1054,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -33875,7 +33875,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1155,
+          "line": 1092,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -33883,7 +33883,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1329,
+          "line": 1266,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -33956,7 +33956,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 642,
+          "line": 594,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Incomplete artist catalogue'",
@@ -33994,7 +33994,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1005,
+          "line": 942,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'MusicBrainz returned an invalid release group.'",
@@ -46343,7 +46343,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 587,
+          "line": 539,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid artist ID'",
@@ -47747,7 +47747,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 773,
+          "line": 710,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search albums: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -49500,7 +49500,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 581,
+          "line": 664,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API shared rate limit configuration changed.'",
@@ -49508,7 +49508,7 @@
         },
         {
           "path": "server/api/externalapi.ts",
-          "line": 586,
+          "line": 669,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API shared rate limit configuration changed.'",
@@ -49638,7 +49638,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1241,
+          "line": 1178,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz artist ID format'",
@@ -56924,7 +56924,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 616,
+          "line": 699,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request canceled'",
@@ -56932,7 +56932,7 @@
         },
         {
           "path": "server/api/externalapi.ts",
-          "line": 636,
+          "line": 719,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request canceled'",
@@ -56940,7 +56940,7 @@
         },
         {
           "path": "server/api/externalapi.ts",
-          "line": 680,
+          "line": 763,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request canceled'",
@@ -56948,7 +56948,7 @@
         },
         {
           "path": "server/api/externalapi.ts",
-          "line": 696,
+          "line": 779,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request canceled'",
@@ -56956,7 +56956,7 @@
         },
         {
           "path": "server/api/externalapi.ts",
-          "line": 717,
+          "line": 800,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request canceled'",
@@ -56964,7 +56964,7 @@
         },
         {
           "path": "server/api/externalapi.ts",
-          "line": 732,
+          "line": 815,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request canceled'",
@@ -57399,7 +57399,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 161,
+          "line": 223,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API base URLs must use HTTP or HTTPS.'",
@@ -58438,7 +58438,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 1087,
+          "line": 1170,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown cache error'",
@@ -58760,7 +58760,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 251,
+          "line": 313,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API cache options exceed safe limits.'",
@@ -60502,7 +60502,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 968,
+          "line": 905,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search artists: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -61114,7 +61114,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1010,
+          "line": 947,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release group details: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -61139,7 +61139,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1313,
+          "line": 1250,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch Wikipedia extract: ${\n          error instanceof Error ? error.message : 'Unknown error'\n        }`",
@@ -62946,7 +62946,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1313,
+          "line": 1250,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch Wikipedia extract: ${\n          error instanceof Error ? error.message : 'Unknown error'\n        }`",
@@ -63152,7 +63152,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 602,
+          "line": 685,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API rate limit capacity exceeded.'",
@@ -63347,7 +63347,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 60,
+          "line": 62,
           "kind": "authored-message-variable",
           "field": "EXTERNAL_API_QUOTA_MESSAGE",
           "expression": "'The provider request limit was reached. Try again later.'",
@@ -63542,7 +63542,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1010,
+          "line": 947,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release group details: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -63783,7 +63783,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 1065,
+          "line": 1148,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request capacity exceeded.'",
@@ -65302,7 +65302,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 623,
+          "line": 575,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Artist catalogue exceeds its limit or is incomplete'",
@@ -66686,7 +66686,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 819,
+          "line": 756,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search recordings: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -67465,7 +67465,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 164,
+          "line": 226,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API base URLs must not contain credentials.'",
@@ -67617,7 +67617,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 211,
+          "line": 273,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request target is not allowed.'",
@@ -67625,7 +67625,7 @@
         },
         {
           "path": "server/api/externalapi.ts",
-          "line": 222,
+          "line": 284,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request target is not allowed.'",
@@ -67633,7 +67633,7 @@
         },
         {
           "path": "server/api/externalapi.ts",
-          "line": 229,
+          "line": 291,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request target is not allowed.'",
@@ -67641,7 +67641,7 @@
         },
         {
           "path": "server/api/externalapi.ts",
-          "line": 474,
+          "line": 536,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request target is not allowed.'",
@@ -67649,7 +67649,7 @@
         },
         {
           "path": "server/api/externalapi.ts",
-          "line": 763,
+          "line": 846,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'External API request target is not allowed.'",
@@ -70011,7 +70011,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 723,
+          "line": 660,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'MusicBrainz connection test failed.'",
@@ -70689,7 +70689,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 914,
+          "line": 851,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search release groups by tag: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -70727,7 +70727,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1354,
+          "line": 1291,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release group: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -71575,7 +71575,7 @@
       "callsites": [
         {
           "path": "server/api/externalapi.ts",
-          "line": 288,
+          "line": 350,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Unsupported external API cache option value: ${typeof value}.`",
@@ -71678,7 +71678,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1354,
+          "line": 1291,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release group: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -73171,7 +73171,7 @@
     },
     {
       "path": "server/api/externalapi.ts",
-      "line": 1087,
+      "line": 1170,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'Unknown cache error'",
@@ -74107,7 +74107,7 @@
     },
     {
       "path": "server/api/musicbrainz/index.ts",
-      "line": 417,
+      "line": 416,
       "kind": "authored-message-variable",
       "field": "loggedMusicBrainzEndpointWarnings",
       "expression": "new Set<string>()",

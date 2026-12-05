@@ -8,7 +8,6 @@ import {
 } from '@server/lib/externalIds';
 import logger from '@server/logger';
 import { createSafeHttpRequestOptions } from '@server/utils/security';
-import type { AxiosAdapter, InternalAxiosRequestConfig } from 'axios';
 import axios from 'axios';
 import DOMPurify from 'dompurify';
 import { JSDOM } from 'jsdom';
@@ -512,53 +511,6 @@ export const resolveMusicBrainzEndpointConfig = (
   };
 };
 
-export interface MusicBrainzTimingEntry {
-  /** Request path only; the query string is never logged. */
-  endpoint: string;
-  /** Time spent waiting for the request budget before the request was sent. */
-  queuedMs: number;
-  requestMs: number;
-  status: number | 'error';
-}
-
-/**
- * Wrap an HTTP adapter so each request reports how long it waited in the
- * shared request budget and how long the request itself took. Enabled with
- * `MUSICBRAINZ_TIMING_LOG=1`.
- */
-export const createMusicBrainzTimingAdapter =
-  (
-    inner: AxiosAdapter,
-    log: (entry: MusicBrainzTimingEntry) => void,
-    queuedAtOf: (config: InternalAxiosRequestConfig) => number | undefined
-  ): AxiosAdapter =>
-  async (config) => {
-    const sentAt = Date.now();
-    const queuedMs = Math.max(0, sentAt - (queuedAtOf(config) ?? sentAt));
-    // The URL is absolute by the time it reaches the adapter.
-    const endpoint = URL.canParse(config.url ?? '', 'http://placeholder')
-      ? new URL(config.url ?? '', 'http://placeholder').pathname
-      : '';
-    try {
-      const response = await inner(config);
-      log({
-        endpoint,
-        queuedMs,
-        requestMs: Date.now() - sentAt,
-        status: response.status,
-      });
-      return response;
-    } catch (error) {
-      log({
-        endpoint,
-        queuedMs,
-        requestMs: Date.now() - sentAt,
-        status: 'error',
-      });
-      throw error;
-    }
-  };
-
 class MusicBrainz extends ExternalAPI {
   /** Distinguish a release ID from an unrelated release-group ID without hiding outages. */
   public async collectionReleaseGroup(
@@ -674,21 +626,6 @@ class MusicBrainz extends ExternalAPI {
     ) {
       loggedMusicBrainzEndpointWarnings.add(endpoint.warning);
       logger.warn(endpoint.warning, { label: 'MusicBrainz' });
-    }
-    if (process.env.MUSICBRAINZ_TIMING_LOG === '1') {
-      // Request interceptors run last-registered-first, so this stamp is
-      // taken before the shared request budget makes the request wait.
-      const queuedAt = new WeakMap<object, number>();
-      this.axios.interceptors.request.use((config) => {
-        queuedAt.set(config, Date.now());
-        return config;
-      });
-      this.axios.defaults.adapter = createMusicBrainzTimingAdapter(
-        axios.getAdapter(this.axios.defaults.adapter),
-        (entry) =>
-          logger.info('MusicBrainz timing', { label: 'MusicBrainz', ...entry }),
-        (config) => queuedAt.get(config)
-      );
     }
   }
 

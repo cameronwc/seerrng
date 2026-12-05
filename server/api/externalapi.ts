@@ -14,10 +14,12 @@ import {
 } from '@server/utils/security';
 import { userAgentRequestInterceptor } from '@server/utils/userAgent';
 import type {
+  AxiosAdapter,
   AxiosInstance,
   AxiosRequestConfig,
   AxiosResponse,
   GenericAbortSignal,
+  InternalAxiosRequestConfig,
 } from 'axios';
 import axios from 'axios';
 import rateLimit from 'axios-rate-limit';
@@ -98,6 +100,66 @@ export const containsCredentialFields = (value: unknown): boolean => {
 
   return inspect(value, 0);
 };
+
+export interface ExternalApiTimingEntry {
+  host: string;
+  /** Request path only; the query string is never logged. */
+  endpoint: string;
+  /** Time spent waiting for a request budget before the request was sent. */
+  queuedMs: number;
+  requestMs: number;
+  /** HTTP status, or 'error' when no answer arrived. */
+  status: number | 'error';
+}
+
+/**
+ * Wrap an HTTP adapter so each request reports where it went, how long it
+ * waited for a request budget and how long the request itself took. Enabled
+ * with `EXTERNAL_API_TIMING_LOG=1` (or `MUSICBRAINZ_TIMING_LOG=1`).
+ */
+export const createExternalApiTimingAdapter =
+  (
+    inner: AxiosAdapter,
+    log: (entry: ExternalApiTimingEntry) => void,
+    queuedAtOf: (config: InternalAxiosRequestConfig) => number | undefined
+  ): AxiosAdapter =>
+  async (config) => {
+    const sentAt = Date.now();
+    const queuedMs = Math.max(0, sentAt - (queuedAtOf(config) ?? sentAt));
+    // The URL is absolute by the time it reaches the adapter.
+    const target = URL.canParse(config.url ?? '', 'http://unknown')
+      ? new URL(config.url ?? '', 'http://unknown')
+      : undefined;
+    const where = {
+      host: target?.host ?? 'unknown',
+      endpoint: target?.pathname ?? '',
+    };
+    try {
+      const response = await inner(config);
+      log({
+        ...where,
+        queuedMs,
+        requestMs: Date.now() - sentAt,
+        status: response.status,
+      });
+      return response;
+    } catch (error) {
+      const status = (error as { response?: { status?: unknown } })?.response
+        ?.status;
+      log({
+        ...where,
+        queuedMs,
+        requestMs: Date.now() - sentAt,
+        status: typeof status === 'number' ? status : 'error',
+      });
+      throw error;
+    }
+  };
+
+export const isExternalApiTimingLogEnabled = (
+  env: Record<string, string | undefined> = process.env
+): boolean =>
+  env.EXTERNAL_API_TIMING_LOG === '1' || env.MUSICBRAINZ_TIMING_LOG === '1';
 
 export interface ExternalAPIOptions {
   allowPrivateAddresses?: boolean;
@@ -554,6 +616,27 @@ class ExternalAPI {
         );
         return config;
       });
+    }
+
+    if (isExternalApiTimingLogEnabled()) {
+      // Request interceptors run last-registered-first, so this stamp is
+      // taken before any request budget above makes the request wait.
+      const queuedAt = new WeakMap<object, number>();
+      const client = this.constructor.name;
+      this.axios.interceptors.request.use((config) => {
+        queuedAt.set(config, Date.now());
+        return config;
+      });
+      this.axios.defaults.adapter = createExternalApiTimingAdapter(
+        axios.getAdapter(this.axios.defaults.adapter),
+        (entry) =>
+          logger.info('External API timing', {
+            label: 'External API',
+            client,
+            ...entry,
+          }),
+        (config) => queuedAt.get(config)
+      );
     }
   }
 

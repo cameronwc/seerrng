@@ -8,7 +8,6 @@ import { join } from 'node:path';
 import { afterEach, describe, it, mock } from 'node:test';
 
 import MusicBrainz, {
-  createMusicBrainzTimingAdapter,
   resolveMusicBrainzEndpointConfig,
 } from '@server/api/musicbrainz';
 import logger from '@server/logger';
@@ -307,14 +306,14 @@ describe('MusicBrainz client with a configured endpoint', () => {
     }
   });
 
-  it('logs queue wait and request time for each request when asked to', async () => {
+  it('is covered by the shared request timing log', async () => {
     const mirror = await startMirror();
     const entries: Record<string, unknown>[] = [];
     mock.method(
       logger,
       'info',
       (message: string, meta?: Record<string, unknown>) => {
-        if (message === 'MusicBrainz timing' && meta) entries.push(meta);
+        if (message === 'External API timing' && meta) entries.push(meta);
         return logger;
       }
     );
@@ -326,29 +325,9 @@ describe('MusicBrainz client with a configured endpoint', () => {
       await new TestableMusicBrainz().requestForTest('/artist');
 
       assert.equal(entries.length, 1);
-      assert.equal(entries[0]!.label, 'MusicBrainz');
+      assert.equal(entries[0]!.client, 'TestableMusicBrainz');
       assert.equal(entries[0]!.endpoint, '/ws/2/artist');
       assert.equal(entries[0]!.status, 200);
-      assert.equal(typeof entries[0]!.queuedMs, 'number');
-      assert.ok((entries[0]!.queuedMs as number) >= 0);
-      assert.ok((entries[0]!.requestMs as number) >= 0);
-    } finally {
-      mock.restoreAll();
-      await mirror.close();
-    }
-  });
-
-  it('logs no timing unless asked to', async () => {
-    const mirror = await startMirror();
-    let timingLines = 0;
-    mock.method(logger, 'info', (message: string) => {
-      if (message === 'MusicBrainz timing') timingLines += 1;
-      return logger;
-    });
-    try {
-      setEnv({ MUSICBRAINZ_BASE_URL: mirror.origin });
-      await new TestableMusicBrainz().requestForTest('/artist');
-      assert.equal(timingLines, 0);
     } finally {
       mock.restoreAll();
       await mirror.close();
@@ -434,55 +413,5 @@ describe('MusicBrainz client with a configured endpoint', () => {
   it('keeps the Wikipedia extract on the public site', () => {
     const source = readFileSync(join(__dirname, 'index.ts'), 'utf8');
     assert.equal(source.split('https://musicbrainz.org/artist/').length - 1, 1);
-  });
-});
-
-describe('MusicBrainz timing adapter', () => {
-  const response = (config: unknown, status = 200) =>
-    ({ config, data: {}, headers: {}, status, statusText: 'OK' }) as never;
-
-  it('reports queue wait and request time separately', async () => {
-    const entries: {
-      endpoint: string;
-      queuedMs: number;
-      requestMs: number;
-      status: number | 'error';
-    }[] = [];
-    const adapter = createMusicBrainzTimingAdapter(
-      async (config) => {
-        await new Promise((resolve) => setTimeout(resolve, 40));
-        return response(config);
-      },
-      (entry) => entries.push(entry),
-      () => Date.now() - 500
-    );
-
-    await adapter({ url: '/artist?query=secret' } as never);
-
-    assert.equal(entries.length, 1);
-    assert.equal(entries[0]!.endpoint, '/artist');
-    assert.equal(entries[0]!.status, 200);
-    assert.ok(entries[0]!.queuedMs >= 450 && entries[0]!.queuedMs < 700);
-    assert.ok(entries[0]!.requestMs >= 30 && entries[0]!.requestMs < 300);
-  });
-
-  it('reports a failed request and rethrows it', async () => {
-    const entries: { status: number | 'error' }[] = [];
-    const adapter = createMusicBrainzTimingAdapter(
-      async () => {
-        throw new Error('connection refused');
-      },
-      (entry) => entries.push(entry),
-      () => undefined
-    );
-
-    await assert.rejects(
-      adapter({ url: '/artist' } as never),
-      /connection refused/
-    );
-    assert.deepStrictEqual(
-      entries.map((entry) => entry.status),
-      ['error']
-    );
   });
 });

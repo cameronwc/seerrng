@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { afterEach, describe, it, mock } from 'node:test';
 
 import { Cache } from '@server/lib/cache';
+import logger from '@server/logger';
 import {
   getPendingBackgroundTaskCount,
   waitForBackgroundTasks,
@@ -19,6 +22,7 @@ import ExternalAPI, {
   STALE_RESPONSE_WAIT_MS,
   containsCredentialFields,
   createExternalApiCacheKeySuffix,
+  createExternalApiTimingAdapter,
   normalizeExternalApiRequestTarget,
 } from './externalapi';
 
@@ -1265,5 +1269,229 @@ describe('ExternalAPI expired cache entries', () => {
     assert.deepStrictEqual(await api.getForTest('/feed', undefined, 0), {
       version: 'new',
     });
+  });
+});
+
+describe('ExternalAPI request timing log', () => {
+  const ENV_KEYS = [
+    'EXTERNAL_API_TIMING_LOG',
+    'MUSICBRAINZ_TIMING_LOG',
+  ] as const;
+  const saved: Record<string, string | undefined> = {};
+  const setEnv = (
+    values: Partial<Record<(typeof ENV_KEYS)[number], string>>
+  ) => {
+    for (const key of ENV_KEYS) {
+      saved[key] = process.env[key];
+      if (values[key] === undefined) delete process.env[key];
+      else process.env[key] = values[key];
+    }
+  };
+  afterEach(() => {
+    mock.restoreAll();
+    for (const key of ENV_KEYS) {
+      if (saved[key] === undefined) delete process.env[key];
+      else process.env[key] = saved[key];
+    }
+  });
+
+  const captureTimings = () => {
+    const entries: Record<string, unknown>[] = [];
+    mock.method(
+      logger,
+      'info',
+      (message: string, meta?: Record<string, unknown>) => {
+        if (message === 'External API timing' && meta) entries.push(meta);
+        return logger;
+      }
+    );
+    return entries;
+  };
+
+  const startServer = async (status = 200) => {
+    const server = createServer((_request, response) => {
+      response.statusCode = status;
+      response.setHeader('Content-Type', 'application/json');
+      response.end(JSON.stringify({ ok: status === 200 }));
+    });
+    await new Promise<void>((resolve) =>
+      server.listen(0, 'localhost', resolve)
+    );
+    const { port } = server.address() as AddressInfo;
+    return {
+      host: `localhost:${port}`,
+      origin: `http://localhost:${port}`,
+      close: () =>
+        new Promise<void>((resolve) => {
+          server.closeAllConnections();
+          server.close(() => resolve());
+        }),
+    };
+  };
+
+  it('logs client, host, path, queue wait and request time when enabled', async () => {
+    const server = await startServer();
+    const entries = captureTimings();
+    try {
+      setEnv({ EXTERNAL_API_TIMING_LOG: '1' });
+      const client = new TestExternalAPI(
+        server.origin,
+        {},
+        { allowPrivateAddresses: true }
+      );
+
+      await client.getForTest('/things/42?token=hunter2', undefined, 0);
+
+      assert.equal(entries.length, 1);
+      const entry = entries[0]!;
+      assert.equal(entry.label, 'External API');
+      assert.equal(entry.client, 'TestExternalAPI');
+      assert.equal(entry.host, server.host);
+      assert.equal(entry.endpoint, '/things/42');
+      assert.equal(entry.status, 200);
+      assert.ok((entry.queuedMs as number) >= 0);
+      assert.ok((entry.requestMs as number) >= 0);
+      assert.ok(!JSON.stringify(entry).includes('hunter2'));
+    } finally {
+      await server.close();
+    }
+  });
+
+  it('measures the time a request waits for a shared request budget', async () => {
+    const server = await startServer();
+    const entries = captureTimings();
+    try {
+      setEnv({ EXTERNAL_API_TIMING_LOG: '1' });
+      const options = {
+        allowPrivateAddresses: true,
+        sharedRateLimit: {
+          key: `timing-log-test:${randomBytes(8).toString('hex')}`,
+          limits: [{ maxRequests: 1, perMilliseconds: 1000 }],
+        },
+      };
+      const first = new TestExternalAPI(server.origin, {}, options);
+      const second = new TestExternalAPI(server.origin, {}, options);
+
+      await Promise.all([
+        first.getForTest('/a', undefined, 0),
+        second.getForTest('/b', undefined, 0),
+      ]);
+
+      const waits = entries
+        .map((entry) => entry.queuedMs as number)
+        .sort((left, right) => left - right);
+      assert.equal(waits.length, 2);
+      assert.ok(waits[0]! < 300);
+      assert.ok(waits[1]! >= 900);
+    } finally {
+      await server.close();
+    }
+  });
+
+  it('also switches on with the MusicBrainz-specific variable', async () => {
+    const server = await startServer();
+    const entries = captureTimings();
+    try {
+      setEnv({ MUSICBRAINZ_TIMING_LOG: '1' });
+      const client = new TestExternalAPI(
+        server.origin,
+        {},
+        { allowPrivateAddresses: true }
+      );
+      await client.getForTest('/things', undefined, 0);
+      assert.equal(entries.length, 1);
+    } finally {
+      await server.close();
+    }
+  });
+
+  it('logs nothing unless switched on', async () => {
+    const server = await startServer();
+    const entries = captureTimings();
+    try {
+      setEnv({});
+      const client = new TestExternalAPI(
+        server.origin,
+        {},
+        { allowPrivateAddresses: true }
+      );
+      await client.getForTest('/things', undefined, 0);
+      assert.equal(entries.length, 0);
+    } finally {
+      await server.close();
+    }
+  });
+});
+
+describe('ExternalAPI timing adapter', () => {
+  const response = (config: unknown, status = 200) =>
+    ({ config, data: {}, headers: {}, status, statusText: 'OK' }) as never;
+
+  it('reports queue wait and request time separately', async () => {
+    const entries: {
+      host: string;
+      endpoint: string;
+      queuedMs: number;
+      requestMs: number;
+      status: number | 'error';
+    }[] = [];
+    const adapter = createExternalApiTimingAdapter(
+      async (config) => {
+        await new Promise((resolve) => setTimeout(resolve, 40));
+        return response(config);
+      },
+      (entry) => entries.push(entry),
+      () => Date.now() - 500
+    );
+
+    await adapter({
+      url: 'https://api.example.test/artist?query=secret',
+    } as never);
+
+    assert.equal(entries.length, 1);
+    assert.equal(entries[0]!.host, 'api.example.test');
+    assert.equal(entries[0]!.endpoint, '/artist');
+    assert.equal(entries[0]!.status, 200);
+    assert.ok(entries[0]!.queuedMs >= 450 && entries[0]!.queuedMs < 700);
+    assert.ok(entries[0]!.requestMs >= 30 && entries[0]!.requestMs < 300);
+  });
+
+  it('reports the HTTP status of a refused request and rethrows it', async () => {
+    const entries: { status: number | 'error' }[] = [];
+    const adapter = createExternalApiTimingAdapter(
+      async () => {
+        throw Object.assign(new Error('Request failed with status code 503'), {
+          response: { status: 503 },
+        });
+      },
+      (entry) => entries.push(entry),
+      () => undefined
+    );
+
+    await assert.rejects(adapter({ url: '/artist' } as never), /503/);
+    assert.deepStrictEqual(
+      entries.map((entry) => entry.status),
+      [503]
+    );
+  });
+
+  it('reports a request that never got an answer as an error', async () => {
+    const entries: { status: number | 'error' }[] = [];
+    const adapter = createExternalApiTimingAdapter(
+      async () => {
+        throw new Error('connection refused');
+      },
+      (entry) => entries.push(entry),
+      () => undefined
+    );
+
+    await assert.rejects(
+      adapter({ url: '/artist' } as never),
+      /connection refused/
+    );
+    assert.deepStrictEqual(
+      entries.map((entry) => entry.status),
+      ['error']
+    );
   });
 });
