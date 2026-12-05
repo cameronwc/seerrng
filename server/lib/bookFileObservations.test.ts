@@ -196,3 +196,68 @@ test('confirmed ebook files cannot promote a stale pending Plex or ABS audio ref
   assert.equal(observed.ratingKey, null);
   assert.equal(observed.audiobookLibraryItemId, null);
 });
+
+test('a library larger than one query batch still bridges rows by service link and by provider book id', async () => {
+  const count = 620;
+  const mediaRepository = getRepository(Media);
+  const listed = await mediaRepository.save(
+    Array.from(
+      { length: count },
+      (_, n) =>
+        new Media({
+          tmdbId: 0,
+          mediaType: MediaType.BOOK,
+          status: MediaStatus.UNKNOWN,
+          audiobookServiceId: 0,
+          audiobookExternalServiceId: 10_000 + n,
+          // the last listed row also belongs to an ebook service
+          ...(n === count - 1 ? { serviceId: 1 } : {}),
+        })
+    )
+  );
+  await getRepository(MediaIdentifier).save(
+    listed.map(
+      (media, n) =>
+        new MediaIdentifier({
+          media,
+          provider: MediaIdentifierProvider.READARR,
+          value: `hc:${n}`,
+        })
+    )
+  );
+  // outside the list: the first row's files under the same service link, and
+  // the last row's ebook under the same provider book id
+  await save({
+    status: MediaStatus.AVAILABLE,
+    audiobookServiceId: 0,
+    audiobookExternalServiceId: 10_000,
+    availableAudiobookServiceIds: [0],
+    audiobookLibraryServiceId: 2,
+    audiobookLibraryItemId: 'abs-first',
+  });
+  const ebook = await save({
+    status: MediaStatus.AVAILABLE,
+    serviceId: 1,
+    externalServiceId: 500_000,
+    availableEbookServiceIds: [1],
+  });
+  await getRepository(MediaIdentifier).save(
+    new MediaIdentifier({
+      media: ebook,
+      provider: MediaIdentifierProvider.READARR,
+      value: `hc:${count - 1}`,
+    })
+  );
+
+  const projected = await projectBookFileObservations(listed);
+
+  assert.equal(projected.size, count);
+  const first = projected.get(listed[0].id)!;
+  assert.equal(first.audiobookLibraryItemId, 'abs-first');
+  assert.equal(hasAvailableBookFormat(first, 'audiobook'), true);
+  const last = projected.get(listed[count - 1].id)!;
+  assert.deepEqual(last.availableEbookServiceIds, [1]);
+  assert.equal(hasAvailableBookFormat(last, 'ebook'), true);
+  // a row with nothing to bridge is returned as it was
+  assert.equal(projected.get(listed[1].id), listed[1]);
+});

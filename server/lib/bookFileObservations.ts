@@ -23,6 +23,12 @@ const keys = (media: Media): string[] => [
     : []),
 ];
 
+const QUERY_BATCH_SIZE = 500;
+const batches = <T>(values: T[]): T[][] =>
+  Array.from({ length: Math.ceil(values.length / QUERY_BATCH_SIZE) }, (_, i) =>
+    values.slice(i * QUERY_BATCH_SIZE, (i + 1) * QUERY_BATCH_SIZE)
+  );
+
 export async function projectBookFileObservations(
   items: Media[]
 ): Promise<Map<number, Media>> {
@@ -46,59 +52,95 @@ export async function projectBookFileObservations(
   const queried = new Set<string>();
   for (let depth = 0; depth < 8; depth++) {
     const unknown = [...found.keys()].filter((id) => !foreignIds.has(id));
-    for (let offset = 0; offset < unknown.length; offset += 100) {
-      const batch = unknown.slice(offset, offset + 100);
+    for (const batch of batches(unknown)) {
       batch.forEach((id) => foreignIds.set(id, []));
-      const identifiers = await getRepository(MediaIdentifier).find({
-        where: {
-          media: { id: In(batch) },
+      // only the id and the value: loading each identifier's whole media row
+      // made this the slowest part of a large library read
+      const identifiers = await getRepository(MediaIdentifier)
+        .createQueryBuilder('identifier')
+        .innerJoin('identifier.media', 'media')
+        .select('media.id', 'mediaId')
+        .addSelect('identifier.value', 'value')
+        .where('media.id IN (:...ids)', { ids: batch })
+        .andWhere('identifier.provider = :provider', {
           provider: MediaIdentifierProvider.READARR,
-        },
-        relations: { media: true },
-      });
+        })
+        .getRawMany<{ mediaId: number | string; value: string | null }>();
       for (const identifier of identifiers)
-        if (identifier.media && identifier.value)
-          foreignIds.get(identifier.media.id)?.push(identifier.value);
+        if (identifier.value)
+          foreignIds.get(Number(identifier.mediaId))?.push(identifier.value);
     }
     const pending = [
       ...new Set([...found.values()].flatMap(scopedKeys)),
     ].filter((key) => !queried.has(key));
     if (!pending.length) break;
-    for (let offset = 0; offset < pending.length; offset += 100) {
-      const batch = pending.slice(offset, offset + 100);
-      batch.forEach((key) => queried.add(key));
-      const matches = await getRepository(Media).find({
-        where: batch.map((key) => {
-          const [format, service, external] = key.split(':');
-          if (format.startsWith('foreign-')) {
-            return {
-              mediaType: MediaType.BOOK,
-              ...(format === 'foreign-ebook'
-                ? { serviceId: Number(service) }
-                : { audiobookServiceId: Number(service) }),
-              identifiers: {
-                provider: MediaIdentifierProvider.READARR,
-                value: decodeURIComponent(external),
-              },
-            };
-          }
-          return format === 'ebook'
-            ? {
-                mediaType: MediaType.BOOK,
-                serviceId: Number(service),
-                externalServiceId: Number(external),
-              }
-            : {
-                mediaType: MediaType.BOOK,
-                audiobookServiceId: Number(service),
-                audiobookExternalServiceId: Number(external),
-              };
-        }),
-        take: 5000,
-      });
-      for (const match of matches)
-        if (!found.has(match.id)) found.set(match.id, match);
+
+    // One indexed query per service and batch, instead of an OR of a hundred
+    // conditions per query (which SQLite answers by scanning, and which ran
+    // synchronously for most of a minute on a library of a few thousand books).
+    const links = new Map<string, number[]>();
+    const foreign = new Map<string, string[]>();
+    for (const key of pending) {
+      queried.add(key);
+      const [format, service, external] = key.split(':');
+      if (format.startsWith('foreign-')) {
+        const group = `${format.slice('foreign-'.length)}:${service}`;
+        foreign.set(group, [
+          ...(foreign.get(group) ?? []),
+          decodeURIComponent(external),
+        ]);
+      } else {
+        const group = `${format}:${service}`;
+        links.set(group, [...(links.get(group) ?? []), Number(external)]);
+      }
     }
+    const serviceWhere = (group: string) => {
+      const [format, service] = group.split(':');
+      return format === 'ebook'
+        ? { format, where: { serviceId: Number(service) } }
+        : { format, where: { audiobookServiceId: Number(service) } };
+    };
+    const matches: Media[] = [];
+    for (const [group, externals] of links) {
+      const { format, where } = serviceWhere(group);
+      for (const batch of batches(externals))
+        matches.push(
+          ...(await getRepository(Media).find({
+            where: {
+              mediaType: MediaType.BOOK,
+              ...where,
+              ...(format === 'ebook'
+                ? { externalServiceId: In(batch) }
+                : { audiobookExternalServiceId: In(batch) }),
+            },
+          }))
+        );
+    }
+    for (const [group, values] of foreign) {
+      const { where } = serviceWhere(group);
+      for (const batch of batches(values)) {
+        const owners = await getRepository(MediaIdentifier)
+          .createQueryBuilder('identifier')
+          .innerJoin('identifier.media', 'media')
+          .select('media.id', 'mediaId')
+          .where('identifier.provider = :provider', {
+            provider: MediaIdentifierProvider.READARR,
+          })
+          .andWhere('identifier.value IN (:...values)', { values: batch })
+          .getRawMany<{ mediaId: number | string }>();
+        const ownerIds = [
+          ...new Set(owners.map(({ mediaId }) => Number(mediaId))),
+        ].filter((id) => !found.has(id));
+        for (const ids of batches(ownerIds))
+          matches.push(
+            ...(await getRepository(Media).find({
+              where: { id: In(ids), mediaType: MediaType.BOOK, ...where },
+            }))
+          );
+      }
+    }
+    for (const match of matches)
+      if (!found.has(match.id)) found.set(match.id, match);
   }
   const byKey = new Map<string, Media[]>();
   for (const media of found.values())
