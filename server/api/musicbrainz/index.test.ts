@@ -7,8 +7,10 @@ import { join } from 'node:path';
 import { afterEach, describe, it, mock } from 'node:test';
 
 import MusicBrainz, {
+  createMusicBrainzTimingAdapter,
   resolveMusicBrainzEndpointConfig,
 } from '@server/api/musicbrainz';
+import logger from '@server/logger';
 
 const mockMusicBrainzGet = (
   implementation: (...args: unknown[]) => Promise<unknown>
@@ -114,7 +116,8 @@ describe('MusicBrainz endpoint configuration', () => {
   const withoutWarning = (
     config: ReturnType<typeof resolveMusicBrainzEndpointConfig>
   ) => {
-    const { warning: _warning, ...rest } = config;
+    const rest = { ...config };
+    delete rest.warning;
     return rest;
   };
 
@@ -214,9 +217,12 @@ describe('MusicBrainz client with a configured endpoint', () => {
   const ENV_KEYS = [
     'MUSICBRAINZ_BASE_URL',
     'MUSICBRAINZ_MAX_REQUESTS_PER_SECOND',
+    'MUSICBRAINZ_TIMING_LOG',
   ] as const;
   const saved: Record<string, string | undefined> = {};
-  const setEnv = (values: Partial<Record<(typeof ENV_KEYS)[number], string>>) => {
+  const setEnv = (
+    values: Partial<Record<(typeof ENV_KEYS)[number], string>>
+  ) => {
     for (const key of ENV_KEYS) {
       saved[key] = process.env[key];
       if (values[key] === undefined) delete process.env[key];
@@ -241,7 +247,9 @@ describe('MusicBrainz client with a configured endpoint', () => {
     });
     // Listen and connect by name: the private-address guard works at name
     // resolution, so an address literal would not exercise it.
-    await new Promise<void>((resolve) => server.listen(0, 'localhost', resolve));
+    await new Promise<void>((resolve) =>
+      server.listen(0, 'localhost', resolve)
+    );
     const { port } = server.address() as AddressInfo;
     return {
       paths,
@@ -289,14 +297,106 @@ describe('MusicBrainz client with a configured endpoint', () => {
     }
   });
 
-  it('keeps the Wikipedia extract on the public site', () => {
-    const source = readFileSync(
-      join(__dirname, 'index.ts'),
-      'utf8'
+  it('logs queue wait and request time for each request when asked to', async () => {
+    const mirror = await startMirror();
+    const entries: Record<string, unknown>[] = [];
+    mock.method(
+      logger,
+      'info',
+      (message: string, meta?: Record<string, unknown>) => {
+        if (message === 'MusicBrainz timing' && meta) entries.push(meta);
+        return logger;
+      }
     );
-    assert.equal(
-      source.split('https://musicbrainz.org/artist/').length - 1,
-      1
+    try {
+      setEnv({
+        MUSICBRAINZ_BASE_URL: mirror.origin,
+        MUSICBRAINZ_TIMING_LOG: '1',
+      });
+      await new TestableMusicBrainz().requestForTest('/artist');
+
+      assert.equal(entries.length, 1);
+      assert.equal(entries[0]!.label, 'MusicBrainz');
+      assert.equal(entries[0]!.endpoint, '/ws/2/artist');
+      assert.equal(entries[0]!.status, 200);
+      assert.equal(typeof entries[0]!.queuedMs, 'number');
+      assert.ok((entries[0]!.queuedMs as number) >= 0);
+      assert.ok((entries[0]!.requestMs as number) >= 0);
+    } finally {
+      mock.restoreAll();
+      await mirror.close();
+    }
+  });
+
+  it('logs no timing unless asked to', async () => {
+    const mirror = await startMirror();
+    let timingLines = 0;
+    mock.method(logger, 'info', (message: string) => {
+      if (message === 'MusicBrainz timing') timingLines += 1;
+      return logger;
+    });
+    try {
+      setEnv({ MUSICBRAINZ_BASE_URL: mirror.origin });
+      await new TestableMusicBrainz().requestForTest('/artist');
+      assert.equal(timingLines, 0);
+    } finally {
+      mock.restoreAll();
+      await mirror.close();
+    }
+  });
+
+  it('keeps the Wikipedia extract on the public site', () => {
+    const source = readFileSync(join(__dirname, 'index.ts'), 'utf8');
+    assert.equal(source.split('https://musicbrainz.org/artist/').length - 1, 1);
+  });
+});
+
+describe('MusicBrainz timing adapter', () => {
+  const response = (config: unknown, status = 200) =>
+    ({ config, data: {}, headers: {}, status, statusText: 'OK' }) as never;
+
+  it('reports queue wait and request time separately', async () => {
+    const entries: {
+      endpoint: string;
+      queuedMs: number;
+      requestMs: number;
+      status: number | 'error';
+    }[] = [];
+    const adapter = createMusicBrainzTimingAdapter(
+      async (config) => {
+        await new Promise((resolve) => setTimeout(resolve, 40));
+        return response(config);
+      },
+      (entry) => entries.push(entry),
+      () => Date.now() - 500
+    );
+
+    await adapter({ url: '/artist?query=secret' } as never);
+
+    assert.equal(entries.length, 1);
+    assert.equal(entries[0]!.endpoint, '/artist');
+    assert.equal(entries[0]!.status, 200);
+    assert.ok(entries[0]!.queuedMs >= 450 && entries[0]!.queuedMs < 700);
+    assert.ok(entries[0]!.requestMs >= 30 && entries[0]!.requestMs < 300);
+  });
+
+  it('reports a failed request and rethrows it', async () => {
+    const entries: { status: number | 'error' }[] = [];
+    const adapter = createMusicBrainzTimingAdapter(
+      async () => {
+        throw new Error('connection refused');
+      },
+      (entry) => entries.push(entry),
+      () => undefined
+    );
+
+    await assert.rejects(
+      adapter({ url: '/artist' } as never),
+      /connection refused/
+    );
+    assert.deepStrictEqual(
+      entries.map((entry) => entry.status),
+      ['error']
     );
   });
 });
