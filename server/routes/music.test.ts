@@ -8,6 +8,7 @@ import ListenBrainzAPI from '@server/api/listenbrainz';
 import MusicBrainz from '@server/api/musicbrainz';
 import LidarrAPI from '@server/api/servarr/lidarr';
 import TheAudioDb from '@server/api/theaudiodb';
+import TmdbPersonMapper from '@server/api/themoviedb/personMapper';
 import { IssueStatus, IssueType } from '@server/constants/issue';
 import {
   MediaRequestStatus,
@@ -215,6 +216,65 @@ function mockAlbumEnrichment(
 }
 
 describe('getAlbumDetails MusicBrainz fallback', () => {
+  it('answers with the ListenBrainz type when the MusicBrainz release group misses the wait', async () => {
+    const listenbrainz = {
+      getAlbum: async () => ({ type: 'Album', mediums: [] }),
+    } as unknown as ListenBrainzAPI;
+    let asked = 0;
+    const musicbrainz = {
+      getReleaseGroupDetails: () => {
+        asked += 1;
+        return new Promise((resolve) => {
+          setTimeout(
+            () =>
+              resolve({ 'primary-type': 'Album', 'secondary-types': ['Live'] }),
+            4_000
+          ).unref();
+        });
+      },
+    } as unknown as MusicBrainz;
+
+    const startedAt = Date.now();
+    const details = await getAlbumDetails(
+      'abcdefab-0000-4000-8000-000000000001',
+      listenbrainz,
+      musicbrainz,
+      { taxonomyWaitMs: 50 }
+    );
+
+    assert.strictEqual(details.type, 'Album');
+    assert.strictEqual(
+      (details as { secondaryTypes?: string[] }).secondaryTypes,
+      undefined
+    );
+    assert.strictEqual(asked, 1);
+    assert.ok(Date.now() - startedAt < 1_000);
+  });
+
+  it('uses the MusicBrainz release type when it arrives within the wait', async () => {
+    const listenbrainz = {
+      getAlbum: async () => ({ type: 'Album', mediums: [] }),
+    } as unknown as ListenBrainzAPI;
+    const musicbrainz = {
+      getReleaseGroupDetails: async () => ({
+        'primary-type': 'Album',
+        'secondary-types': ['Live'],
+      }),
+    } as unknown as MusicBrainz;
+
+    const details = await getAlbumDetails(
+      'abcdefab-0000-4000-8000-000000000001',
+      listenbrainz,
+      musicbrainz,
+      { taxonomyWaitMs: 50 }
+    );
+
+    assert.deepStrictEqual(
+      (details as { secondaryTypes?: string[] }).secondaryTypes,
+      ['Live']
+    );
+  });
+
   it('lists the songs of the first MusicBrainz release when ListenBrainz has no album data', async () => {
     const listenbrainz = {
       getAlbum: async () => {
@@ -720,6 +780,94 @@ describe('GET /music/:id', () => {
       'Example Records, Example Records Publishing'
     );
     assertEnrichment();
+  });
+
+  it('answers without waiting for slow extras: labels, artwork, artist blurb, images and person links', async () => {
+    const albumId = 'abcdefab-0000-4000-8000-000000000001';
+    const artistId = 'abcdefab-0000-4000-8000-0000000000aa';
+    const releaseId = '00000000-0000-0000-0000-000000000001';
+    const slow = <T>(value: T) =>
+      new Promise<T>((resolve) => {
+        setTimeout(() => resolve(value), 4_000).unref();
+      });
+    mock.method(MusicBrainz.prototype, 'getReleaseGroupDetails', async () => {
+      throw new Error('[MusicBrainz] Fixture unavailable: status code 404');
+    });
+    mock.method(ListenBrainzAPI.prototype, 'getAlbum', async () => ({
+      caa_release_mbid: releaseId,
+      recordings_release_mbid: '',
+      release_group_mbid: albumId,
+      type: 'Album',
+      release_group_metadata: {
+        release_group: {
+          name: 'Quick Album',
+          date: '2024-01-01',
+          caa_id: 0,
+          caa_release_mbid: '',
+          rels: [],
+          type: 'Album',
+        },
+        release: {
+          caa_id: 0,
+          caa_release_mbid: releaseId,
+          date: '2024-01-01',
+          name: 'Quick Album',
+          rels: [],
+          type: 'Album',
+        },
+        artist: {
+          name: 'Quick Artist',
+          artist_credit_id: 0,
+          artists: [
+            { artist_mbid: artistId, name: 'Quick Artist', type: 'Person' },
+          ],
+        },
+        tag: { artist: [], release_group: [] },
+      },
+      listening_stats: {
+        artist_mbids: [],
+        artist_name: 'Quick Artist',
+        caa_id: 0,
+        caa_release_mbid: releaseId,
+        from_ts: 0,
+        last_updated: 0,
+        listeners: [],
+        release_group_mbid: albumId,
+        release_group_name: 'Quick Album',
+        stats_range: '',
+        to_ts: 0,
+        total_listen_count: 0,
+        total_user_count: 0,
+      },
+      mediums: [],
+    }));
+    const labels = mock.method(MusicBrainz.prototype, 'getReleaseLabels', () =>
+      slow(['Slow Records'])
+    );
+    mock.method(MusicBrainz.prototype, 'getArtistWikipediaExtract', () =>
+      slow(null)
+    );
+    mock.method(CoverArtArchive.prototype, 'getCoverArt', () =>
+      slow({ images: [], release: `/release/${albumId}` })
+    );
+    mock.method(TheAudioDb.prototype, 'getArtistImages', () =>
+      slow({ artistThumb: null, artistBackground: null })
+    );
+    mock.method(TmdbPersonMapper.prototype, 'getMapping', () => slow(null));
+
+    const agent = await login();
+    const startedAt = Date.now();
+    const res = await agent.get(`/music/${albumId}`);
+    const tookMs = Date.now() - startedAt;
+
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.body.title, 'Quick Album');
+    assert.strictEqual(res.body.artist.name, 'Quick Artist');
+    assert.strictEqual(res.body.recordLabel, undefined);
+    assert.strictEqual(res.body.needsCoverArt, true);
+    // the lookups still ran (their answers are kept for the next view)
+    assert.strictEqual(labels.mock.calls.length, 1);
+    assert.ok(tookMs < 1_500, `album page took ${tookMs} ms`);
   });
 
   it('falls back to MusicBrainz when ListenBrainz has no album detail page', async (t) => {

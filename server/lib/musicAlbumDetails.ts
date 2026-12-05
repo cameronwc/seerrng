@@ -121,7 +121,16 @@ export const getAlbumDetails = async (
     // the album's songs from MusicBrainz when ListenBrainz has none (the album
     // page lists them; callers that only need the artist skip the lookup)
     withSongs = true,
-  }: { askMusicBrainzAlongside?: boolean; withSongs?: boolean } = {}
+    // How long to wait for the MusicBrainz release type once ListenBrainz has
+    // answered (unset: as long as it takes). The album page sets it: a slow or
+    // refused MusicBrainz call must not hold the page for a type refinement;
+    // the lookup still finishes and is kept for the next view.
+    taxonomyWaitMs,
+  }: {
+    askMusicBrainzAlongside?: boolean;
+    withSongs?: boolean;
+    taxonomyWaitMs?: number;
+  } = {}
 ) => {
   let lookup: Promise<MbAlbumDetails> | undefined;
   const releaseGroupLookup = () =>
@@ -135,7 +144,11 @@ export const getAlbumDetails = async (
     if (!askMusicBrainzAlongside) return details;
     // ListenBrainz's type alone omits release-group secondary types.
     // Keep the richer track data, but use the same taxonomy as collections.
-    const releaseGroup = await releaseGroupLookup().catch(() => null);
+    const releaseGroup = await (
+      taxonomyWaitMs === undefined
+        ? releaseGroupLookup()
+        : withTimeout(releaseGroupLookup(), taxonomyWaitMs)
+    ).catch(() => null);
     return releaseGroup
       ? {
           ...details,

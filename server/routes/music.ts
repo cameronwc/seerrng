@@ -742,6 +742,37 @@ const SEARCH_PRIMARY_TIMEOUT_MS = 5_000;
 // the whole page.
 const ALBUM_TRACK_AVAILABILITY_TIMEOUT_MS = 3_000;
 
+// How long the album page waits, in all, for its extras: record labels,
+// artwork, the artist's blurb and images, links to people. None of them is
+// needed to find or request an album, and each is an outside lookup that can
+// take seconds on a first view (MusicBrainz allows one call a second and
+// often refuses). A lookup that misses the wait still finishes and is kept,
+// so the next view has it.
+const ALBUM_EXTRAS_WAIT_MS = 250;
+
+/**
+ * Bounds a group of optional lookups by one shared deadline: each resolves to
+ * its own answer when that arrives in time, else to the fallback. Never
+ * rejects, and never cancels the lookup.
+ */
+const extrasWithin = (waitMs: number) => {
+  let timer: NodeJS.Timeout | undefined;
+  const deadline = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, waitMs);
+    timer.unref?.();
+  });
+  return {
+    wait: <T, F>(lookup: Promise<T>, fallback: F): Promise<T | F> =>
+      Promise.race([
+        lookup.catch(() => fallback),
+        deadline.then(() => fallback),
+      ]),
+    done: () => {
+      if (timer) clearTimeout(timer);
+    },
+  };
+};
+
 const withShortTimeout = <T>(
   promise: Promise<T>,
   timeoutMs = SEARCH_AUX_TIMEOUT_MS
@@ -3872,7 +3903,9 @@ musicRoutes.get('/:id', async (req, res, next) => {
     ownedAlbumsPromise.catch(() => undefined);
 
     const [albumDetails, media, onUserWatchlist] = await Promise.all([
-      getAlbumDetails(mbId, listenbrainz, musicbrainz),
+      getAlbumDetails(mbId, listenbrainz, musicbrainz, {
+        taxonomyWaitMs: ALBUM_EXTRAS_WAIT_MS,
+      }),
       getRepository(Media)
         .findOne({
           where: { mbId, mediaType: MediaType.MUSIC },
@@ -3932,6 +3965,8 @@ musicRoutes.get('/:id', async (req, res, next) => {
       req.user
     );
 
+    // one wait for every extra on this page (see ALBUM_EXTRAS_WAIT_MS)
+    const extras = extrasWithin(ALBUM_EXTRAS_WAIT_MS);
     const [
       coverArt,
       metadataArtist,
@@ -3939,7 +3974,7 @@ musicRoutes.get('/:id', async (req, res, next) => {
       artistWikipedia,
       recordLabels,
     ] = await Promise.allSettled([
-      coverArtArchive.getCoverArt(mbId),
+      extras.wait(coverArtArchive.getCoverArt(mbId), null),
       artistId
         ? getRepository(MetadataArtist).findOne({
             where: { mbArtistId: artistId },
@@ -3949,20 +3984,21 @@ musicRoutes.get('/:id', async (req, res, next) => {
         where: { mbArtistId: In(trackArtistIds) },
       }),
       artistId && isPerson
-        ? musicbrainz
-            .getArtistWikipediaExtract({
+        ? extras.wait(
+            musicbrainz.getArtistWikipediaExtract({
               artistMbid: artistId,
-            })
-            .catch(() => null)
+            }),
+            null
+          )
         : Promise.resolve(null),
       releaseId
-        ? musicbrainz.getReleaseLabels({ releaseId })
+        ? extras.wait(musicbrainz.getReleaseLabels({ releaseId }), [])
         : Promise.resolve([]),
     ]);
 
     const resolvedCoverArtUrl =
       coverArt.status === 'fulfilled'
-        ? (coverArt.value.images.find((image) => image.front)
+        ? (coverArt.value?.images.find((image) => image.front)
             ?.thumbnails[250] ?? null)
         : null;
     const resolvedMetadataArtist =
@@ -3989,26 +4025,31 @@ musicRoutes.get('/:id', async (req, res, next) => {
       artistId &&
       !resolvedMetadataArtist?.tadbThumb &&
       !resolvedMetadataArtist?.tadbCover
-        ? theAudioDb.getArtistImages(artistId)
+        ? extras.wait(theAudioDb.getArtistImages(artistId), null)
         : Promise.resolve(null),
       artistId && isPerson && !resolvedMetadataArtist?.tmdbPersonId
-        ? personMapper
-            .getMapping(
+        ? extras.wait(
+            personMapper.getMapping(
               artistId,
               albumDetails.release_group_metadata?.artist?.artists?.[0]?.name ??
                 albumDetails.release_group_metadata?.artist?.name ??
                 ''
-            )
-            .catch(() => null)
+            ),
+            null
+          )
         : Promise.resolve(null),
       trackArtistsToMap.length > 0
-        ? personMapper.batchGetMappings(trackArtistsToMap).then(() =>
-            getRepository(MetadataArtist).find({
-              where: { mbArtistId: In(trackArtistIds) },
-            })
+        ? extras.wait(
+            personMapper.batchGetMappings(trackArtistsToMap).then(() =>
+              getRepository(MetadataArtist).find({
+                where: { mbArtistId: In(trackArtistIds) },
+              })
+            ),
+            resolvedTrackArtistMetadata
           )
         : Promise.resolve(resolvedTrackArtistMetadata),
     ]);
+    extras.done();
 
     const artistImages =
       responses[0].status === 'fulfilled' ? responses[0].value : null;
