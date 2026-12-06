@@ -126,6 +126,7 @@ import {
 import { useApi, usePaged, usePublicSettings } from '../hooks';
 import { pluralMessage, useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { musicFormatServices } from '../musicFormatServices';
 import { openPlayer } from '../musicPlayback';
 import {
   isAlbumDownloading,
@@ -233,19 +234,10 @@ interface MusicService {
   musicQuality?: 'mp3' | 'flac';
 }
 
-const musicServiceQuality = (
-  service: MusicService
-): 'mp3' | 'flac' | undefined =>
-  service.musicQuality ??
-  (/\b(?:FLAC|LOSSLESS)\b/i.test(service.name)
-    ? 'flac'
-    : /\bMP3\b/i.test(service.name)
-      ? 'mp3'
-      : undefined);
-
 function MusicRequestSheet({
   album,
   quality,
+  anyQuality,
   services,
   serviceIds,
   initialServerId,
@@ -254,6 +246,8 @@ function MusicRequestSheet({
 }: {
   album: AlbumDetails;
   quality: 'mp3' | 'flac';
+  /** No service is labelled MP3 or FLAC: the standard one serves both. */
+  anyQuality: boolean;
   services: MusicService[];
   serviceIds: number[];
   initialServerId: number;
@@ -281,7 +275,7 @@ function MusicRequestSheet({
   const available = album.availableServices?.some(
     (service) =>
       service.serverId === selectedServerId &&
-      service.quality.toUpperCase() === quality.toUpperCase()
+      (anyQuality || service.quality.toUpperCase() === quality.toUpperCase())
   );
   const pending = album.mediaInfo?.requests?.some((request) => {
     if (request.status !== 1 && request.status !== 2) return false;
@@ -530,6 +524,7 @@ function MusicFormatRequestActions({
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [requesting, setRequesting] = useState<{
     quality: 'mp3' | 'flac';
+    anyQuality: boolean;
     serverId: number;
     serviceIds: number[];
     services: MusicService[];
@@ -549,9 +544,9 @@ function MusicFormatRequestActions({
   return (
     <div className="music-format-actions">
       {(['mp3', 'flac'] as const).map((quality) => {
-        const options = services.filter(
-          (service) => musicServiceQuality(service) === quality
-        );
+        // labelled services answer their own format; with none labelled, both
+        // buttons request through the standard service and its own profile
+        const { options, anyQuality } = musicFormatServices(services, quality);
         const configured =
           options.find((service) => service.id === selected[quality]) ??
           options.find((service) => service.isDefault) ??
@@ -561,7 +556,8 @@ function MusicFormatRequestActions({
           album.availableServices?.some(
             (service) =>
               service.serverId === configured.id &&
-              service.quality.toUpperCase() === quality.toUpperCase()
+              (anyQuality ||
+                service.quality.toUpperCase() === quality.toUpperCase())
           );
         const pendingRequest =
           !!configured &&
@@ -634,6 +630,7 @@ function MusicFormatRequestActions({
                 if (!configured || requesting) return;
                 setRequesting({
                   quality,
+                  anyQuality,
                   serverId: configured.id,
                   serviceIds: options.map((service) => service.id),
                   services: options,
@@ -650,6 +647,7 @@ function MusicFormatRequestActions({
         <MusicRequestSheet
           album={album}
           quality={requesting.quality}
+          anyQuality={requesting.anyQuality}
           services={requesting.services}
           initialServerId={requesting.serverId}
           serviceIds={requesting.serviceIds}
