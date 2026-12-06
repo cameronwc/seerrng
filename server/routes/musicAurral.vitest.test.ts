@@ -1437,7 +1437,12 @@ describe('music Aurral proxy routes', () => {
       categories: [],
     } as unknown as Awaited<ReturnType<AurralAPI['getDiscoverPlaylists']>>);
 
+    const activity = vi
+      .spyOn(AurralAPI.prototype, 'getActivity')
+      .mockResolvedValue([]);
+
     await warmMusicReads();
+    expect(activity).toHaveBeenCalledTimes(1);
     expect(trending).toHaveBeenCalledTimes(1);
     expect(recommended).toHaveBeenCalledTimes(1);
 

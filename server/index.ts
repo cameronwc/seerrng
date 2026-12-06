@@ -1,3 +1,4 @@
+import { isExternalApiTimingLogEnabled } from '@server/api/externalapi';
 import PlexAPI from '@server/api/plexapi';
 import TheMovieDb from '@server/api/themoviedb';
 import { getTmdbAuthSource } from '@server/api/themoviedb/auth';
@@ -45,6 +46,7 @@ import { isSlackActionCallbackUrl } from '@server/lib/notifications/slackActions
 import checkOverseerrMerge from '@server/lib/overseerrMerge';
 import requestDispatchManager from '@server/lib/requestDispatch';
 import { getSettings } from '@server/lib/settings';
+import { startStallMonitor } from '@server/lib/stallMonitor';
 import { runStartupMigrations } from '@server/lib/startupMigrations';
 import { setStaticAssetCacheControl } from '@server/lib/staticAssetCache';
 import { TypeormSessionStore } from '@server/lib/typeormSessionStore';
@@ -375,6 +377,14 @@ Promise.resolve()
             'ComicVine catalog indexing could not resume at startup.'
           );
         }
+      }
+      if (isExternalApiTimingLogEnabled()) {
+        // with the timing log on: one line whenever the process served
+        // nothing for a fifth of a second or more, whatever page caused it
+        startStallMonitor({
+          report: (stalledMs) =>
+            logger.warn('Event loop stall', { label: 'Timing', stalledMs }),
+        });
       }
       if (totalUsers > 0 && !isE2eTest) {
         startJobs();

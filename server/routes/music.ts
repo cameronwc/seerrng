@@ -197,9 +197,12 @@ musicRoutes.use((req, res, next) => {
 // the queue moves every few seconds: a copy under 20 s old answers at once
 // (the tab polls every 10 s) while a new one is read; an older one waits
 // briefly for the new read, so a busy Aurral never blanks the Activity tab
+// The page polls this every 10 seconds, and Lidarr takes 2 to 10 seconds to
+// read a large history: any copy from the last half hour answers at once
+// while a new one is read, so only the next poll is behind, never the page.
 const ACTIVITY_READ: MusicReadOptions = {
   ttlMs: 5_000,
-  revalidateMs: 20_000,
+  revalidateMs: 30 * 60_000,
   maxStaleMs: 30 * 60_000,
   waitMs: 1_500,
 };
@@ -1838,16 +1841,13 @@ const readTrendingChart = (aurral: MusicProvider) =>
 /**
  * Reads the shared music answers once after a start, so the first person on
  * the music page after an update does not wait for a cold chart (about 9 s
- * while Aurral is busy) or library page. Aurral only; never throws.
+ * while Aurral is busy, as long on Lidarr, whose lookups take seconds each),
+ * library page or activity list. Aurral, or Lidarr without it; never throws.
  */
 export const warmMusicReads = async (): Promise<void> => {
   try {
-    const server = getDefaultAurralServer(getSettings().aurral);
-    if (!server?.hostname || !server.apiKey) return;
-    const aurral = new AurralAPI({
-      url: AurralAPI.buildUrl(server),
-      apiKey: server.apiKey,
-    });
+    const aurral = getMusicProvider()?.provider;
+    if (!aurral) return;
     const key = ownedSongServerKey();
     // one at a time: a warm-up must not add a burst to a busy Aurral
     const steps: (() => Promise<unknown>)[] = [
@@ -1865,6 +1865,10 @@ export const warmMusicReads = async (): Promise<void> => {
       () =>
         cachedMusicRead(`discover:${key}:playlists`, DISCOVER_READ, () =>
           aurral.getDiscoverPlaylists()
+        ),
+      () =>
+        cachedMusicRead(`activity:${key}`, ACTIVITY_READ, () =>
+          aurral.getActivity()
         ),
     ];
     for (const step of steps) await step().catch(() => undefined);

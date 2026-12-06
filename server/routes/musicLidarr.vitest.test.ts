@@ -14,7 +14,7 @@ import { clearRequestAllTracklistCache } from '@server/lib/musicRequestAllPlan';
 import { Permission, hasPermission } from '@server/lib/permissions';
 import type * as settingsModule from '@server/lib/settings';
 import { getSettings } from '@server/lib/settings';
-import musicRoutes from '@server/routes/music';
+import musicRoutes, { warmMusicReads } from '@server/routes/music';
 import express from 'express';
 import * as OpenApiValidator from 'express-openapi-validator';
 import path from 'node:path';
@@ -112,9 +112,12 @@ const app = () => {
 };
 
 let lidarrArtists: Record<string, unknown>[] = [];
+// how long Lidarr takes to answer its history (it is slow on a large one)
+let historyDelayMs = 0;
 
 describe('music routes on a Lidarr install', () => {
   beforeEach(() => {
+    historyDelayMs = 0;
     resetMusicReadCache();
     cacheManager.getCache('lidarr').flush();
     cacheManager.getCache('aurral').flush();
@@ -197,6 +200,8 @@ describe('music routes on a Lidarr install', () => {
             },
           ],
         };
+      if (endpoint === '/history' && historyDelayMs)
+        await new Promise((resolve) => setTimeout(resolve, historyDelayMs));
       if (endpoint === '/history')
         return {
           records: [
@@ -416,6 +421,56 @@ describe('music routes on a Lidarr install', () => {
     const artist = await request(server).get(`/api/v1/music/artist/${ARTIST}`);
     expect(artist.status).toBe(200);
     expect(JSON.stringify(artist.body)).toContain('OK Computer');
+  });
+
+  it('reads the shared music answers once after a start on a Lidarr install', async () => {
+    const lidarr = vi.mocked(
+      LidarrAPI.prototype as unknown as {
+        get: (endpoint: string) => Promise<unknown>;
+      }
+    ).get;
+    lidarr.mockClear();
+    deezer.getChart.mockClear();
+
+    await warmMusicReads();
+
+    const asked = lidarr.mock.calls.map(([endpoint]) => endpoint);
+    // the chart's artists and albums are looked up in Lidarr; the library
+    // lists may already be in the provider's own snapshot
+    expect(asked).toContain('/artist/lookup');
+    expect(asked).toContain('/history');
+    expect(deezer.getChart).toHaveBeenCalled();
+
+    // the first visitor's activity and library come from the warm copies
+    lidarr.mockClear();
+    const server = app();
+    const activity = await request(server).get('/api/v1/music/activity');
+    const overview = await request(server).get(
+      '/api/v1/music/library-overview'
+    );
+    expect(activity.status).toBe(200);
+    expect(overview.status).toBe(200);
+    expect(lidarr.mock.calls.map(([endpoint]) => endpoint)).not.toContain(
+      '/history'
+    );
+  });
+
+  it('answers activity from the last copy at once while Lidarr history is slow', async () => {
+    const server = app();
+    const first = await request(server).get('/api/v1/music/activity');
+    expect(first.status).toBe(200);
+
+    // a visitor back after a few minutes; Lidarr now takes seconds
+    const realNow = Date.now.bind(Date);
+    vi.spyOn(Date, 'now').mockImplementation(() => realNow() + 5 * 60_000);
+    historyDelayMs = 2_500;
+    const startedAt = realNow();
+    const later = await request(server).get('/api/v1/music/activity');
+    const tookMs = realNow() - startedAt;
+
+    expect(later.status).toBe(200);
+    expect(later.body).toEqual(first.body);
+    expect(tookMs).toBeLessThan(700);
   });
 
   it('follows an artist in Lidarr: new releases only', async () => {
