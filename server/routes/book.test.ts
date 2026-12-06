@@ -395,6 +395,79 @@ describe('GET /book/:id', () => {
     assert.deepStrictEqual(order, ['author asked', 'editions answered']);
   });
 
+  it("opens a book the library has from the library's own record while the catalog lookup is slow", async () => {
+    mock.method(
+      ReadarrAPI.prototype as unknown as {
+        ensureProvider: () => Promise<void>;
+      },
+      'ensureProvider',
+      async () => undefined
+    );
+    const settings = getSettings();
+    const priorReadarr = settings.readarr;
+    settings.readarr = [
+      {
+        id: 0,
+        hostname: 'bookshelf.test',
+        port: 8787,
+        apiKey: 'test-key',
+        useSsl: false,
+        baseUrl: '',
+        serviceType: 'audiobook',
+      } as ReadarrSettings,
+    ];
+    const id = makeBookshelfBookId(0, '880011');
+    const media = await getRepository(Media).save(
+      new Media({
+        tmdbId: 0,
+        mediaType: MediaType.BOOK,
+        status: MediaStatus.AVAILABLE,
+        audiobookServiceId: 0,
+        audiobookExternalServiceId: 4242,
+        availableAudiobookServiceIds: [0],
+      })
+    );
+    await getRepository(MediaIdentifier).save(
+      new MediaIdentifier({
+        media,
+        provider: MediaIdentifierProvider.BOOKSHELF,
+        value: id,
+      })
+    );
+    const getBook = mock.method(ReadarrAPI.prototype, 'getBook', async () => ({
+      id: 4242,
+      title: 'An Owned Audiobook',
+      foreignBookId: '880011',
+      authorTitle: 'Some Author',
+    }));
+    // the catalog takes 6 to 12 s on a bad day
+    mock.method(
+      ReadarrAPI.prototype,
+      'lookupBookByProviderIdentity',
+      () =>
+        new Promise<undefined>((resolve) => {
+          setTimeout(() => resolve(undefined), 4_000).unref();
+        })
+    );
+
+    try {
+      const agent = await login();
+      const startedAt = Date.now();
+      const response = await agent.get(`/book/${encodeURIComponent(id)}`);
+      const tookMs = Date.now() - startedAt;
+
+      assert.strictEqual(response.status, 200);
+      assert.strictEqual(response.body.id, id);
+      assert.strictEqual(response.body.title, 'An Owned Audiobook');
+      assert.strictEqual(response.body.detailsPending, true);
+      assert.strictEqual(response.body.mediaInfo?.id, media.id);
+      assert.deepStrictEqual(getBook.mock.calls[0].arguments, [4242, 300]);
+      assert.ok(tookMs < 2_000, `owned book page took ${tookMs} ms`);
+    } finally {
+      settings.readarr = priorReadarr;
+    }
+  });
+
   it('rejects malformed book IDs before calling OpenLibrary', async () => {
     const getWork = mock.method(OpenLibraryAPI.prototype, 'getWork');
     const getWorkEditions = mock.method(

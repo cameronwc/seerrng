@@ -4027,14 +4027,18 @@ musicRoutes.get('/:id', async (req, res, next) => {
         )
     );
 
+    // their own wait: these start only after the lookups above, whose shared
+    // wait may already be used up
+    extras.done();
+    const laterExtras = extrasWithin(ALBUM_EXTRAS_WAIT_MS);
     const responses = await Promise.allSettled([
       artistId &&
       !resolvedMetadataArtist?.tadbThumb &&
       !resolvedMetadataArtist?.tadbCover
-        ? extras.wait(theAudioDb.getArtistImages(artistId), null)
+        ? laterExtras.wait(theAudioDb.getArtistImages(artistId), null)
         : Promise.resolve(null),
       artistId && isPerson && !resolvedMetadataArtist?.tmdbPersonId
-        ? extras.wait(
+        ? laterExtras.wait(
             personMapper.getMapping(
               artistId,
               albumDetails.release_group_metadata?.artist?.artists?.[0]?.name ??
@@ -4045,7 +4049,7 @@ musicRoutes.get('/:id', async (req, res, next) => {
           )
         : Promise.resolve(null),
       trackArtistsToMap.length > 0
-        ? extras.wait(
+        ? laterExtras.wait(
             personMapper.batchGetMappings(trackArtistsToMap).then(() =>
               getRepository(MetadataArtist).find({
                 where: { mbArtistId: In(trackArtistIds) },
@@ -4055,7 +4059,7 @@ musicRoutes.get('/:id', async (req, res, next) => {
           )
         : Promise.resolve(resolvedTrackArtistMetadata),
     ]);
-    extras.done();
+    laterExtras.done();
 
     const artistImages =
       responses[0].status === 'fulfilled' ? responses[0].value : null;

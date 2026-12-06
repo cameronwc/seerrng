@@ -81,6 +81,75 @@ describe('getMusicVariants', () => {
 describe('MusicBrainz.getReleaseGroupReleases', () => {
   afterEach(() => mock.restoreAll());
 
+  it('reads the full edition list when the answer with track lists was cut short', async () => {
+    // MusicBrainz returns fewer releases per request when track lists are
+    // included (51 of 123 for one large release group)
+    const get = mock.method(
+      MusicBrainz.prototype as unknown as {
+        get: (endpoint: string, config?: unknown) => Promise<unknown>;
+      },
+      'get',
+      async (_endpoint: string, config?: unknown) => {
+        const inc = (config as { params: { inc: string } }).params.inc;
+        return inc === 'media+recordings'
+          ? {
+              'release-count': 3,
+              releases: [
+                {
+                  id: 'release-1',
+                  title: 'Album',
+                  media: [
+                    {
+                      'track-count': 1,
+                      tracks: [{ position: 1, title: 'One' }],
+                    },
+                  ],
+                },
+              ],
+            }
+          : {
+              'release-count': 3,
+              releases: [
+                {
+                  id: 'release-1',
+                  title: 'Album',
+                  media: [{ 'track-count': 1 }],
+                },
+                {
+                  id: 'release-2',
+                  title: 'Album',
+                  media: [{ 'track-count': 2 }],
+                },
+                {
+                  id: 'release-3',
+                  title: 'Album',
+                  media: [{ 'track-count': 3 }],
+                },
+              ],
+            };
+      }
+    );
+
+    const releases = await new MusicBrainz().getReleaseGroupReleases({
+      releaseGroupId: GROUP,
+    });
+
+    assert.deepEqual(
+      get.mock.calls.map(
+        (call) => (call.arguments[1] as { params: { inc: string } }).params.inc
+      ),
+      ['media+recordings', 'media']
+    );
+    assert.deepEqual(
+      releases.map((release) => [release.id, release.tracks?.length]),
+      [
+        ['release-1', 1],
+        ['release-2', undefined],
+        ['release-3', undefined],
+      ]
+    );
+  });
+
   it('asks for the track lists with the releases and returns them', async () => {
     const get = mock.method(
       MusicBrainz.prototype as unknown as {

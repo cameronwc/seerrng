@@ -100,8 +100,19 @@ const copyPlain = (value: unknown, depth: number): unknown => {
   if (prototype !== Object.prototype && prototype !== null) throw NOT_PLAIN;
   const copy: Record<string, unknown> =
     prototype === null ? Object.create(null) : {};
-  for (const key of Object.keys(value))
-    copy[key] = copyPlain((value as Record<string, unknown>)[key], depth + 1);
+  for (const key of Object.keys(value)) {
+    const inner = copyPlain((value as Record<string, unknown>)[key], depth + 1);
+    // JSON.parse makes "__proto__" an ordinary own key; assigning to it would
+    // set the copy's prototype instead
+    if (key === '__proto__')
+      Object.defineProperty(copy, key, {
+        value: inner,
+        writable: true,
+        enumerable: true,
+        configurable: true,
+      });
+    else copy[key] = inner;
+  }
   return copy;
 };
 

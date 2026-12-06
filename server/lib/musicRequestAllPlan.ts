@@ -1248,6 +1248,7 @@ interface EditionSource {
       title: string;
       disambiguation?: string | null;
       trackCount: number;
+      tracks?: { title: string; lengthMs?: number }[];
     }[]
   >;
   getReleaseTracks(options: {
@@ -1305,10 +1306,13 @@ export const loadReleaseGroupEditions = async (
       .slice(0, MAX_EDITIONS_PER_GROUP);
     editions = [];
     for (const release of picked) {
-      const tracks = await withTimeout(
-        source.getReleaseTracks({ releaseId: release.id }),
-        EDITION_TIMEOUT_MS
-      ).catch(() => null);
+      // the release list normally carries each edition's songs already
+      const tracks =
+        release.tracks ??
+        (await withTimeout(
+          source.getReleaseTracks({ releaseId: release.id }),
+          EDITION_TIMEOUT_MS
+        ).catch(() => null));
       if (!tracks?.length) continue;
       editions.push({
         releaseMbid: release.id,

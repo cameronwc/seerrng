@@ -56,6 +56,12 @@ const LIBRARY_CACHE_TTL_SECONDS = 60;
 // An expired library snapshot younger than this answers at once while a new
 // one is read; an older one waits for the new read.
 const LIBRARY_SNAPSHOT_MAX_STALE_MS = 10 * 60_000;
+// After a failed read, Lidarr is not asked again for this long: the snapshot
+// answers meanwhile, and no request waits on a read that will time out.
+const LIBRARY_REFRESH_RETRY_MS = 30_000;
+// A snapshot older than this no longer answers for a Lidarr that cannot be
+// read: the pages say so instead of showing a library from hours ago.
+const LIBRARY_SNAPSHOT_MAX_AGE_MS = 6 * 60 * 60_000;
 const LOOKUP_CACHE_TTL_SECONDS = 600;
 const MAX_LOOKUP_RESULTS = 50;
 const MAX_ARTWORK_BYTES = 10 * 1024 * 1024;
@@ -334,6 +340,7 @@ export class LidarrMusicProvider {
   private readonly listenbrainz = new ListenBrainzAPI();
   private librarySnapshot?: { expiresAt: number; value: LidarrLibrarySnapshot };
   private libraryLoad?: Promise<LidarrLibrarySnapshot>;
+  private libraryFailedAt = 0;
 
   constructor(private readonly settings: LidarrSettings) {
     this.api = new LidarrMusicApi({
@@ -381,8 +388,13 @@ export class LidarrMusicProvider {
             value,
             expiresAt: Date.now() + LIBRARY_CACHE_TTL_SECONDS * 1000,
           };
+          this.libraryFailedAt = 0;
         }
         return value;
+      })
+      .catch((error: unknown) => {
+        if (this.libraryLoad === load) this.libraryFailedAt = Date.now();
+        throw error;
       })
       .finally(() => {
         if (this.libraryLoad === load) this.libraryLoad = undefined;
@@ -394,19 +406,28 @@ export class LidarrMusicProvider {
   private dropLibrarySnapshot(): void {
     this.librarySnapshot = undefined;
     this.libraryLoad = undefined;
+    this.libraryFailedAt = 0;
   }
 
   /**
    * The library as of the last minute. A snapshot that expired recently still
    * answers at once while a new one is read, so no page waits for Lidarr's
    * lists; an old one (nobody looked for a while) waits for the new read, and
-   * answers anyway when Lidarr cannot be read.
+   * answers anyway when Lidarr cannot be read, for up to six hours. A failed
+   * read is not repeated for half a minute.
    */
   private async library(): Promise<LidarrLibrarySnapshot> {
     const snapshot = this.librarySnapshot;
     if (!snapshot) return this.refreshLibrary();
-    const expiredFor = Date.now() - snapshot.expiresAt;
+    const now = Date.now();
+    const expiredFor = now - snapshot.expiresAt;
     if (expiredFor < 0) return snapshot.value;
+    if (expiredFor > LIBRARY_SNAPSHOT_MAX_AGE_MS) return this.refreshLibrary();
+    if (
+      this.libraryFailedAt &&
+      now - this.libraryFailedAt < LIBRARY_REFRESH_RETRY_MS
+    )
+      return snapshot.value;
 
     const fresh = this.refreshLibrary();
     if (expiredFor < LIBRARY_SNAPSHOT_MAX_STALE_MS) {

@@ -1017,55 +1017,78 @@ class MusicBrainz extends ExternalAPI {
     if (!isValidMusicBrainzResourceId(id)) {
       throw new Error('Invalid MusicBrainz release group ID');
     }
-    const data = await this.get<{
-      releases?: Record<string, unknown>[];
-    }>(
-      '/release',
-      {
-        params: {
-          'release-group': id,
-          // with the track lists: comparing editions then needs this one
-          // request instead of one more per edition, at one request a second
-          inc: 'media+recordings',
-          status: 'official',
-          limit: 100,
-          fmt: 'json',
-        },
-      },
-      43200
-    );
-    return (Array.isArray(data?.releases) ? data.releases : [])
-      .slice(0, 100)
-      .flatMap((release) => {
-        if (!isRecord(release) || typeof release.id !== 'string') return [];
-        const media = Array.isArray(release.media) ? release.media : [];
-        const tracks = releaseTracksFromMedia(media);
-        return [
-          {
-            ...(tracks.length ? { tracks } : {}),
-            id: boundText(release.id, 128),
-            title: boundText(release.title, 300),
-            disambiguation: boundText(release.disambiguation, 300),
-            date: boundText(release.date, 16),
-            country: boundText(release.country, 8),
-            trackCount: media.reduce(
-              (sum: number, medium) =>
-                sum +
-                (isRecord(medium) ? Number(medium['track-count']) || 0 : 0),
-              0
-            ),
-            formats: [
-              ...new Set(
-                media.flatMap((medium) =>
-                  isRecord(medium) && typeof medium.format === 'string'
-                    ? [boundText(medium.format, 48)]
-                    : []
-                )
-              ),
-            ],
+    const read = (inc: string) =>
+      this.get<{
+        'release-count'?: number;
+        releases?: Record<string, unknown>[];
+      }>(
+        '/release',
+        {
+          params: {
+            'release-group': id,
+            inc,
+            status: 'official',
+            limit: 100,
+            fmt: 'json',
           },
-        ];
-      });
+        },
+        43200
+      );
+    const parse = (
+      data: { releases?: Record<string, unknown>[] } | undefined
+    ): MusicBrainzEditionRelease[] =>
+      (Array.isArray(data?.releases) ? data.releases : [])
+        .slice(0, 100)
+        .flatMap((release) => {
+          if (!isRecord(release) || typeof release.id !== 'string') return [];
+          const media = Array.isArray(release.media) ? release.media : [];
+          const tracks = releaseTracksFromMedia(media);
+          return [
+            {
+              ...(tracks.length ? { tracks } : {}),
+              id: boundText(release.id, 128),
+              title: boundText(release.title, 300),
+              disambiguation: boundText(release.disambiguation, 300),
+              date: boundText(release.date, 16),
+              country: boundText(release.country, 8),
+              trackCount: media.reduce(
+                (sum: number, medium) =>
+                  sum +
+                  (isRecord(medium) ? Number(medium['track-count']) || 0 : 0),
+                0
+              ),
+              formats: [
+                ...new Set(
+                  media.flatMap((medium) =>
+                    isRecord(medium) && typeof medium.format === 'string'
+                      ? [boundText(medium.format, 48)]
+                      : []
+                  )
+                ),
+              ],
+            },
+          ];
+        });
+
+    // With the track lists: comparing editions then needs this one request
+    // instead of one more per edition, at one request a second.
+    const withTracksData = await read('media+recordings');
+    const withTracks = parse(withTracksData);
+    const total = Number(withTracksData?.['release-count']);
+    if (!Number.isFinite(total) || withTracks.length >= Math.min(total, 100)) {
+      return withTracks;
+    }
+    // MusicBrainz returns fewer releases per request when track lists are
+    // included (51 of 123 for one large release group). Read the list again
+    // without them, so no edition is missed, and keep the track lists that
+    // did arrive.
+    const tracksById = new Map(
+      withTracks.map((release) => [release.id, release.tracks])
+    );
+    return parse(await read('media')).map((release) => {
+      const tracks = tracksById.get(release.id);
+      return tracks ? { ...release, tracks } : release;
+    });
   }
 
   /** Track titles and lengths for one release. */

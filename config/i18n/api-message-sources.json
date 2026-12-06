@@ -5756,7 +5756,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 4474,
+          "line": 4478,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve artist discography.'",
@@ -27204,7 +27204,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 4238,
+          "line": 4242,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve album details.'",
@@ -33867,7 +33867,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1079,
+          "line": 1102,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -33875,7 +33875,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1100,
+          "line": 1123,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -33883,7 +33883,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1274,
+          "line": 1297,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -39410,7 +39410,7 @@
       "callsites": [
         {
           "path": "server/lib/cache.ts",
-          "line": 202,
+          "line": 213,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Cache stale age must be a non-negative integer.'",
@@ -43431,7 +43431,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4227,
+          "line": 4231,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43439,7 +43439,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4248,
+          "line": 4252,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43447,7 +43447,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4329,
+          "line": 4333,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43455,7 +43455,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4345,
+          "line": 4349,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43463,7 +43463,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4465,
+          "line": 4469,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43471,7 +43471,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4484,
+          "line": 4488,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43479,7 +43479,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4658,
+          "line": 4662,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -44781,7 +44781,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4296,
+          "line": 4300,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist not found'",
@@ -44789,7 +44789,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4392,
+          "line": 4396,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist not found'",
@@ -45242,7 +45242,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 4336,
+          "line": 4340,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve artist details.'",
@@ -49638,7 +49638,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1186,
+          "line": 1209,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz artist ID format'",
@@ -51974,7 +51974,7 @@
       "callsites": [
         {
           "path": "server/lib/cache.ts",
-          "line": 210,
+          "line": 221,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Cache byte limit must be a positive integer.'",
@@ -60521,7 +60521,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 4276,
+          "line": 4280,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist details not available for this type'",
@@ -60529,7 +60529,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4380,
+          "line": 4384,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist details not available for this type'",
@@ -60537,7 +60537,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4516,
+          "line": 4520,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist details not available for this type'",
@@ -60894,7 +60894,7 @@
       "callsites": [
         {
           "path": "server/lib/cache.ts",
-          "line": 207,
+          "line": 218,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Cache key limit must be a positive integer.'",
@@ -60932,7 +60932,7 @@
       "callsites": [
         {
           "path": "server/lib/musicProviders/lidarr.ts",
-          "line": 706,
+          "line": 727,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Lidarr needs an artist id and a root folder to follow.'",
@@ -61139,7 +61139,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1258,
+          "line": 1281,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch Wikipedia extract: ${\n          error instanceof Error ? error.message : 'Unknown error'\n        }`",
@@ -61172,7 +61172,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4667,
+          "line": 4671,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve similar artists.'",
@@ -62946,7 +62946,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1258,
+          "line": 1281,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch Wikipedia extract: ${\n          error instanceof Error ? error.message : 'Unknown error'\n        }`",
@@ -70727,7 +70727,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1299,
+          "line": 1322,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release group: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -71678,7 +71678,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1299,
+          "line": 1322,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release group: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -79048,7 +79048,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 670,
+      "line": 691,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      inLibrary: Boolean(artist),\n      // following = new releases are fetched as they come out\n      following: Boolean(\n        artist?.monitored && (artist.monitorNewItems ?? 'all') === 'all'\n      ),\n    }",
@@ -79057,7 +79057,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 683,
+      "line": 704,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "LidarrMusicProvider.followStatus(await this.findArtist(mbid, true))",
@@ -79066,7 +79066,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 746,
+      "line": 767,
       "kind": "authored-message-variable",
       "field": "reason",
       "expression": "[\n        text(record.errorMessage, 300),\n        ...(record.statusMessages ?? []).flatMap((message) =>\n          (message.messages ?? []).map((line) => text(line, 200))\n        ),\n      ]\n        .filter(Boolean)\n        .join('; ')",
@@ -79075,7 +79075,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 1200,
+      "line": 1221,
       "kind": "authored-message-field",
       "field": "because",
       "expression": "seed.artistName",
@@ -87526,7 +87526,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4151,
+      "line": 4155,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87535,7 +87535,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4151,
+      "line": 4155,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87544,7 +87544,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4233,
+      "line": 4237,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -87553,7 +87553,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4333,
+      "line": 4337,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error.message",
@@ -87562,7 +87562,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4358,
+      "line": 4362,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSlider.error",
@@ -87571,7 +87571,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4469,
+      "line": 4473,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error.message",
@@ -87580,7 +87580,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4662,
+      "line": 4666,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error.message",

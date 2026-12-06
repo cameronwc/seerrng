@@ -176,6 +176,22 @@ describe('Cache value copies', () => {
     assert.strictEqual(cache.data.get('fn'), undefined);
   });
 
+  it('keeps a "__proto__" key from provider JSON as an ordinary key', () => {
+    const cache = newCache();
+    const fromProvider = JSON.parse('{"name":"x","__proto__":{"injected":1}}');
+    cache.data.set('key', fromProvider);
+
+    const read = cache.data.get<Record<string, unknown>>('key');
+
+    assert.ok(read);
+    assert.strictEqual(Object.getPrototypeOf(read), Object.prototype);
+    assert.deepStrictEqual(
+      Object.getOwnPropertyDescriptor(read, '__proto__')?.value,
+      { injected: 1 }
+    );
+    assert.strictEqual((read as { injected?: number }).injected, undefined);
+  });
+
   it('copies a value that refers to itself', () => {
     const cache = newCache();
     const loop: { name: string; self?: unknown } = { name: 'loop' };

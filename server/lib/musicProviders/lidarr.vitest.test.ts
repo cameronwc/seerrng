@@ -291,6 +291,50 @@ describe('LidarrMusicProvider', () => {
     expect(later.owned.has(ALBUM)).toBe(true);
   });
 
+  it('does not ask a failing Lidarr again on every read: it waits half a minute first', async () => {
+    const time = clock();
+    let fail = false;
+    const get = mockLidarr((endpoint) => {
+      if (fail) throw new Error('Lidarr is down');
+      return library(endpoint);
+    });
+    const provider = new LidarrMusicProvider(lidarrSettings());
+    await provider.getLibraryArtistReleaseGroups(ARTIST);
+    fail = true;
+    time.advance(61_000);
+    await provider.getLibraryArtistReleaseGroups(ARTIST);
+    await settle();
+    const afterFirstFailure = get.mock.calls.length;
+
+    time.advance(5_000);
+    await provider.getLibraryArtistReleaseGroups(ARTIST);
+    await settle();
+    expect(get.mock.calls.length).toBe(afterFirstFailure);
+
+    time.advance(30_000);
+    await provider.getLibraryArtistReleaseGroups(ARTIST);
+    await settle();
+    expect(get.mock.calls.length).toBeGreaterThan(afterFirstFailure);
+  });
+
+  it('stops answering from a snapshot more than six hours old when Lidarr cannot be read', async () => {
+    const time = clock();
+    let fail = false;
+    mockLidarr((endpoint) => {
+      if (fail) throw new Error('Lidarr is down');
+      return library(endpoint);
+    });
+    const provider = new LidarrMusicProvider(lidarrSettings());
+    await provider.getLibraryArtistReleaseGroups(ARTIST);
+    fail = true;
+
+    time.advance(7 * 60 * 60_000);
+
+    await expect(
+      provider.getLibraryArtistReleaseGroups(ARTIST)
+    ).rejects.toThrow();
+  });
+
   it('fails when Lidarr cannot be read and there is no snapshot yet', async () => {
     mockLidarr(() => {
       throw new Error('Lidarr is down');
