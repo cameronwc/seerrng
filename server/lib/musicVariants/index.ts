@@ -108,9 +108,12 @@ export const getMusicVariants = async (
 
   const tracks = new Map<string, string[]>();
   for (const release of compare) {
-    const list = await musicbrainz
-      .getReleaseTracks({ releaseId: release.id })
-      .catch(() => []);
+    // the release list normally carries each edition's songs already
+    const list =
+      release.tracks ??
+      (await musicbrainz
+        .getReleaseTracks({ releaseId: release.id })
+        .catch(() => []));
     tracks.set(
       release.id,
       list.map((track) => track.title)

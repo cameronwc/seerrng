@@ -2,6 +2,7 @@ import ListenBrainzAPI from '@server/api/listenbrainz';
 import LidarrAPI from '@server/api/servarr/lidarr';
 import type * as settingsModule from '@server/lib/settings';
 import { getSettings, type LidarrSettings } from '@server/lib/settings';
+import axios from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@server/lib/settings', async (importOriginal) => ({
@@ -299,6 +300,48 @@ describe('LidarrMusicProvider', () => {
     await expect(
       provider.getLibraryArtistReleaseGroups(ARTIST)
     ).rejects.toThrow();
+  });
+
+  it("checks for a cover with Cover Art Archive's first answer only, not its redirects", async () => {
+    // CAA answers 307 at once when it has a cover; following the redirect to
+    // archive.org's storage took about 3 s per album
+    const head = vi
+      .spyOn(axios, 'head')
+      .mockResolvedValue({ status: 307 } as Awaited<
+        ReturnType<typeof axios.head>
+      >);
+    const provider = new LidarrMusicProvider(lidarrSettings());
+    const mbid = 'f1392450-e666-3926-a536-22c65f83aaa1';
+
+    const url = await provider.getAlbumArtUrl(mbid, 'Radiohead', 'OK Computer');
+
+    expect(url).toBe(
+      `https://coverartarchive.org/release-group/${mbid}/front-500`
+    );
+    expect(head.mock.calls[0][1]).toMatchObject({ maxRedirects: 0 });
+    expect(deezer.searchAlbums).not.toHaveBeenCalled();
+  });
+
+  it('looks the cover up on Deezer when Cover Art Archive has none', async () => {
+    vi.spyOn(axios, 'head').mockResolvedValue({ status: 404 } as Awaited<
+      ReturnType<typeof axios.head>
+    >);
+    deezer.searchAlbums.mockResolvedValue([
+      {
+        artistName: 'Radiohead',
+        title: 'OK Computer',
+        coverXl: 'https://cdn.deezer.example/ok.jpg',
+      },
+    ]);
+    const provider = new LidarrMusicProvider(lidarrSettings());
+
+    const url = await provider.getAlbumArtUrl(
+      'f1392450-e666-3926-a536-22c65f83aaa2',
+      'Radiohead',
+      'OK Computer'
+    );
+
+    expect(url).toBe('https://cdn.deezer.example/ok.jpg');
   });
 
   it('loads the full library once for concurrent reads on one provider', async () => {

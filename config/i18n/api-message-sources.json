@@ -49,7 +49,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 756,
+          "line": 777,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search recordings: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -1058,7 +1058,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 710,
+          "line": 731,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search albums: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -3621,7 +3621,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 981,
+          "line": 1002,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release labels: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -5129,7 +5129,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 531,
+          "line": 552,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Cannot verify album identity'",
@@ -6152,7 +6152,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 921,
+          "line": 942,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release group ID'",
@@ -6160,7 +6160,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 997,
+          "line": 1018,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release group ID'",
@@ -6459,7 +6459,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 851,
+          "line": 872,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search release groups by tag: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -6756,7 +6756,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 657,
+          "line": 678,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'MusicBrainz returned no valid artist result.'",
@@ -6821,7 +6821,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 579,
+          "line": 600,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid album catalogue item'",
@@ -15923,7 +15923,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 550,
+          "line": 571,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Unverified artist'",
@@ -16177,7 +16177,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 905,
+          "line": 926,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search artists: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -16998,7 +16998,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 981,
+          "line": 1002,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release labels: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -31087,7 +31087,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 596,
+          "line": 617,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Artist catalogue exceeds its limit'",
@@ -33859,7 +33859,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 963,
+          "line": 984,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -33867,7 +33867,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1054,
+          "line": 1079,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -33875,7 +33875,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1092,
+          "line": 1100,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -33883,7 +33883,7 @@
         },
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1266,
+          "line": 1274,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz release ID'",
@@ -33956,7 +33956,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 594,
+          "line": 615,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Incomplete artist catalogue'",
@@ -33994,7 +33994,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 942,
+          "line": 963,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'MusicBrainz returned an invalid release group.'",
@@ -46343,7 +46343,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 539,
+          "line": 560,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid artist ID'",
@@ -47747,7 +47747,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 710,
+          "line": 731,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search albums: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -49638,7 +49638,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1178,
+          "line": 1186,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid MusicBrainz artist ID format'",
@@ -60502,7 +60502,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 905,
+          "line": 926,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search artists: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -61114,7 +61114,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 947,
+          "line": 968,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release group details: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -61139,7 +61139,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1250,
+          "line": 1258,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch Wikipedia extract: ${\n          error instanceof Error ? error.message : 'Unknown error'\n        }`",
@@ -62946,7 +62946,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1250,
+          "line": 1258,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch Wikipedia extract: ${\n          error instanceof Error ? error.message : 'Unknown error'\n        }`",
@@ -63542,7 +63542,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 947,
+          "line": 968,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release group details: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -65302,7 +65302,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 575,
+          "line": 596,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Artist catalogue exceeds its limit or is incomplete'",
@@ -66686,7 +66686,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 756,
+          "line": 777,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search recordings: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -70011,7 +70011,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 660,
+          "line": 681,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'MusicBrainz connection test failed.'",
@@ -70689,7 +70689,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 851,
+          "line": 872,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to search release groups by tag: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -70727,7 +70727,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1291,
+          "line": 1299,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release group: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -71678,7 +71678,7 @@
       "callsites": [
         {
           "path": "server/api/musicbrainz/index.ts",
-          "line": 1291,
+          "line": 1299,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[MusicBrainz] Failed to fetch release group: ${\n          e instanceof Error ? e.message : 'Unknown error'\n        }`",
@@ -74107,7 +74107,7 @@
     },
     {
       "path": "server/api/musicbrainz/index.ts",
-      "line": 416,
+      "line": 437,
       "kind": "authored-message-variable",
       "field": "loggedMusicBrainzEndpointWarnings",
       "expression": "new Set<string>()",

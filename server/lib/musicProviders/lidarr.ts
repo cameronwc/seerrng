@@ -1325,10 +1325,15 @@ export class LidarrMusicProvider {
     const caa = `https://coverartarchive.org/release-group/${encodeURIComponent(
       mbid.trim().toLowerCase()
     )}/front-500`;
+    // Cover Art Archive's own answer says whether it has a cover (a redirect)
+    // or not (404). Its redirects lead to archive.org's storage, which took
+    // about 3 s per album to answer, so they are not followed. A cover whose
+    // thumbnail archive.org has not made yet shows as a broken image until
+    // it has.
     const head = await axios
       .head(caa, {
         timeout: ALBUM_ART_TIMEOUT_MS,
-        maxRedirects: 5,
+        maxRedirects: 0,
         validateStatus: () => true,
       })
       .catch(() => null);

@@ -390,6 +390,8 @@ export interface MusicBrainzEditionRelease {
   country: string;
   trackCount: number;
   formats: string[];
+  /** The release's songs, when the answer carried them. */
+  tracks?: MusicBrainzReleaseTrack[];
 }
 
 export interface MusicBrainzReleaseTrack {
@@ -398,6 +400,25 @@ export interface MusicBrainzReleaseTrack {
   title: string;
   lengthMs?: number;
 }
+
+/** The songs of a release's media, as MusicBrainz lists them. */
+const releaseTracksFromMedia = (media: unknown[]): MusicBrainzReleaseTrack[] =>
+  media.slice(0, 20).flatMap((medium, mediumIndex) =>
+    (isRecord(medium) && Array.isArray(medium.tracks) ? medium.tracks : [])
+      .slice(0, 200)
+      .flatMap((track: unknown) =>
+        isRecord(track)
+          ? [
+              {
+                disc: mediumIndex + 1,
+                position: Number(track.position) || 0,
+                title: boundText(track.title, 300),
+                lengthMs: Number(track.length) || undefined,
+              },
+            ]
+          : []
+      )
+  );
 
 const PUBLIC_MUSICBRAINZ_BASE_URL = 'https://musicbrainz.org/ws/2';
 const DEFAULT_CUSTOM_MUSICBRAINZ_REQUESTS_PER_SECOND = 50;
@@ -1003,7 +1024,9 @@ class MusicBrainz extends ExternalAPI {
       {
         params: {
           'release-group': id,
-          inc: 'media',
+          // with the track lists: comparing editions then needs this one
+          // request instead of one more per edition, at one request a second
+          inc: 'media+recordings',
           status: 'official',
           limit: 100,
           fmt: 'json',
@@ -1016,8 +1039,10 @@ class MusicBrainz extends ExternalAPI {
       .flatMap((release) => {
         if (!isRecord(release) || typeof release.id !== 'string') return [];
         const media = Array.isArray(release.media) ? release.media : [];
+        const tracks = releaseTracksFromMedia(media);
         return [
           {
+            ...(tracks.length ? { tracks } : {}),
             id: boundText(release.id, 128),
             title: boundText(release.title, 300),
             disambiguation: boundText(release.disambiguation, 300),
@@ -1058,24 +1083,7 @@ class MusicBrainz extends ExternalAPI {
       { params: { inc: 'recordings', fmt: 'json' } },
       43200
     );
-    return (Array.isArray(data?.media) ? data.media : [])
-      .slice(0, 20)
-      .flatMap((medium, mediumIndex) =>
-        (isRecord(medium) && Array.isArray(medium.tracks) ? medium.tracks : [])
-          .slice(0, 200)
-          .flatMap((track: unknown) =>
-            isRecord(track)
-              ? [
-                  {
-                    disc: mediumIndex + 1,
-                    position: Number(track.position) || 0,
-                    title: boundText(track.title, 300),
-                    lengthMs: Number(track.length) || undefined,
-                  },
-                ]
-              : []
-          )
-      );
+    return releaseTracksFromMedia(Array.isArray(data?.media) ? data.media : []);
   }
 
   /**
