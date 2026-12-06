@@ -64,3 +64,63 @@ test('with no service at all, neither format has one', () => {
     anyQuality: false,
   });
 });
+
+// the request body
+const { musicRequestBody } = await import('../src/musicFormatServices.ts');
+
+test('an album request from someone who cannot choose options is just the album and the service', () => {
+  assert.deepEqual(
+    musicRequestBody({
+      albumId: 'album-id',
+      serverId: 0,
+      canChoose: false,
+      options: { profileId: 9 },
+    }),
+    { mediaType: 'music', mediaId: 'album-id', serverId: 0 }
+  );
+});
+
+test('an album request carries the chosen options but never requesterSelectedOptions', () => {
+  // the server accepts requesterSelectedOptions for movies and TV only, and
+  // refused every album request that carried it
+  const body = musicRequestBody({
+    albumId: 'album-id',
+    serverId: 0,
+    canChoose: true,
+    options: {
+      serverId: 0,
+      profileId: 1,
+      metadataProfileId: 1,
+      rootFolder: '/data/media/music',
+      tags: [3],
+      requesterSelectedOptions: {
+        tags: true,
+        profile: true,
+        rootFolder: true,
+        metadataProfile: true,
+      },
+    },
+  });
+
+  assert.deepEqual(body, {
+    mediaType: 'music',
+    mediaId: 'album-id',
+    serverId: 0,
+    profileId: 1,
+    metadataProfileId: 1,
+    rootFolder: '/data/media/music',
+    tags: [3],
+  });
+});
+
+test("an album request falls back to the button's service when none was chosen", () => {
+  assert.equal(
+    musicRequestBody({
+      albumId: 'a',
+      serverId: 4,
+      canChoose: true,
+      options: {},
+    }).serverId,
+    4
+  );
+});

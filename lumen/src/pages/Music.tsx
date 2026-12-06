@@ -126,7 +126,7 @@ import {
 import { useApi, usePaged, usePublicSettings } from '../hooks';
 import { pluralMessage, useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
-import { musicFormatServices } from '../musicFormatServices';
+import { musicFormatServices, musicRequestBody } from '../musicFormatServices';
 import { openPlayer } from '../musicPlayback';
 import {
   isAlbumDownloading,
@@ -323,22 +323,14 @@ function MusicRequestSheet({
         try {
           const result = await api<{ status?: number }>('/request', {
             method: 'POST',
-            body: JSON.stringify({
-              mediaType: 'music',
-              mediaId: album.id,
-              serverId: options.serverId ?? initialServerId,
-              ...(canChoose
-                ? {
-                    ...options,
-                    requesterSelectedOptions: {
-                      tags: options.tags !== undefined,
-                      profile: options.profileId !== undefined,
-                      metadataProfile: options.metadataProfileId !== undefined,
-                      rootFolder: !!options.rootFolder,
-                    },
-                  }
-                : {}),
-            }),
+            body: JSON.stringify(
+              musicRequestBody({
+                albumId: album.id,
+                serverId: initialServerId,
+                canChoose,
+                options,
+              })
+            ),
           });
           if (result?.status === 4)
             throw new Error(

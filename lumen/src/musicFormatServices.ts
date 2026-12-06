@@ -1,5 +1,5 @@
 // Which music service an album's "Request MP3" and "Request FLAC" buttons use.
-import type { MusicServiceSummary } from './api';
+import type { MusicServiceSummary, RequestOptions } from './api';
 
 type MusicFormat = 'mp3' | 'flac';
 
@@ -40,4 +40,35 @@ export const musicFormatServices = <
     };
   }
   return { options: services, anyQuality: true };
+};
+
+/**
+ * What an album request sends. Someone who may choose request options sends
+ * the ones they chose (service, quality profile, metadata profile, folder,
+ * tags); everyone else sends only the album and the service.
+ *
+ * It never carries `requesterSelectedOptions`: the server accepts that field
+ * for new movie and TV requests only and refused every album request that had
+ * it ("requesterSelectedOptions must NOT have additional properties"). Without
+ * it the server treats the options that are present as chosen.
+ */
+export const musicRequestBody = ({
+  albumId,
+  serverId,
+  canChoose,
+  options,
+}: {
+  albumId: string;
+  serverId: number;
+  canChoose: boolean;
+  options: RequestOptions;
+}): Record<string, unknown> => {
+  const chosen: Record<string, unknown> = canChoose ? { ...options } : {};
+  delete chosen.requesterSelectedOptions;
+  return {
+    mediaType: 'music',
+    mediaId: albumId,
+    ...chosen,
+    serverId: (canChoose ? options.serverId : undefined) ?? serverId,
+  };
 };

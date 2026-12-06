@@ -1037,14 +1037,12 @@ export function AdvancedOptions({
     const base = picked4k === undefined ? { ...o } : { ...o, is4k: picked4k };
     if (ignoreQuota) base.ignoreQuota = true;
     if (seriesId) base.sonarrSeasonType = seasonOverride;
-    if (!initial && (o.tags !== undefined || kind === 'music')) {
+    // movies and TV only: the server refuses this field on a music request
+    if (!initial && kind !== 'music' && o.tags !== undefined) {
       base.requesterSelectedOptions = {
-        tags: kind === 'music' ? o.tags !== undefined : true,
+        tags: true,
         profile: o.profileId !== undefined,
         rootFolder: !!o.rootFolder,
-        ...(kind === 'music'
-          ? { metadataProfile: o.metadataProfileId !== undefined }
-          : {}),
         ...(kind === 'tv'
           ? { languageProfile: o.languageProfileId !== undefined }
           : {}),
