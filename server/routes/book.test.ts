@@ -293,6 +293,77 @@ describe('GET /book/:id', () => {
     }
   });
 
+  const withOneBookshelf = () => {
+    mock.method(
+      ReadarrAPI.prototype as unknown as {
+        ensureProvider: () => Promise<void>;
+      },
+      'ensureProvider',
+      async () => undefined
+    );
+    const settings = getSettings();
+    const priorReadarr = settings.readarr;
+    settings.readarr = [
+      {
+        id: 0,
+        hostname: 'bookshelf.test',
+        port: 8787,
+        apiKey: 'test-key',
+        useSsl: false,
+        baseUrl: '',
+        serviceType: 'ebook',
+      } as ReadarrSettings,
+    ];
+    return () => {
+      settings.readarr = priorReadarr;
+    };
+  };
+
+  it('answers from Open Library without waiting for a slow series lookup, and says the series is pending', async () => {
+    mockBookDetails();
+    const restore = withOneBookshelf();
+    // the library's catalog can take 12 s to answer a lookup, or fail
+    const lookup = mock.method(
+      ReadarrAPI.prototype,
+      'lookupBook',
+      () =>
+        new Promise<never[]>((resolve) => {
+          setTimeout(() => resolve([]), 4_000).unref();
+        })
+    );
+
+    try {
+      const agent = await login();
+      const startedAt = Date.now();
+      const response = await agent.get('/book/OL45804W');
+      const tookMs = Date.now() - startedAt;
+
+      assert.strictEqual(response.status, 200);
+      assert.strictEqual(response.body.title, 'The Test Book');
+      assert.strictEqual(response.body.seriesPending, true);
+      assert.strictEqual(lookup.mock.callCount(), 1);
+      assert.ok(tookMs < 2_000, `book page took ${tookMs} ms`);
+    } finally {
+      restore();
+    }
+  });
+
+  it('does not call the series pending when the lookup answers in time', async () => {
+    mockBookDetails();
+    const restore = withOneBookshelf();
+    mock.method(ReadarrAPI.prototype, 'lookupBook', async () => []);
+
+    try {
+      const agent = await login();
+      const response = await agent.get('/book/OL45804W');
+
+      assert.strictEqual(response.status, 200);
+      assert.strictEqual(response.body.seriesPending, undefined);
+    } finally {
+      restore();
+    }
+  });
+
   it('rejects malformed book IDs before calling OpenLibrary', async () => {
     const getWork = mock.method(OpenLibraryAPI.prototype, 'getWork');
     const getWorkEditions = mock.method(

@@ -57,6 +57,9 @@ import rateLimit from 'express-rate-limit';
 const bookRoutes = Router();
 const MAX_BOOK_SEARCH_QUERY_LENGTH = 256;
 const MAX_OPENLIBRARY_WORK_ID_LENGTH = 128;
+// How long a book page waits for its series from the library's catalog.
+const BOOK_SERIES_LOOKUP_WAIT_MS = 400;
+
 export const BOOK_RATE_LIMIT = {
   windowMs: 60 * 1000,
   limit: 30,
@@ -544,15 +547,29 @@ bookRoutes.get('/:id', async (req, res, next) => {
     };
 
     const settings = getSettings();
-    const [librarySeries, bookshelfSeriesResults] = await Promise.all([
+    // The book's series comes from the library's catalog, whose lookup can
+    // take 12 s or fail. The page does not wait for it: it answers with what
+    // Open Library gave and says the series is still coming, the lookup
+    // finishes on its own, and the page's next ask has it.
+    const seriesLookup = bookDetails.isbn13
+      ? searchBookshelfCatalogs(settings.readarr, `isbn:${bookDetails.isbn13}`)
+      : Promise.resolve([]);
+    let seriesTimer: NodeJS.Timeout | undefined;
+    const [librarySeries, seriesAnswer] = await Promise.all([
       getBookshelfLibraryBookSeries(settings.readarr, media),
-      bookDetails.isbn13
-        ? searchBookshelfCatalogs(
-            settings.readarr,
-            `isbn:${bookDetails.isbn13}`
-          )
-        : Promise.resolve([]),
+      Promise.race([
+        seriesLookup.catch(() => []),
+        new Promise<null>((resolve) => {
+          seriesTimer = setTimeout(
+            () => resolve(null),
+            BOOK_SERIES_LOOKUP_WAIT_MS
+          );
+          seriesTimer.unref?.();
+        }),
+      ]).finally(() => clearTimeout(seriesTimer)),
     ]);
+    const seriesPending = seriesAnswer === null;
+    const bookshelfSeriesResults = seriesAnswer ?? [];
     const matchingSeries = bookshelfSeriesResults
       .filter((result) =>
         result.isbnCandidates?.some(
@@ -586,7 +603,14 @@ bookRoutes.get('/:id', async (req, res, next) => {
 
     return res
       .status(200)
-      .json(filterEntityResponse(bookDetailsWithSeries, req.user));
+      .json(
+        filterEntityResponse(
+          seriesPending
+            ? { ...bookDetailsWithSeries, seriesPending: true }
+            : bookDetailsWithSeries,
+          req.user
+        )
+      );
   } catch (e) {
     logger.error('Failed to retrieve book details', {
       label: 'Book',

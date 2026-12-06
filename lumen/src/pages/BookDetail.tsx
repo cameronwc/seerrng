@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   api,
@@ -282,6 +282,20 @@ export default function BookDetail() {
     `/book/${encodeURIComponent(plainId)}${lookup}`,
     { currentPathOnly: true }
   );
+  // SeerrNG answers before the library's catalog has said which series the book is in (that
+  // lookup can take 12 s): ask again every 5 s, a few times, until the series is there
+  const { revalidate: revalidateFirst } = first;
+  const [seriesRetries, setSeriesRetries] = useState(0);
+  useEffect(() => setSeriesRetries(0), [plainId]);
+  const seriesPending = Boolean(first.data?.seriesPending);
+  useEffect(() => {
+    if (!seriesPending || seriesRetries >= 4) return;
+    const timer = window.setTimeout(() => {
+      setSeriesRetries((n) => n + 1);
+      revalidateFirst();
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [seriesPending, seriesRetries, revalidateFirst]);
   // the same book already saved without the lookup title shows at once while this one loads,
   // instead of a blank page
   const firstData =

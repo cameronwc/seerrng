@@ -9428,7 +9428,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 472,
+          "line": 475,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book not found'",
@@ -9436,7 +9436,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 502,
+          "line": 505,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book not found'",
@@ -9444,7 +9444,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 616,
+          "line": 640,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book not found'",
@@ -9452,7 +9452,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 656,
+          "line": 680,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book not found'",
@@ -12085,7 +12085,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 438,
+          "line": 441,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -12093,7 +12093,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 593,
+          "line": 617,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -12101,7 +12101,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 648,
+          "line": 672,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12109,7 +12109,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 671,
+          "line": 695,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12117,7 +12117,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 724,
+          "line": 748,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -16565,7 +16565,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 192,
+          "line": 195,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book ID is invalid.'",
@@ -16573,7 +16573,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 221,
+          "line": 224,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Book ID is invalid.'",
@@ -23657,7 +23657,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 199,
+          "line": 202,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book series metadata is unavailable.'",
@@ -27389,7 +27389,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 676,
+          "line": 700,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve book ratings.'",
@@ -34095,7 +34095,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 105,
+          "line": 108,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid book format.'",
@@ -40088,7 +40088,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 596,
+          "line": 620,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve book details.'",
@@ -45030,7 +45030,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 441,
+          "line": 444,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to search books.'",
@@ -46778,7 +46778,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 684,
+          "line": 708,
           "kind": "response-body",
           "field": "body",
           "expression": "'Book cover not found'",
@@ -46786,7 +46786,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 694,
+          "line": 718,
           "kind": "response-body",
           "field": "body",
           "expression": "'Book cover not found'",
@@ -46794,7 +46794,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 703,
+          "line": 727,
           "kind": "response-body",
           "field": "body",
           "expression": "'Book cover not found'",
@@ -46802,7 +46802,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 726,
+          "line": 750,
           "kind": "response-body",
           "field": "body",
           "expression": "'Book cover not found'",
@@ -47915,7 +47915,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 112,
+          "line": 115,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Media category is disabled.'",
@@ -66602,7 +66602,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 148,
+          "line": 151,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book library is unavailable. Please try again.'",
@@ -66610,7 +66610,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 469,
+          "line": 472,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book library is unavailable. Please try again.'",
@@ -84142,7 +84142,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 144,
+      "line": 147,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -84151,7 +84151,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 144,
+      "line": 147,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -84160,7 +84160,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 360,
+      "line": 363,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -84169,7 +84169,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 438,
+      "line": 441,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -84178,7 +84178,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 455,
+      "line": 458,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "lookupTitle.error",
@@ -84187,7 +84187,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 593,
+      "line": 617,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -84196,7 +84196,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 607,
+      "line": 631,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "lookupTitle.error",
@@ -84205,7 +84205,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 648,
+      "line": 672,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -84214,7 +84214,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 671,
+      "line": 695,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -84223,7 +84223,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 717,
+      "line": 741,
       "kind": "response-body",
       "field": "body",
       "expression": "cover.imageBuffer",
@@ -84232,7 +84232,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 724,
+      "line": 748,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",

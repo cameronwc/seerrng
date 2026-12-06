@@ -258,6 +258,8 @@ export interface BookResult {
   ratingsCount?: number;
   subjects?: string[];
   series?: { id?: string; title?: string; position?: string }[];
+  /** SeerrNG answered before the library's catalog said which series this is in. */
+  seriesPending?: boolean;
   mediaInfo?: MediaInfo;
 }
 export interface Paged<T> {
