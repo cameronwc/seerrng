@@ -48,6 +48,7 @@ import {
 } from '@server/lib/externalIds';
 import { musicMatchKey } from '@server/lib/musicSearch';
 import type { LidarrSettings } from '@server/lib/settings';
+import { timeStep } from '@server/lib/stepTiming';
 import { createSafeHttpRequestOptions } from '@server/utils/security';
 import axios from 'axios';
 
@@ -1330,13 +1331,15 @@ export class LidarrMusicProvider {
     // about 3 s per album to answer, so they are not followed. A cover whose
     // thumbnail archive.org has not made yet shows as a broken image until
     // it has.
-    const head = await axios
-      .head(caa, {
-        timeout: ALBUM_ART_TIMEOUT_MS,
-        maxRedirects: 0,
-        validateStatus: () => true,
-      })
-      .catch(() => null);
+    const head = await timeStep('albumArt', 'coverArtArchive', () =>
+      axios
+        .head(caa, {
+          timeout: ALBUM_ART_TIMEOUT_MS,
+          maxRedirects: 0,
+          validateStatus: () => true,
+        })
+        .catch(() => null)
+    );
     if (head && head.status >= 200 && head.status < 400) url = caa;
     if (!url && artist && title) {
       const albums = await this.deezer

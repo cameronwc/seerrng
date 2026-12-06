@@ -40,6 +40,7 @@ import {
   getBookshelfBookLibrary,
   getBookshelfLibraryBookSeries,
   parseBookshelfBookId,
+  primeBookshelfLibraryRecord,
   searchBookshelfCatalogs,
 } from '@server/utils/bookshelfCatalog';
 import { filterEntityResponse } from '@server/utils/entityResponse';
@@ -59,6 +60,8 @@ const MAX_BOOK_SEARCH_QUERY_LENGTH = 256;
 const MAX_OPENLIBRARY_WORK_ID_LENGTH = 128;
 // How long a book page waits for its series from the library's catalog.
 const BOOK_SERIES_LOOKUP_WAIT_MS = 400;
+// How long the page of a book the library already has waits for its blurb.
+const BOOK_DETAILS_LOOKUP_WAIT_MS = 400;
 
 export const BOOK_RATE_LIMIT = {
   windowMs: 60 * 1000,
@@ -458,13 +461,44 @@ bookRoutes.get('/:id', async (req, res, next) => {
       return res.status(400).json({ status: 400, message: lookupTitle.error });
     }
     const settings = getSettings();
+    // A book the library already has starts from the library's own record
+    // (one quick request) instead of waiting for the catalog lookup.
+    try {
+      const canonicalId = canonicalizeBookshelfBookId(req.params.id);
+      const owned = (
+        await findBookMediaForBookResults([{ id: canonicalId }], req.user)
+      ).get(canonicalId);
+      const server = settings.readarr.find(
+        (candidate) => candidate.id === bookshelfId.serviceId
+      );
+      const libraryBookId =
+        !owned || !server
+          ? undefined
+          : server.serviceType === 'audiobook'
+            ? owned.audiobookServiceId === server.id
+              ? owned.audiobookExternalServiceId
+              : undefined
+            : owned.serviceId === server.id
+              ? owned.externalServiceId
+              : undefined;
+      await primeBookshelfLibraryRecord(
+        settings.readarr,
+        req.params.id,
+        libraryBookId
+      );
+    } catch {
+      // the page falls back to the catalog lookup
+    }
     let details;
     try {
       details = await getBookshelfBookDetails(
         settings.readarr,
         req.params.id,
         lookupTitle.value,
-        { failOnUnavailable: true }
+        {
+          failOnUnavailable: true,
+          thinRecordWaitMs: BOOK_DETAILS_LOOKUP_WAIT_MS,
+        }
       );
     } catch {
       return res
@@ -509,8 +543,18 @@ bookRoutes.get('/:id', async (req, res, next) => {
 
   try {
     const openLibrary = new OpenLibraryAPI();
+    const workLookup = openLibrary.getWork(bookId);
+    // The author's name needs only the work: ask for it as soon as that is
+    // back, alongside the editions and the library match, not after them
+    // (Open Library can take over a second for each).
+    const authorLookup = workLookup
+      .then((found) => {
+        const id = found.authors?.[0]?.author.key.replace('/authors/', '');
+        return id ? openLibrary.getAuthor(id) : undefined;
+      })
+      .catch(() => undefined);
     const [work, editions, onUserWatchlist] = await Promise.all([
-      openLibrary.getWork(bookId),
+      workLookup,
       openLibrary.getWorkEditions(bookId).catch(() => ({
         size: 0,
         entries: [],
@@ -531,10 +575,7 @@ bookRoutes.get('/:id', async (req, res, next) => {
       editions.entries,
       req.user
     );
-    const authorId = work.authors?.[0]?.author.key.replace('/authors/', '');
-    const author = authorId
-      ? await openLibrary.getAuthor(authorId).catch(() => undefined)
-      : undefined;
+    const author = await authorLookup;
     const bookDetails = {
       ...mapOpenLibraryWork(
         work,

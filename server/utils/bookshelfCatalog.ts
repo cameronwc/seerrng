@@ -975,11 +975,76 @@ const getSiblingCatalogDetails = async (
   return undefined;
 };
 
+// How long to wait for the library's own record of one book.
+const LIBRARY_RECORD_WAIT_MS = 1_500;
+
+/**
+ * Before the page of a book the library already has: read the library's own
+ * record of it (one quick request by its id there) when none is cached, so
+ * the page can start from that record instead of waiting for the catalog
+ * lookup, which takes 6 to 12 s on a slow catalog. Only a record of this exact
+ * work is used. Never throws.
+ */
+export const primeBookshelfLibraryRecord = async (
+  servers: ReadarrSettings[],
+  requestedId: string,
+  libraryBookId: number | null | undefined
+): Promise<void> => {
+  if (!Number.isSafeInteger(libraryBookId) || (libraryBookId as number) <= 0)
+    return;
+  const id = canonicalizeBookshelfBookId(requestedId);
+  const parsed = parseBookshelfBookId(id);
+  if (!parsed) return;
+  const server = servers.find(
+    (candidate) =>
+      candidate.id === parsed.serviceId &&
+      candidate.backend !== 'bindery' &&
+      candidate.backend !== 'bookorbit'
+  );
+  if (!server || getCachedBookEntry(id, server)) return;
+  try {
+    const api = getApi(server);
+    let timer: NodeJS.Timeout | undefined;
+    const book = await Promise.race([
+      api.getBook(libraryBookId as number, 300),
+      new Promise<undefined>((resolve) => {
+        timer = setTimeout(() => resolve(undefined), LIBRARY_RECORD_WAIT_MS);
+        timer.unref?.();
+      }),
+    ]).finally(() => clearTimeout(timer));
+    if (
+      !book?.foreignBookId ||
+      !api
+        .getKnownBookIdentityAliases(parsed.foreignBookId)
+        .includes(book.foreignBookId)
+    )
+      return;
+    mapBookshelfBook(
+      { ...book, foreignBookId: parsed.foreignBookId },
+      server.id,
+      server,
+      { libraryRecord: true }
+    );
+  } catch {
+    // the page falls back to the catalog lookup
+  }
+};
+
 const getBookshelfBookDetailsUnbounded = async (
   servers: ReadarrSettings[],
   requestedId: string,
   lookupTitle?: string,
-  options: { failOnUnavailable?: boolean } = {}
+  options: {
+    failOnUnavailable?: boolean;
+    /**
+     * How long to wait for the provider lookup when the library already has
+     * a record of the book (unset: as long as it takes). The record lacks
+     * only the blurb and edition details; the lookup can take 6 to 12 s on a
+     * slow catalog. Past the wait the record answers, marked detailsPending,
+     * and the lookup finishes on its own for the next ask.
+     */
+    thinRecordWaitMs?: number;
+  } = {}
 ): Promise<BookDetails | undefined> => {
   const id = canonicalizeBookshelfBookId(requestedId);
   const parsed = parseBookshelfBookId(id);
@@ -1005,12 +1070,27 @@ const getBookshelfBookDetailsUnbounded = async (
       !hasEditionOverview(result)
         ? result
         : undefined;
+    let detailsPending = false;
     if (!result || thinCachedBook) {
       let refreshed: ReadarrBookLookupResult | undefined;
       try {
-        refreshed = await api.lookupBookByProviderIdentity(
-          parsed.foreignBookId
-        );
+        const lookup = api.lookupBookByProviderIdentity(parsed.foreignBookId);
+        if (thinCachedBook && options.thinRecordWaitMs !== undefined) {
+          // left running past the wait; never an unhandled rejection
+          lookup.catch(() => undefined);
+          let timer: NodeJS.Timeout | undefined;
+          const waited = await Promise.race([
+            lookup.then((found) => ({ found })),
+            new Promise<null>((resolve) => {
+              timer = setTimeout(() => resolve(null), options.thinRecordWaitMs);
+              timer.unref?.();
+            }),
+          ]).finally(() => clearTimeout(timer));
+          if (waited) refreshed = waited.found;
+          else detailsPending = true;
+        } else {
+          refreshed = await lookup;
+        }
       } catch (error) {
         if (!thinCachedBook) throw error;
       }
@@ -1030,7 +1110,8 @@ const getBookshelfBookDetailsUnbounded = async (
     }
     const base = mapBookshelfBook(result, server.id, server);
     const details = { ...base, ...describeEditions(result) };
-    if (!details.posterPath || !details.description) {
+    // (not while the blurb is still being read: that is another slow lookup)
+    if (!detailsPending && (!details.posterPath || !details.description)) {
       const sibling = await getSiblingCatalogDetails(
         servers,
         server,
@@ -1041,7 +1122,11 @@ const getBookshelfBookDetailsUnbounded = async (
       details.publisher ||= sibling?.publisher;
       details.numberOfPages ||= sibling?.numberOfPages;
     }
-    return { ...details, onUserWatchlist: false };
+    return {
+      ...details,
+      onUserWatchlist: false,
+      ...(detailsPending ? { detailsPending: true } : {}),
+    };
   } catch (error) {
     if (options.failOnUnavailable) throw error;
     logger.warn('Bookshelf book details lookup failed.', {

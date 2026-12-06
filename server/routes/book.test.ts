@@ -364,6 +364,37 @@ describe('GET /book/:id', () => {
     }
   });
 
+  it('asks for the author as soon as the work is known, without waiting for the editions', async () => {
+    const order: string[] = [];
+    mock.method(OpenLibraryAPI.prototype, 'getWork', async () => ({
+      key: '/works/OL45804W',
+      title: 'The Test Book',
+      authors: [{ author: { key: '/authors/OL1A' } }],
+    }));
+    mock.method(
+      OpenLibraryAPI.prototype,
+      'getWorkEditions',
+      () =>
+        new Promise((resolve) => {
+          setTimeout(() => {
+            order.push('editions answered');
+            resolve({ size: 0, entries: [] });
+          }, 300).unref();
+        })
+    );
+    mock.method(OpenLibraryAPI.prototype, 'getAuthor', async () => {
+      order.push('author asked');
+      return { key: '/authors/OL1A', name: 'Test Author' };
+    });
+
+    const agent = await login();
+    const response = await agent.get('/book/OL45804W');
+
+    assert.strictEqual(response.status, 200);
+    assert.strictEqual(response.body.author, 'Test Author');
+    assert.deepStrictEqual(order, ['author asked', 'editions answered']);
+  });
+
   it('rejects malformed book IDs before calling OpenLibrary', async () => {
     const getWork = mock.method(OpenLibraryAPI.prototype, 'getWork');
     const getWorkEditions = mock.method(

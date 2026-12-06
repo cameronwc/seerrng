@@ -260,6 +260,8 @@ export interface BookResult {
   series?: { id?: string; title?: string; position?: string }[];
   /** SeerrNG answered before the library's catalog said which series this is in. */
   seriesPending?: boolean;
+  /** SeerrNG answered from the library's own record; the blurb is still being read. */
+  detailsPending?: boolean;
   mediaInfo?: MediaInfo;
 }
 export interface Paged<T> {

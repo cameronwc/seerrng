@@ -69,6 +69,11 @@ export const searchBookSeries = async (
   for (const { server, format: serverFormat } of servers) {
     const client = clientFor(server, serverFormat);
     const scope = backendScope(server, serverFormat);
+    // The catalog search starts alongside the library read instead of after
+    // it: each takes seconds on a slow catalog, and neither needs the other.
+    const catalogSearch = client.searchSeriesCatalog(query);
+    // read below; never an unhandled rejection meanwhile
+    catalogSearch.catch(() => undefined);
     try {
       const library = await client.getNativeSeriesLibrary();
       if (library.supported) supported++;
@@ -101,7 +106,7 @@ export const searchBookSeries = async (
       failures++;
     }
     try {
-      const catalog = await client.searchSeriesCatalog(query);
+      const catalog = await catalogSearch;
       if (catalog === undefined) continue;
       supported++;
       const unique = [

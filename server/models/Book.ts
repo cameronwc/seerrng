@@ -48,6 +48,10 @@ export interface BookDetails extends BookResult {
   subjects?: string[];
   numberOfPages?: number;
   onUserWatchlist?: boolean;
+  /** The library's catalog had not yet said which series this is in. */
+  seriesPending?: boolean;
+  /** Answered from the library's own record; the blurb is still being read. */
+  detailsPending?: boolean;
 }
 
 export interface BookRatingResponse {

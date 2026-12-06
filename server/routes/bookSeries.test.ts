@@ -417,6 +417,57 @@ describe('direct book series search', () => {
       { providerId: 'hc:123', title: 'A Catalog Series', bookCount: 4 },
     ]);
 
+  it('reads the library and searches the catalog at the same time, not one after the other', async () => {
+    const slow = <T>(value: T) =>
+      new Promise<T>((resolve) => {
+        setTimeout(() => resolve(value), 400).unref();
+      });
+    const active = { now: 0, most: 0 };
+    const tracked = async <T>(value: T) => {
+      active.now += 1;
+      active.most = Math.max(active.most, active.now);
+      try {
+        return await slow(value);
+      } finally {
+        active.now -= 1;
+      }
+    };
+    mock.method(ReadarrAPI.prototype, 'getNativeSeriesLibrary', () =>
+      tracked({
+        supported: true,
+        partial: false,
+        truncated: false,
+        entries: [
+          {
+            authorId: 20,
+            series: {
+              id: 10,
+              title: 'The Expanse',
+              links: [{ bookId: 1, position: '1' }],
+            },
+          },
+        ],
+      })
+    );
+    mock.method(ReadarrAPI.prototype, 'searchSeriesCatalog', () =>
+      tracked([
+        { providerId: 'hc:123', title: 'Expanse Catalog', bookCount: 4 },
+      ])
+    );
+
+    const agent = await login();
+    const response = await agent.get(
+      '/book-series/search?query=expanse&format=ebook'
+    );
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(
+      response.body.results.map((result: { title: string }) => result.title),
+      ['Expanse Catalog', 'The Expanse']
+    );
+    assert.equal(active.most, 2);
+  });
+
   it('requires authentication, validates query and format, and does not call providers for invalid searches', async () => {
     const native = library();
     catalog();

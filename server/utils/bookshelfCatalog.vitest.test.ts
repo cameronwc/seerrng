@@ -13,6 +13,7 @@ import {
   mapBookshelfBook,
   parseBookshelfAuthorId,
   parseBookshelfBookId,
+  primeBookshelfLibraryRecord,
   realCoverUrl,
   searchBookshelfCatalogs,
 } from './bookshelfCatalog';
@@ -413,6 +414,106 @@ describe('Bookshelf catalog identities', () => {
         title: 'Wool',
         description: 'A ruined and toxic world.',
       });
+    });
+
+    it('answers from the library record at once when the blurb lookup is slow, and says details are pending', async () => {
+      const id = makeBookshelfBookId(server.id, '260468');
+      mapBookshelfBook(thin, server.id, server);
+      const lookup = vi
+        .spyOn(ReadarrAPI.prototype, 'lookupBookByProviderIdentity')
+        .mockImplementation(
+          () =>
+            new Promise((resolve) => {
+              setTimeout(() => resolve(full), 3_000).unref();
+            })
+        );
+
+      const startedAt = Date.now();
+      const details = await getBookshelfBookDetails([server], id, undefined, {
+        thinRecordWaitMs: 100,
+      });
+      const tookMs = Date.now() - startedAt;
+
+      expect(lookup).toHaveBeenCalledTimes(1);
+      expect(details).toMatchObject({
+        id,
+        title: 'Wool',
+        detailsPending: true,
+      });
+      expect(details?.description).toBeUndefined();
+      expect(tookMs).toBeLessThan(1_000);
+    });
+
+    it('does not call details pending when the blurb lookup answers within the wait', async () => {
+      const id = makeBookshelfBookId(server.id, '260468');
+      mapBookshelfBook(thin, server.id, server);
+      vi.spyOn(
+        ReadarrAPI.prototype,
+        'lookupBookByProviderIdentity'
+      ).mockResolvedValue(full);
+
+      const details = await getBookshelfBookDetails([server], id, undefined, {
+        thinRecordWaitMs: 100,
+      });
+
+      expect(details?.description).toBe('A ruined and toxic world.');
+      expect(details?.detailsPending).toBeUndefined();
+    });
+
+    it("starts an owned book from the library's own record when nothing is cached for it", async () => {
+      const id = makeBookshelfBookId(server.id, '991001');
+      const getBook = vi
+        .spyOn(ReadarrAPI.prototype, 'getBook')
+        .mockResolvedValue({
+          id: 55,
+          title: 'Shift',
+          foreignBookId: '991001',
+        } as Awaited<ReturnType<ReadarrAPI['getBook']>>);
+      vi.spyOn(
+        ReadarrAPI.prototype,
+        'lookupBookByProviderIdentity'
+      ).mockImplementation(
+        () =>
+          new Promise((resolve) => {
+            setTimeout(() => resolve(undefined), 3_000).unref();
+          })
+      );
+
+      await primeBookshelfLibraryRecord([server], id, 55);
+      const startedAt = Date.now();
+      const details = await getBookshelfBookDetails([server], id, undefined, {
+        thinRecordWaitMs: 100,
+      });
+
+      expect(getBook).toHaveBeenCalledWith(55, 300);
+      expect(details).toMatchObject({
+        id,
+        title: 'Shift',
+        detailsPending: true,
+      });
+      expect(Date.now() - startedAt).toBeLessThan(1_000);
+    });
+
+    it('does not start from a library record that is a different book, or without one', async () => {
+      const id = makeBookshelfBookId(server.id, '991002');
+      vi.spyOn(ReadarrAPI.prototype, 'getBook').mockResolvedValue({
+        id: 56,
+        title: 'Another Book',
+        foreignBookId: '777777',
+      } as Awaited<ReturnType<ReadarrAPI['getBook']>>);
+      const lookup = vi
+        .spyOn(ReadarrAPI.prototype, 'lookupBookByProviderIdentity')
+        .mockResolvedValue({ title: 'Dust', foreignBookId: '991002' });
+
+      await primeBookshelfLibraryRecord([server], id, 56);
+      await primeBookshelfLibraryRecord([server], id, undefined);
+      const details = await getBookshelfBookDetails([server], id, undefined, {
+        thinRecordWaitMs: 100,
+      });
+
+      expect(lookup).toHaveBeenCalledTimes(1);
+      expect(details).toMatchObject({ id, title: 'Dust' });
+      expect(details?.detailsPending).toBeUndefined();
     });
 
     it('keeps the cached record when the lookup finds nothing or fails', async () => {

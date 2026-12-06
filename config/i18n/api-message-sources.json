@@ -5756,7 +5756,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 4472,
+          "line": 4474,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve artist discography.'",
@@ -7784,7 +7784,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 3355,
+          "line": 3357,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'dryRun must be a boolean.'",
@@ -9428,7 +9428,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 475,
+          "line": 509,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book not found'",
@@ -9436,7 +9436,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 505,
+          "line": 539,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book not found'",
@@ -9444,7 +9444,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 640,
+          "line": 681,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book not found'",
@@ -9452,7 +9452,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 680,
+          "line": 721,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book not found'",
@@ -12085,7 +12085,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 441,
+          "line": 444,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -12093,7 +12093,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 617,
+          "line": 658,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -12101,7 +12101,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 672,
+          "line": 713,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12109,7 +12109,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 695,
+          "line": 736,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12117,7 +12117,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 748,
+          "line": 789,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -12301,7 +12301,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3376,
+          "line": 3378,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "detailsResult.reason instanceof Error\n          ? detailsResult.reason.message\n          : 'Unknown error'",
@@ -12309,7 +12309,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3497,
+          "line": 3499,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12317,7 +12317,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3603,
+          "line": 3605,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "detailsResult.reason instanceof Error\n          ? detailsResult.reason.message\n          : 'Unknown error'",
@@ -12325,7 +12325,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3622,
+          "line": 3624,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "libraryResult.reason instanceof Error\n          ? libraryResult.reason.message\n          : 'Unknown error'",
@@ -12333,7 +12333,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3734,
+          "line": 3736,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -12341,7 +12341,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3784,
+          "line": 3786,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -16565,7 +16565,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 195,
+          "line": 198,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book ID is invalid.'",
@@ -16573,7 +16573,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 224,
+          "line": 227,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Book ID is invalid.'",
@@ -19049,7 +19049,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 3543,
+          "line": 3545,
           "kind": "authored-message-variable",
           "field": "reason",
           "expression": "error instanceof Error ? error.message : 'Unable to request this song.'",
@@ -20955,7 +20955,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3343,
+          "line": 3345,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request body must be a JSON object.'",
@@ -23657,7 +23657,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 202,
+          "line": 205,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book series metadata is unavailable.'",
@@ -26027,7 +26027,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 3331,
+          "line": 3333,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Music requests are unavailable for this user.'",
@@ -27204,7 +27204,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 4236,
+          "line": 4238,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve album details.'",
@@ -27389,7 +27389,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 700,
+          "line": 741,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve book ratings.'",
@@ -29908,7 +29908,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 3882,
+          "line": 3884,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found.'",
@@ -33399,7 +33399,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 3384,
+          "line": 3386,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist not found.'",
@@ -33407,7 +33407,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3615,
+          "line": 3617,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist not found.'",
@@ -34095,7 +34095,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 108,
+          "line": 111,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid book format.'",
@@ -34280,7 +34280,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3326,
+          "line": 3328,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to request music.'",
@@ -40088,7 +40088,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 620,
+          "line": 661,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve book details.'",
@@ -43423,7 +43423,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 3683,
+          "line": 3685,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43431,7 +43431,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4225,
+          "line": 4227,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43439,7 +43439,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4246,
+          "line": 4248,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43447,7 +43447,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4327,
+          "line": 4329,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43455,7 +43455,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4343,
+          "line": 4345,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43463,7 +43463,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4463,
+          "line": 4465,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43471,7 +43471,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4482,
+          "line": 4484,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -43479,7 +43479,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4656,
+          "line": 4658,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Album not found'",
@@ -44781,7 +44781,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4294,
+          "line": 4296,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist not found'",
@@ -44789,7 +44789,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4390,
+          "line": 4392,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist not found'",
@@ -45030,7 +45030,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 444,
+          "line": 447,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to search books.'",
@@ -45242,7 +45242,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 4334,
+          "line": 4336,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve artist details.'",
@@ -46778,7 +46778,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 708,
+          "line": 749,
           "kind": "response-body",
           "field": "body",
           "expression": "'Book cover not found'",
@@ -46786,7 +46786,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 718,
+          "line": 759,
           "kind": "response-body",
           "field": "body",
           "expression": "'Book cover not found'",
@@ -46794,7 +46794,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 727,
+          "line": 768,
           "kind": "response-body",
           "field": "body",
           "expression": "'Book cover not found'",
@@ -46802,7 +46802,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 750,
+          "line": 791,
           "kind": "response-body",
           "field": "body",
           "expression": "'Book cover not found'",
@@ -47791,7 +47791,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 3380,
+          "line": 3382,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to load this artist.'",
@@ -47799,7 +47799,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3609,
+          "line": 3611,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to load this artist.'",
@@ -47915,7 +47915,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 115,
+          "line": 118,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Media category is disabled.'",
@@ -49302,7 +49302,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 3809,
+          "line": 3811,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artwork is temporarily unavailable.'",
@@ -49310,7 +49310,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3815,
+          "line": 3817,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artwork is temporarily unavailable.'",
@@ -52765,7 +52765,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 3349,
+          "line": 3351,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unexpected field in request body.'",
@@ -60521,7 +60521,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 4274,
+          "line": 4276,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist details not available for this type'",
@@ -60529,7 +60529,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4378,
+          "line": 4380,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist details not available for this type'",
@@ -60537,7 +60537,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4514,
+          "line": 4516,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist details not available for this type'",
@@ -60932,7 +60932,7 @@
       "callsites": [
         {
           "path": "server/lib/musicProviders/lidarr.ts",
-          "line": 705,
+          "line": 706,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Lidarr needs an artist id and a root folder to follow.'",
@@ -61172,7 +61172,7 @@
         },
         {
           "path": "server/routes/music.ts",
-          "line": 4665,
+          "line": 4667,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve similar artists.'",
@@ -66602,7 +66602,7 @@
       "callsites": [
         {
           "path": "server/routes/book.ts",
-          "line": 151,
+          "line": 154,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book library is unavailable. Please try again.'",
@@ -66610,7 +66610,7 @@
         },
         {
           "path": "server/routes/book.ts",
-          "line": 472,
+          "line": 506,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book library is unavailable. Please try again.'",
@@ -70245,7 +70245,7 @@
       "callsites": [
         {
           "path": "server/routes/music.ts",
-          "line": 3504,
+          "line": 3506,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'Unable to request this release.'",
@@ -79048,7 +79048,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 669,
+      "line": 670,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      inLibrary: Boolean(artist),\n      // following = new releases are fetched as they come out\n      following: Boolean(\n        artist?.monitored && (artist.monitorNewItems ?? 'all') === 'all'\n      ),\n    }",
@@ -79057,7 +79057,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 682,
+      "line": 683,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "LidarrMusicProvider.followStatus(await this.findArtist(mbid, true))",
@@ -79066,7 +79066,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 745,
+      "line": 746,
       "kind": "authored-message-variable",
       "field": "reason",
       "expression": "[\n        text(record.errorMessage, 300),\n        ...(record.statusMessages ?? []).flatMap((message) =>\n          (message.messages ?? []).map((line) => text(line, 200))\n        ),\n      ]\n        .filter(Boolean)\n        .join('; ')",
@@ -79075,7 +79075,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 1199,
+      "line": 1200,
       "kind": "authored-message-field",
       "field": "because",
       "expression": "seed.artistName",
@@ -84142,7 +84142,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 147,
+      "line": 150,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -84151,7 +84151,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 147,
+      "line": 150,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -84160,7 +84160,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 363,
+      "line": 366,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -84169,7 +84169,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 441,
+      "line": 444,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -84178,7 +84178,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 458,
+      "line": 461,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "lookupTitle.error",
@@ -84187,19 +84187,10 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 617,
+      "line": 658,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/book.ts",
-      "line": 631,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "lookupTitle.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -84207,14 +84198,14 @@
       "path": "server/routes/book.ts",
       "line": 672,
       "kind": "authored-message-field",
-      "field": "errorMessage",
-      "expression": "error instanceof Error ? error.message : 'Unknown error'",
+      "field": "message",
+      "expression": "lookupTitle.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/routes/book.ts",
-      "line": 695,
+      "line": 713,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -84223,7 +84214,16 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 741,
+      "line": 736,
+      "kind": "authored-message-field",
+      "field": "errorMessage",
+      "expression": "error instanceof Error ? error.message : 'Unknown error'",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/book.ts",
+      "line": 782,
       "kind": "response-body",
       "field": "body",
       "expression": "cover.imageBuffer",
@@ -84232,7 +84232,7 @@
     },
     {
       "path": "server/routes/book.ts",
-      "line": 748,
+      "line": 789,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -87364,7 +87364,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3184,
+      "line": 3186,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "redundancy.reason",
@@ -87373,7 +87373,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3278,
+      "line": 3280,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "redundancy.reason",
@@ -87382,7 +87382,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3288,
+      "line": 3290,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87391,7 +87391,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3288,
+      "line": 3290,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87400,7 +87400,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3336,
+      "line": 3338,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMbid.error",
@@ -87409,7 +87409,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3376,
+      "line": 3378,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "detailsResult.reason instanceof Error\n          ? detailsResult.reason.message\n          : 'Unknown error'",
@@ -87418,7 +87418,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3468,
+      "line": 3470,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "error.message",
@@ -87427,7 +87427,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3484,
+      "line": 3486,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "error.message",
@@ -87436,7 +87436,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3493,
+      "line": 3495,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -87445,7 +87445,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3497,
+      "line": 3499,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -87454,7 +87454,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3523,
+      "line": 3525,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "songsStoppedReason",
@@ -87463,7 +87463,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3543,
+      "line": 3545,
       "kind": "authored-message-variable",
       "field": "reason",
       "expression": "error instanceof Error ? error.message : 'Unable to request this song.'",
@@ -87472,7 +87472,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3582,
+      "line": 3584,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMbid.error",
@@ -87481,7 +87481,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3603,
+      "line": 3605,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "detailsResult.reason instanceof Error\n          ? detailsResult.reason.message\n          : 'Unknown error'",
@@ -87490,7 +87490,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3622,
+      "line": 3624,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "libraryResult.reason instanceof Error\n          ? libraryResult.reason.message\n          : 'Unknown error'",
@@ -87499,7 +87499,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3734,
+      "line": 3736,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -87508,7 +87508,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3784,
+      "line": 3786,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -87517,7 +87517,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 3869,
+      "line": 3871,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "redundancy.reason",
@@ -87526,7 +87526,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4149,
+      "line": 4151,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87535,7 +87535,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4149,
+      "line": 4151,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87544,7 +87544,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4231,
+      "line": 4233,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -87553,7 +87553,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4331,
+      "line": 4333,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error.message",
@@ -87562,7 +87562,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4356,
+      "line": 4358,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSlider.error",
@@ -87571,7 +87571,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4467,
+      "line": 4469,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error.message",
@@ -87580,7 +87580,7 @@
     },
     {
       "path": "server/routes/music.ts",
-      "line": 4660,
+      "line": 4662,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error.message",
@@ -96157,7 +96157,7 @@
     },
     {
       "path": "server/utils/bookshelfCatalog.ts",
-      "line": 1051,
+      "line": 1136,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -96166,7 +96166,7 @@
     },
     {
       "path": "server/utils/bookshelfCatalog.ts",
-      "line": 1051,
+      "line": 1136,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",

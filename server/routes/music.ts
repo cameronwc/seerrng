@@ -3108,7 +3108,9 @@ type AnnotatedReleaseGroup = ReturnType<
 
 // How long a page waits for studio-album track lists on a cold cache before it
 // answers with the title-only classification (the cache warms meanwhile).
-const REDUNDANCY_TRACKLIST_WAIT_MS = 1_200;
+// Kept short: an artist nobody opened before used to hold its page 1.2 s for
+// this, and the page asks again by itself while track lists are pending.
+const REDUNDANCY_TRACKLIST_WAIT_MS = 250;
 
 const waitAtMost = (promise: Promise<unknown>, ms: number) => {
   let timer: NodeJS.Timeout | undefined;
