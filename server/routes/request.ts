@@ -126,6 +126,7 @@ import { runWithCurrentServarrService } from '@server/lib/serviceAdmission';
 import { getSettings } from '@server/lib/settings';
 import { isSportarrLeagueExternalId } from '@server/lib/sportarrIdentity';
 import { normalizeStashDbId } from '@server/lib/stashdbIdentity';
+import { timeStep } from '@server/lib/stepTiming';
 import { StreamingRequestPolicyRejection } from '@server/lib/streamingRequestPolicy';
 import {
   TvSeasonWatchGateError,
@@ -2489,17 +2490,23 @@ requestRoutes.get<
       )
     ) {
       try {
-        requestReadLease = await acquireAuthorizedUserSecurityMutation(
-          req.user.id,
-          req.user.id,
-          [
-            Permission.MANAGE_REQUESTS,
-            Permission.REQUEST_VIEW,
-            Permission.REQUEST_ADVANCED,
-          ],
-          {
-            expectedCredentialVersion: getExpectedCredentialVersion(req),
-          }
+        const actorId = req.user.id;
+        requestReadLease = await timeStep(
+          'request list',
+          'wait for lease',
+          () =>
+            acquireAuthorizedUserSecurityMutation(
+              actorId,
+              actorId,
+              [
+                Permission.MANAGE_REQUESTS,
+                Permission.REQUEST_VIEW,
+                Permission.REQUEST_ADVANCED,
+              ],
+              {
+                expectedCredentialVersion: getExpectedCredentialVersion(req),
+              }
+            )
         );
         req.user = requestReadLease.actor;
       } catch (error) {
@@ -2640,17 +2647,28 @@ requestRoutes.get<
         });
       }
     } else {
-      [requestRows, requestCount] = await query
-        .orderBy(sortFilter, sortDirection)
-        .addOrderBy('request.id', sortDirection)
-        .take(pageSize)
-        .skip(skip)
-        .getManyAndCount();
+      [requestRows, requestCount] = await timeStep(
+        'request list',
+        'query',
+        () =>
+          query
+            .orderBy(sortFilter, sortDirection)
+            .addOrderBy('request.id', sortDirection)
+            .take(pageSize)
+            .skip(skip)
+            .getManyAndCount()
+      );
     }
-    const requests = await hydrateMediaRequestRelations(requestRows, {
-      includeMediaIdentifiers: true,
-      viewer: requestReadLease?.actor ?? req.user,
-    });
+    const requests = await timeStep(
+      'request list',
+      'hydrate',
+      () =>
+        hydrateMediaRequestRelations(requestRows, {
+          includeMediaIdentifiers: true,
+          viewer: requestReadLease?.actor ?? req.user,
+        }),
+      { rows: requestRows.length }
+    );
 
     // The request rows and their viewer projection are now loaded. Profile
     // names are display-only and call external services, so release the
@@ -2692,6 +2710,15 @@ requestRoutes.get<
 
     // Profile names are display-only. Do not fan out to configured services
     // that are not referenced by this result page.
+    let profileNamesLoaded: () => void = () => undefined;
+    void timeStep(
+      'request list',
+      'profile names',
+      () =>
+        new Promise<void>((resolve) => {
+          profileNamesLoaded = resolve;
+        })
+    );
     const sonarrServers = await mapWithConcurrency(
       sonarrSettings
         .filter((service) =>
@@ -2905,6 +2932,8 @@ requestRoutes.get<
         }
       }
     );
+
+    profileNamesLoaded();
 
     // add profile names to the media requests, with undefined if not found
     let mappedRequests = requests.map((r) => {

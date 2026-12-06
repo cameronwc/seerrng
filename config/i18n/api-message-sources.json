@@ -14,7 +14,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4374,
+          "line": 4403,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Download copy not found.'",
@@ -22,7 +22,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4378,
+          "line": 4407,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Download copy not found.'",
@@ -993,7 +993,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4844,
+          "line": 4873,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Failed request recovery cannot change the request owner.'",
@@ -1098,7 +1098,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2366,
+          "line": 2367,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Metadata sorting requires mediaType=movie or mediaType=tv.'",
@@ -1299,7 +1299,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3655,
+          "line": 3684,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`${body.mediaType === MediaType.MUSIC ? 'Music' : 'Book'} quota exceeded.`",
@@ -2496,7 +2496,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3252,
+          "line": 3281,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid request idempotency key or scope.'",
@@ -2943,7 +2943,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1464,
+          "line": 1465,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`${field} must be a valid Open Library resource ID.`",
@@ -3024,7 +3024,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 2299,
+          "line": 2300,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'This audiobook is already available.'",
@@ -4033,7 +4033,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3507,
+          "line": 3536,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'At least one item is required.'",
@@ -4052,7 +4052,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1152,
+          "line": 1153,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'episodeNumbers must be an array of positive integers.'",
@@ -4209,7 +4209,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 803,
+          "line": 804,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'format must be ebook, audiobook, or both.'",
@@ -4550,7 +4550,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1925,
+          "line": 1926,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Requester tag-only mode requires a full-series selection without episode overrides.'",
@@ -4588,7 +4588,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5803,
+          "line": 5832,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only failed or unavailable requests can be retried.'",
@@ -4796,7 +4796,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5295,
+          "line": 5324,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to change Sonarr metadata options.'",
@@ -6204,7 +6204,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4553,
+          "line": 4582,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User-management permission is required.'",
@@ -6212,7 +6212,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4620,
+          "line": 4649,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User-management permission is required.'",
@@ -6712,7 +6712,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 522,
+          "line": 523,
           "kind": "message-helper-expression",
           "field": "message",
           "expression": "isMediaCategoryEnabled(category)\n    ? `${getMediaCategoryLabel(category)} requests are unavailable for this user.`\n    : `${getMediaCategoryLabel(category)} requests are disabled by the administrator.`",
@@ -7103,7 +7103,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1713,
+          "line": 1714,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'sonarrSeasonType must be a valid Sonarr order name.'",
@@ -7241,7 +7241,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1364,
+          "line": 1365,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'force is only valid as a boolean on a new music request.'",
@@ -7660,7 +7660,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5649,
+          "line": 5678,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only TVDB season mapping fields are accepted.'",
@@ -8029,7 +8029,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2250,
+          "line": 2251,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'This album is already available.'",
@@ -8161,7 +8161,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4987,
+          "line": 5016,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Missing seasons. Use DELETE to cancel a series request.'",
@@ -8264,7 +8264,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5709,
+          "line": 5738,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Season mappings must use unique, non-negative integer season numbers.'",
@@ -8528,7 +8528,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2001,
+          "line": 2002,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'items must contain request objects.'",
@@ -8820,7 +8820,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1849,
+          "line": 1850,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Edition preferences are only valid for book requests.'",
@@ -8874,7 +8874,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 2285,
+          "line": 2286,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'This book is blocklisted.'",
@@ -9017,7 +9017,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3500,
+          "line": 3529,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bulk requests only support music and books.'",
@@ -9112,7 +9112,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5111,
+          "line": 5140,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to verify all unavailable seasons. Try again later.'",
@@ -9293,7 +9293,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1008,
+          "line": 1009,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requesterSelectedOptions are only valid for new movie or TV requests.'",
@@ -9686,7 +9686,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4117,
+          "line": 4146,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve request status.'",
@@ -10662,7 +10662,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1179,
+          "line": 1180,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'A partial season request must include an episode.'",
@@ -11026,7 +11026,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1784,
+          "line": 1785,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'editionPolicy must be only, either, or alongside.'",
@@ -11047,7 +11047,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4751,
+          "line": 4780,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Requester-tag retries must keep the original requester, destination, and full-series selection.'",
@@ -11351,7 +11351,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3757,
+          "line": 3786,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11359,7 +11359,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3942,
+          "line": 3971,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11367,7 +11367,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4111,
+          "line": 4140,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11375,7 +11375,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4127,
+          "line": 4156,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11383,7 +11383,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4184,
+          "line": 4213,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11391,7 +11391,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4301,
+          "line": 4330,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11399,7 +11399,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4339,
+          "line": 4368,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11407,7 +11407,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4434,
+          "line": 4463,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11415,7 +11415,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4503,
+          "line": 4532,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12389,7 +12389,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 471,
+          "line": 472,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12659,7 +12659,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1017,
+          "line": 1018,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requesterSelectedOptions must be an object.'",
@@ -12938,7 +12938,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5689,
+          "line": 5718,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Each season mapping must contain only season numbers.'",
@@ -13011,7 +13011,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4817,
+          "line": 4846,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to modify this request.'",
@@ -13019,7 +13019,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5462,
+          "line": 5491,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to modify this request.'",
@@ -13606,7 +13606,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1287,
+          "line": 1288,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'anilistId is only valid for comic requests.'",
@@ -14128,7 +14128,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5832,
+          "line": 5861,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to map seasons for this request.'",
@@ -15264,7 +15264,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5955,
+          "line": 5984,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Every mapped season must exist in the selected series order.'",
@@ -16406,7 +16406,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4805,
+          "line": 4834,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request media type cannot be changed.'",
@@ -16674,7 +16674,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2547,
+          "line": 2554,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to view this user's requests.\"",
@@ -16750,7 +16750,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6100,
+          "line": 6129,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to manage this request download.'",
@@ -16758,7 +16758,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6123,
+          "line": 6152,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to manage this request download.'",
@@ -17023,7 +17023,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1232,
+          "line": 1233,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Episode Queue default ownership is managed by the server.'",
@@ -17411,7 +17411,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1473,
+          "line": 1474,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId is required for book requests.'",
@@ -17514,7 +17514,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 951,
+          "line": 952,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestTargetOptions.tags must be an array or null.'",
@@ -18241,7 +18241,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1325,
+          "line": 1326,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requesterTagOnly must be a boolean.'",
@@ -18536,7 +18536,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1339,
+          "line": 1340,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Requester tag-only mode is only valid for new movie or TV requests.'",
@@ -18658,7 +18658,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5523,
+          "line": 5552,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request user no longer exists.'",
@@ -18946,7 +18946,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4831,
+          "line": 4860,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to change service request options.'",
@@ -19217,7 +19217,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1503,
+          "line": 1504,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'tvdbId must be a positive integer.'",
@@ -19708,7 +19708,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4902,
+          "line": 4931,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'This title exceeds the selected user’s maturity limit or has no recognized US rating.'",
@@ -20080,7 +20080,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4532,
+          "line": 4561,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'episodeCount must be null or an integer between 0 and 5.'",
@@ -20182,7 +20182,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1375,
+          "line": 1376,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'bypassStreamingRequestPolicy must be a boolean.'",
@@ -20804,7 +20804,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5719,
+          "line": 5748,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The retry body must be an object.'",
@@ -22226,7 +22226,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5938,
+          "line": 5967,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The selected Sonarr order is unavailable for this series.'",
@@ -22245,7 +22245,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1578,
+          "line": 1579,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId must be a canonical Sportarr league ID.'",
@@ -22438,7 +22438,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3395,
+          "line": 3424,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bulk movie requests from person pages are disabled.'",
@@ -24214,7 +24214,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1261,
+          "line": 1262,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'watchAheadEpisodeCount must be an integer from 0 to 5.'",
@@ -25282,7 +25282,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3975,
+          "line": 4004,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Media id must be a positive integer.'",
@@ -25604,7 +25604,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3514,
+          "line": 3543,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`Bulk requests are limited to ${maxBulkRequestItems} items.`",
@@ -26835,7 +26835,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 919,
+          "line": 920,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestTargetOptions.profileId must be a non-negative integer or null.'",
@@ -27480,7 +27480,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5761,
+          "line": 5790,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to retry this request.'",
@@ -27488,7 +27488,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6024,
+          "line": 6053,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to retry this request.'",
@@ -27637,7 +27637,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1607,
+          "line": 1608,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId is required for adult requests.'",
@@ -28887,7 +28887,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3965,
+          "line": 3994,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request id must be a positive integer.'",
@@ -29157,7 +29157,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1586,
+          "line": 1587,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId is required for sports requests.'",
@@ -29203,7 +29203,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5865,
+          "line": 5894,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Map every active season selected on this request exactly once.'",
@@ -29807,7 +29807,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3178,
+          "line": 3207,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only user managers can set an Episode Queue override for a request.'",
@@ -29845,7 +29845,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4309,
+          "line": 4338,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve request status history.'",
@@ -30877,7 +30877,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1313,
+          "line": 1314,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'is4k must be a boolean.'",
@@ -31791,7 +31791,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 522,
+          "line": 523,
           "kind": "message-helper-expression",
           "field": "message",
           "expression": "isMediaCategoryEnabled(category)\n    ? `${getMediaCategoryLabel(category)} requests are unavailable for this user.`\n    : `${getMediaCategoryLabel(category)} requests are disabled by the administrator.`",
@@ -32038,7 +32038,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4201,
+          "line": 4230,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32046,7 +32046,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4215,
+          "line": 4244,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32054,7 +32054,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4245,
+          "line": 4274,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32062,7 +32062,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4261,
+          "line": 4290,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32070,7 +32070,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4318,
+          "line": 4347,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32078,7 +32078,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4322,
+          "line": 4351,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32086,7 +32086,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4359,
+          "line": 4388,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32094,7 +32094,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4363,
+          "line": 4392,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32102,7 +32102,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4451,
+          "line": 4480,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32110,7 +32110,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4478,
+          "line": 4507,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32118,7 +32118,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4509,
+          "line": 4538,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32126,7 +32126,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4518,
+          "line": 4547,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32134,7 +32134,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4541,
+          "line": 4570,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32142,7 +32142,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4560,
+          "line": 4589,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32150,7 +32150,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4635,
+          "line": 4664,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32158,7 +32158,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4662,
+          "line": 4691,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32166,7 +32166,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4694,
+          "line": 4723,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32174,7 +32174,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5486,
+          "line": 5515,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32182,7 +32182,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5529,
+          "line": 5558,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32190,7 +32190,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5539,
+          "line": 5568,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32198,7 +32198,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5548,
+          "line": 5577,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32206,7 +32206,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5725,
+          "line": 5754,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32214,7 +32214,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5733,
+          "line": 5762,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32222,23 +32222,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5767,
-          "kind": "authored-message-field",
-          "field": "message",
-          "expression": "'Request not found.'",
-          "captured": []
-        },
-        {
-          "path": "server/routes/request.ts",
-          "line": 6047,
-          "kind": "authored-message-field",
-          "field": "message",
-          "expression": "'Request not found.'",
-          "captured": []
-        },
-        {
-          "path": "server/routes/request.ts",
-          "line": 6059,
+          "line": 5796,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32254,7 +32238,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6153,
+          "line": 6088,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32262,7 +32246,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6157,
+          "line": 6105,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32270,7 +32254,23 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6193,
+          "line": 6182,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Request not found.'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/request.ts",
+          "line": 6186,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Request not found.'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/request.ts",
+          "line": 6222,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -32407,7 +32407,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1912,
+          "line": 1913,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'seasons are required for series requests.'",
@@ -32838,7 +32838,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3764,
+          "line": 3793,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to submit bulk request.'",
@@ -32914,7 +32914,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3122,
+          "line": 3151,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "e instanceof Error ? e.message : 'Unable to retrieve requests.'",
@@ -33073,7 +33073,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1076,
+          "line": 1077,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`seasons must contain integers no greater than ${maxSeasonNumber}.`",
@@ -33136,7 +33136,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2295,
+          "line": 2296,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'This ebook is already available.'",
@@ -33554,7 +33554,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3208,
+          "line": 3237,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Episode Queue requests must specify exactly one starting episode in seasonRequests.'",
@@ -33712,7 +33712,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4564,
+          "line": 4593,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The request owner changed. Reload and try again.'",
@@ -34504,7 +34504,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1599,
+          "line": 1600,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId must be a canonical StashDB scene ID.'",
@@ -34561,7 +34561,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1414,
+          "line": 1415,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId must be a valid MusicBrainz resource ID.'",
@@ -34569,7 +34569,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 2033,
+          "line": 2034,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId must be a valid MusicBrainz resource ID.'",
@@ -34782,7 +34782,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1097,
+          "line": 1098,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'seasonRequests must be an array.'",
@@ -34860,7 +34860,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3578,
+          "line": 3607,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'Missing media ID.'",
@@ -34978,7 +34978,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5888,
+          "line": 5917,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'A matching Sonarr server must be configured for this request.'",
@@ -35056,7 +35056,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3388,
+          "line": 3417,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`movieIds must contain between 1 and ${maxPersonMovieBulkRequestItems} valid movie IDs.`",
@@ -35684,7 +35684,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 899,
+          "line": 900,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestTargetOptions contains missing or unsupported fields.'",
@@ -36093,7 +36093,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1120,
+          "line": 1121,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'seasonRequests must contain selection objects.'",
@@ -37453,7 +37453,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1837,
+          "line": 1838,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'preferredIsbn13 must be a valid ISBN.'",
@@ -37600,7 +37600,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5810,
+          "line": 5839,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'This request cannot be retried from its current state.'",
@@ -37757,7 +37757,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 1220,
+          "line": 1221,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request body must be an object.'",
@@ -37765,7 +37765,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3490,
+          "line": 3519,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request body must be an object.'",
@@ -38495,7 +38495,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 2246,
+          "line": 2247,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'This album is blocklisted.'",
@@ -38711,7 +38711,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5667,
+          "line": 5696,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'A TVDB ID and at least one season mapping are required.'",
@@ -38858,7 +38858,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4708,
+          "line": 4737,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Requester-tag requests cannot be edited. Cancel the request and submit it again if needed.'",
@@ -38900,7 +38900,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 869,
+          "line": 870,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestTargetOptions are only valid when editing movie or TV requests.'",
@@ -39862,7 +39862,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1351,
+          "line": 1352,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestQuotaApproval must be a boolean.'",
@@ -40391,7 +40391,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3605,
+          "line": 3634,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'Unknown error.'",
@@ -40399,7 +40399,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3691,
+          "line": 3720,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'Unknown error.'",
@@ -41948,7 +41948,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 878,
+          "line": 879,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestTargetOptions must be an object.'",
@@ -42530,7 +42530,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4601,
+          "line": 4630,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The request needs a TVDB identity and an owner with permission for its TV quality.'",
@@ -42698,7 +42698,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1141,
+          "line": 1142,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'seasonRequests must not contain duplicate seasons.'",
@@ -42717,7 +42717,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1485,
+          "line": 1486,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId must be a positive integer.'",
@@ -43051,7 +43051,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1550,
+          "line": 1551,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId is required for magazine requests.'",
@@ -43238,7 +43238,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 839,
+          "line": 840,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`tags must contain positive integers no greater than ${maxRequestIdValue}.`",
@@ -43501,7 +43501,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1133,
+          "line": 1134,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`seasonRequests must contain season numbers no greater than ${maxSeasonNumber}.`",
@@ -43572,7 +43572,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4884,
+          "line": 4913,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The selected user does not have permission to request this media.'",
@@ -43591,7 +43591,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1528,
+          "line": 1529,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId is required for comic requests.'",
@@ -43728,7 +43728,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5376,
+          "line": 5405,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`${request.type} quota exceeded.`",
@@ -44030,7 +44030,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 2307,
+          "line": 2308,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Request for this book already exists.'",
@@ -44144,7 +44144,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6107,
+          "line": 6136,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only an active approved request download can be failed.'",
@@ -44165,7 +44165,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6138,
+          "line": 6167,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to fail this download and start a new search. Refresh to check its current state.'",
@@ -44352,7 +44352,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2010,
+          "line": 2011,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId must be a string.'",
@@ -44859,7 +44859,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1646,
+          "line": 1647,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose either a request destination or advanced server override.'",
@@ -45326,7 +45326,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3643,
+          "line": 3672,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'Unable to process item.'",
@@ -45334,7 +45334,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3729,
+          "line": 3758,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'Unable to process item.'",
@@ -45487,7 +45487,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 678,
+          "line": 679,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`${fieldName} must be a ${\n          allowZero ? 'non-negative' : 'positive'\n        } integer no greater than ${maxRequestIdValue}.`",
@@ -45735,7 +45735,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 678,
+          "line": 679,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`${fieldName} must be a ${\n          allowZero ? 'non-negative' : 'positive'\n        } integer no greater than ${maxRequestIdValue}.`",
@@ -46362,7 +46362,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5509,
+          "line": 5538,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to delete this request.'",
@@ -46840,7 +46840,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4255,
+          "line": 4284,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to view this request.'",
@@ -46848,7 +46848,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4327,
+          "line": 4356,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to view this request.'",
@@ -46856,7 +46856,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4368,
+          "line": 4397,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to view this request.'",
@@ -46864,7 +46864,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4490,
+          "line": 4519,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to view this request.'",
@@ -47508,7 +47508,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2524,
+          "line": 2531,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to view adult requests.'",
@@ -47516,7 +47516,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4073,
+          "line": 4102,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to view adult requests.'",
@@ -47671,7 +47671,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1272,
+          "line": 1273,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaType is invalid.'",
@@ -47728,7 +47728,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5678,
+          "line": 5707,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Each season mapping must contain two season numbers.'",
@@ -47820,7 +47820,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5822,
+          "line": 5851,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'This request cannot be retried until a listing with matching season numbers is selected.'",
@@ -48377,7 +48377,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4190,
+          "line": 4219,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve request users.'",
@@ -48573,7 +48573,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1654,
+          "line": 1655,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestServiceServerId is only valid for new requests.'",
@@ -48638,7 +48638,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1277,
+          "line": 1278,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaType is required.'",
@@ -48897,7 +48897,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4579,
+          "line": 4608,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Episode Queue can only be configured for an active interactive series request.'",
@@ -49527,7 +49527,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5906,
+          "line": 5935,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to verify official TVDB season data.'",
@@ -49719,7 +49719,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3559,
+          "line": 3588,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to modify the request user.'",
@@ -49727,7 +49727,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4858,
+          "line": 4887,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to modify the request user.'",
@@ -49800,7 +49800,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1104,
+          "line": 1105,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`seasonRequests are limited to ${maxSeasonCount} seasons.`",
@@ -50783,7 +50783,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1637,
+          "line": 1638,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestServiceServerId is only valid for movie and series requests.'",
@@ -51610,7 +51610,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2015,
+          "line": 2016,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId is required.'",
@@ -51667,7 +51667,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2022,
+          "line": 2023,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`mediaId must be ${maxBulkRequestItemTextLength} characters or fewer.`",
@@ -52372,7 +52372,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2045,
+          "line": 2046,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId must be a valid Open Library resource ID.'",
@@ -52418,7 +52418,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1422,
+          "line": 1423,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId is required for music requests.'",
@@ -53289,7 +53289,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6067,
+          "line": 6096,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose a current download.'",
@@ -53533,7 +53533,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5569,
+          "line": 5598,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to delete this entry.'",
@@ -53541,7 +53541,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5606,
+          "line": 5635,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to delete this entry.'",
@@ -54748,7 +54748,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 1296,
+          "line": 1297,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'anilistId must be a positive integer.'",
@@ -55273,7 +55273,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3307,
+          "line": 3336,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to submit request.'",
@@ -55281,7 +55281,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3356,
+          "line": 3385,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to submit request.'",
@@ -55401,7 +55401,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2101,
+          "line": 2102,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book editionId and authorId must be valid Open Library resource IDs.'",
@@ -55739,7 +55739,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1520,
+          "line": 1521,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId must be a positive integer ComicVine volume ID.'",
@@ -55869,7 +55869,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1167,
+          "line": 1168,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'episodeNumbers must contain positive integers no greater than 10000.'",
@@ -56199,7 +56199,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5389,
+          "line": 5418,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Future seasons are managed by Episode Queue or the season watch gate.'",
@@ -56315,7 +56315,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4762,
+          "line": 4791,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only request managers can reassign failed movie or TV requests.'",
@@ -56355,7 +56355,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5847,
+          "line": 5876,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Manual season mapping is only available for failed TVDB resolution or season-mismatch requests.'",
@@ -56723,7 +56723,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3948,
+          "line": 3977,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve request counts.'",
@@ -56780,7 +56780,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6045,
+          "line": 6074,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to save the TV season mapping.'",
@@ -57160,7 +57160,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4421,
+          "line": 4450,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Request download provider returned no file stream.'",
@@ -57753,7 +57753,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3225,
+          "line": 3254,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Partial series requests are disabled by the administrator.'",
@@ -57761,7 +57761,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4798,
+          "line": 4827,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Partial series requests are disabled by the administrator.'",
@@ -57769,7 +57769,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5099,
+          "line": 5128,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Partial series requests are disabled by the administrator.'",
@@ -57777,7 +57777,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5148,
+          "line": 5177,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Partial series requests are disabled by the administrator.'",
@@ -58256,7 +58256,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4347,
+          "line": 4376,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to list request download copies.'",
@@ -59674,7 +59674,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5619,
+          "line": 5648,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to delete the request status entry.'",
@@ -59701,7 +59701,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 1560,
+          "line": 1561,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Magazine title must contain 1 to 256 characters.'",
@@ -60275,7 +60275,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1493,
+          "line": 1494,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId is required for movie and series requests.'",
@@ -60399,7 +60399,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 817,
+          "line": 818,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'tags must be an array of integers.'",
@@ -60615,7 +60615,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 973,
+          "line": 974,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestTargetOptions.languageProfileId must be a non-negative integer or null.'",
@@ -60831,7 +60831,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3271,
+          "line": 3300,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`You'll already have these songs from ${redundant.coveredBy.title}.`",
@@ -60913,7 +60913,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4003,
+          "line": 4032,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book format filtering requires mediaType=book.'",
@@ -60953,7 +60953,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1388,
+          "line": 1389,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'bypassStreamingRequestPolicy is only valid for new movie or series requests.'",
@@ -62282,7 +62282,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1817,
+          "line": 1818,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'variantKey must be a MusicBrainz release id for music.'",
@@ -62301,7 +62301,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3655,
+          "line": 3684,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`${body.mediaType === MediaType.MUSIC ? 'Music' : 'Book'} quota exceeded.`",
@@ -62587,7 +62587,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 939,
+          "line": 940,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestTargetOptions.rootFolder must be a string or null.'",
@@ -62606,7 +62606,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1188,
+          "line": 1189,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'seasonRequests are limited to 5000 selected episodes.'",
@@ -63309,7 +63309,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5411,
+          "line": 5440,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose a different configured server to resubmit this failed request.'",
@@ -64127,7 +64127,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4674,
+          "line": 4703,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only pending requests can be edited.'",
@@ -64135,7 +64135,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4772,
+          "line": 4801,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only pending requests can be edited.'",
@@ -64173,7 +64173,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 825,
+          "line": 826,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`tags are limited to ${maxRequestTags} values.`",
@@ -65245,7 +65245,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1727,
+          "line": 1728,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Sonarr metadata options are only valid for TV requests.'",
@@ -66747,7 +66747,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3460,
+          "line": 3489,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'Unable to process this movie.'",
@@ -66787,7 +66787,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1401,
+          "line": 1402,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestQuotaApproval is only valid for new movie or TV requests.'",
@@ -67014,7 +67014,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 5246,
+          "line": 5275,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series quota exceeded.'",
@@ -67706,7 +67706,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6176,
+          "line": 6205,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to update this request.'",
@@ -67754,7 +67754,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1248,
+          "line": 1249,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Episode Queue overrides are only valid when creating an interactive TV request.'",
@@ -67971,7 +67971,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 4440,
+          "line": 4469,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to download this copy.'",
@@ -68058,7 +68058,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1880,
+          "line": 1881,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Each selected requester option must include its corresponding value.'",
@@ -68353,7 +68353,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 4865,
+          "line": 4894,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -69376,7 +69376,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1033,
+          "line": 1034,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requesterSelectedOptions contains unsupported fields or values.'",
@@ -69422,7 +69422,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1805,
+          "line": 1806,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Edition policy is only valid for book requests, and a release choice only for books and music.'",
@@ -70494,7 +70494,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2263,
+          "line": 2264,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Request for this album already exists.'",
@@ -70779,7 +70779,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 2303,
+          "line": 2304,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Both requested book formats are already available.'",
@@ -71094,7 +71094,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 1054,
+          "line": 1055,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'seasons must be an array or all.'",
@@ -71697,7 +71697,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 3153,
+          "line": 3182,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You must be logged in to request media.'",
@@ -71705,7 +71705,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3370,
+          "line": 3399,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You must be logged in to request media.'",
@@ -71713,7 +71713,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 3479,
+          "line": 3508,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You must be logged in to request media.'",
@@ -71944,7 +71944,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 5156,
+          "line": 5185,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'No seasons available to request'",
@@ -72208,7 +72208,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 1062,
+          "line": 1063,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`seasons are limited to ${maxSeasonCount} values.`",
@@ -88966,7 +88966,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 214,
+      "line": 215,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "400",
@@ -88975,7 +88975,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 233,
+      "line": 234,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "409",
@@ -88984,7 +88984,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 254,
+      "line": 255,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "409",
@@ -88993,7 +88993,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 269,
+      "line": 270,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "502",
@@ -89002,7 +89002,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 277,
+      "line": 278,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "409",
@@ -89011,7 +89011,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 299,
+      "line": 300,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "409",
@@ -89020,7 +89020,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 314,
+      "line": 315,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "502",
@@ -89029,7 +89029,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 322,
+      "line": 323,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "409",
@@ -89038,7 +89038,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 453,
+      "line": 454,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "days > 0\n    ? new Date(Date.now() - days * 24 * 60 * 60 * 1000)\n    : undefined",
@@ -89047,7 +89047,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 453,
+      "line": 454,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "days > 0\n    ? new Date(Date.now() - days * 24 * 60 * 60 * 1000)\n    : undefined",
@@ -89056,7 +89056,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 470,
+      "line": 471,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "({\n  errorMessage: error instanceof Error ? error.message : 'Unknown error',\n  errorStack: error instanceof Error ? error.stack : undefined,\n})",
@@ -89065,7 +89065,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 471,
+      "line": 472,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -89074,7 +89074,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 521,
+      "line": 522,
       "kind": "authored-message-variable",
       "field": "getUnavailableCategoryMessage",
       "expression": "(category: MediaCategoryKey): string =>\n  isMediaCategoryEnabled(category)\n    ? `${getMediaCategoryLabel(category)} requests are unavailable for this user.`\n    : `${getMediaCategoryLabel(category)} requests are disabled by the administrator.`",
@@ -89083,7 +89083,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 549,
+      "line": 550,
       "kind": "protocol-helper-expression",
       "field": "message",
       "expression": "status.downloadId\n    ? { ...status, downloadId: aliasDownloadId(status.downloadId) }\n    : status",
@@ -89092,7 +89092,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 549,
+      "line": 550,
       "kind": "protocol-helper-expression",
       "field": "message",
       "expression": "status.downloadId\n    ? { ...status, downloadId: aliasDownloadId(status.downloadId) }\n    : status",
@@ -89101,7 +89101,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 636,
+      "line": 637,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -89110,7 +89110,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 650,
+      "line": 651,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "MediaRequestStatus.APPROVED",
@@ -89119,7 +89119,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 652,
+      "line": 653,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "MediaRequestStatus.DECLINED",
@@ -89128,7 +89128,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 654,
+      "line": 655,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "undefined",
@@ -89137,7 +89137,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 676,
+      "line": 677,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: `${fieldName} must be a ${\n          allowZero ? 'non-negative' : 'positive'\n        } integer no greater than ${maxRequestIdValue}.`,\n      }",
@@ -89146,7 +89146,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 781,
+      "line": 782,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{ status: 400, message: parsed.error }",
@@ -89155,7 +89155,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 781,
+      "line": 782,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsed.error",
@@ -89164,7 +89164,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 801,
+      "line": 802,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n      status: 400,\n      message: 'format must be ebook, audiobook, or both.',\n    }",
@@ -89173,7 +89173,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 817,
+      "line": 818,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{ status: 400, message: 'tags must be an array of integers.' }",
@@ -89182,7 +89182,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 823,
+      "line": 824,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: `tags are limited to ${maxRequestTags} values.`,\n      }",
@@ -89191,7 +89191,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 837,
+      "line": 838,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: `tags must contain positive integers no greater than ${maxRequestIdValue}.`,\n        }",
@@ -89200,7 +89200,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 866,
+      "line": 867,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message:\n          'requestTargetOptions are only valid when editing movie or TV requests.',\n      }",
@@ -89209,7 +89209,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 876,
+      "line": 877,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'requestTargetOptions must be an object.',\n      }",
@@ -89218,7 +89218,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 897,
+      "line": 898,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'requestTargetOptions contains missing or unsupported fields.',\n      }",
@@ -89227,7 +89227,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 916,
+      "line": 917,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n            status: 400,\n            message:\n              'requestTargetOptions.profileId must be a non-negative integer or null.',\n          }",
@@ -89236,7 +89236,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 936,
+      "line": 937,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n            status: 400,\n            message:\n              'requestTargetOptions.rootFolder must be a string or null.',\n          }",
@@ -89245,7 +89245,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 949,
+      "line": 950,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n            status: 400,\n            message: 'requestTargetOptions.tags must be an array or null.',\n          }",
@@ -89254,7 +89254,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 970,
+      "line": 971,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n              status: 400,\n              message:\n                'requestTargetOptions.languageProfileId must be a non-negative integer or null.',\n            }",
@@ -89263,7 +89263,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1005,
+      "line": 1006,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message:\n          'requesterSelectedOptions are only valid for new movie or TV requests.',\n      }",
@@ -89272,7 +89272,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1015,
+      "line": 1016,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'requesterSelectedOptions must be an object.',\n      }",
@@ -89281,7 +89281,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1030,
+      "line": 1031,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message:\n          'requesterSelectedOptions contains unsupported fields or values.',\n      }",
@@ -89290,7 +89290,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1054,
+      "line": 1055,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{ status: 400, message: 'seasons must be an array or all.' }",
@@ -89299,7 +89299,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1060,
+      "line": 1061,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: `seasons are limited to ${maxSeasonCount} values.`,\n      }",
@@ -89308,7 +89308,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1074,
+      "line": 1075,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: `seasons must contain integers no greater than ${maxSeasonNumber}.`,\n        }",
@@ -89317,7 +89317,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1097,
+      "line": 1098,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{ status: 400, message: 'seasonRequests must be an array.' }",
@@ -89326,7 +89326,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1102,
+      "line": 1103,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: `seasonRequests are limited to ${maxSeasonCount} seasons.`,\n      }",
@@ -89335,7 +89335,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1118,
+      "line": 1119,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'seasonRequests must contain selection objects.',\n        }",
@@ -89344,7 +89344,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1131,
+      "line": 1132,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: `seasonRequests must contain season numbers no greater than ${maxSeasonNumber}.`,\n        }",
@@ -89353,7 +89353,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1139,
+      "line": 1140,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'seasonRequests must not contain duplicate seasons.',\n        }",
@@ -89362,7 +89362,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1150,
+      "line": 1151,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n            status: 400,\n            message: 'episodeNumbers must be an array of positive integers.',\n          }",
@@ -89371,7 +89371,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1164,
+      "line": 1165,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n              status: 400,\n              message:\n                'episodeNumbers must contain positive integers no greater than 10000.',\n            }",
@@ -89380,7 +89380,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1177,
+      "line": 1178,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n            status: 400,\n            message: 'A partial season request must include an episode.',\n          }",
@@ -89389,7 +89389,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1186,
+      "line": 1187,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n            status: 400,\n            message: 'seasonRequests are limited to 5000 selected episodes.',\n          }",
@@ -89398,7 +89398,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1218,
+      "line": 1219,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'Request body must be an object.',\n      }",
@@ -89407,7 +89407,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1230,
+      "line": 1231,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 403,\n        message: 'Episode Queue default ownership is managed by the server.',\n      }",
@@ -89416,7 +89416,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1245,
+      "line": 1246,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 403,\n          message:\n            'Episode Queue overrides are only valid when creating an interactive TV request.',\n        }",
@@ -89425,7 +89425,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1259,
+      "line": 1260,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'watchAheadEpisodeCount must be an integer from 0 to 5.',\n        }",
@@ -89434,7 +89434,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1272,
+      "line": 1273,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{ status: 400, message: 'mediaType is invalid.' }",
@@ -89443,7 +89443,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1277,
+      "line": 1278,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{ status: 400, message: 'mediaType is required.' }",
@@ -89452,7 +89452,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1285,
+      "line": 1286,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'anilistId is only valid for comic requests.',\n        }",
@@ -89461,7 +89461,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1294,
+      "line": 1295,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'anilistId must be a positive integer.',\n        }",
@@ -89470,7 +89470,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1302,
+      "line": 1303,
       "kind": "authored-message-variable",
       "field": "futureSeasonError",
       "expression": "validateFutureSeasonPreference(\n    bodyObject.monitorFutureSeasons,\n    mediaType\n  )",
@@ -89479,7 +89479,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1307,
+      "line": 1308,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{ status: 400, message: futureSeasonError }",
@@ -89488,7 +89488,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1307,
+      "line": 1308,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "futureSeasonError",
@@ -89497,7 +89497,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1311,
+      "line": 1312,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'is4k must be a boolean.',\n      }",
@@ -89506,7 +89506,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1323,
+      "line": 1324,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'requesterTagOnly must be a boolean.',\n      }",
@@ -89515,7 +89515,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1336,
+      "line": 1337,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message:\n          'Requester tag-only mode is only valid for new movie or TV requests.',\n      }",
@@ -89524,7 +89524,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1349,
+      "line": 1350,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'requestQuotaApproval must be a boolean.',\n      }",
@@ -89533,7 +89533,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1362,
+      "line": 1363,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'force is only valid as a boolean on a new music request.',\n      }",
@@ -89542,7 +89542,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1373,
+      "line": 1374,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'bypassStreamingRequestPolicy must be a boolean.',\n      }",
@@ -89551,7 +89551,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1385,
+      "line": 1386,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message:\n          'bypassStreamingRequestPolicy is only valid for new movie or series requests.',\n      }",
@@ -89560,7 +89560,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1398,
+      "line": 1399,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message:\n          'requestQuotaApproval is only valid for new movie or TV requests.',\n      }",
@@ -89569,7 +89569,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1412,
+      "line": 1413,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId must be a valid MusicBrainz resource ID.',\n        }",
@@ -89578,7 +89578,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1420,
+      "line": 1421,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'mediaId is required for music requests.',\n      }",
@@ -89587,7 +89587,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1462,
+      "line": 1463,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n            status: 400,\n            message: `${field} must be a valid Open Library resource ID.`,\n          }",
@@ -89596,7 +89596,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1471,
+      "line": 1472,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId is required for book requests.',\n        }",
@@ -89605,7 +89605,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1483,
+      "line": 1484,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId must be a positive integer.',\n        }",
@@ -89614,7 +89614,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1491,
+      "line": 1492,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId is required for movie and series requests.',\n        }",
@@ -89623,7 +89623,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1501,
+      "line": 1502,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n            status: 400,\n            message: 'tvdbId must be a positive integer.',\n          }",
@@ -89632,7 +89632,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1518,
+      "line": 1519,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId must be a positive integer ComicVine volume ID.',\n        }",
@@ -89641,7 +89641,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1526,
+      "line": 1527,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId is required for comic requests.',\n        }",
@@ -89650,7 +89650,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1548,
+      "line": 1549,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId is required for magazine requests.',\n        }",
@@ -89659,7 +89659,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1558,
+      "line": 1559,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n            status: 400,\n            message: 'Magazine title must contain 1 to 256 characters.',\n          }",
@@ -89668,7 +89668,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1576,
+      "line": 1577,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId must be a canonical Sportarr league ID.',\n        }",
@@ -89677,7 +89677,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1584,
+      "line": 1585,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId is required for sports requests.',\n        }",
@@ -89686,7 +89686,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1597,
+      "line": 1598,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId must be a canonical StashDB scene ID.',\n        }",
@@ -89695,7 +89695,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1605,
+      "line": 1606,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId is required for adult requests.',\n        }",
@@ -89704,7 +89704,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1634,
+      "line": 1635,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message:\n            'requestServiceServerId is only valid for movie and series requests.',\n        }",
@@ -89713,7 +89713,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1643,
+      "line": 1644,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message:\n            'Choose either a request destination or advanced server override.',\n        }",
@@ -89722,7 +89722,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1652,
+      "line": 1653,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'requestServiceServerId is only valid for new requests.',\n        }",
@@ -89731,7 +89731,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1711,
+      "line": 1712,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n            status: 400,\n            message: 'sonarrSeasonType must be a valid Sonarr order name.',\n          }",
@@ -89740,7 +89740,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1725,
+      "line": 1726,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'Sonarr metadata options are only valid for TV requests.',\n      }",
@@ -89749,7 +89749,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1782,
+      "line": 1783,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'editionPolicy must be only, either, or alongside.',\n      }",
@@ -89758,7 +89758,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1802,
+      "line": 1803,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message:\n          'Edition policy is only valid for book requests, and a release choice only for books and music.',\n      }",
@@ -89767,7 +89767,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1815,
+      "line": 1816,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'variantKey must be a MusicBrainz release id for music.',\n      }",
@@ -89776,7 +89776,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1835,
+      "line": 1836,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'preferredIsbn13 must be a valid ISBN.',\n      }",
@@ -89785,7 +89785,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1847,
+      "line": 1848,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'Edition preferences are only valid for book requests.',\n      }",
@@ -89794,7 +89794,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1877,
+      "line": 1878,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message:\n          'Each selected requester option must include its corresponding value.',\n      }",
@@ -89803,7 +89803,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1910,
+      "line": 1911,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message: 'seasons are required for series requests.',\n      }",
@@ -89812,7 +89812,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1922,
+      "line": 1923,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n        status: 400,\n        message:\n          'Requester tag-only mode requires a full-series selection without episode overrides.',\n      }",
@@ -89821,7 +89821,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 1999,
+      "line": 2000,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'items must contain request objects.',\n        }",
@@ -89830,7 +89830,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2010,
+      "line": 2011,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{ status: 400, message: 'mediaId must be a string.' }",
@@ -89839,7 +89839,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2015,
+      "line": 2016,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{ status: 400, message: 'mediaId is required.' }",
@@ -89848,7 +89848,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2020,
+      "line": 2021,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: `mediaId must be ${maxBulkRequestItemTextLength} characters or fewer.`,\n        }",
@@ -89857,7 +89857,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2031,
+      "line": 2032,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId must be a valid MusicBrainz resource ID.',\n        }",
@@ -89866,7 +89866,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2043,
+      "line": 2044,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message: 'mediaId must be a valid Open Library resource ID.',\n        }",
@@ -89875,7 +89875,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2098,
+      "line": 2099,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "{\n          status: 400,\n          message:\n            'Book editionId and authorId must be valid Open Library resource IDs.',\n        }",
@@ -89884,7 +89884,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2234,
+      "line": 2235,
       "kind": "authored-message-variable",
       "field": "getBulkCoveredReason",
       "expression": "async (\n  mediaType: MediaType.MUSIC | MediaType.BOOK,\n  mediaId: string,\n  format?: 'ebook' | 'audiobook' | 'both'\n): Promise<string | undefined> => {\n  if (mediaType === MediaType.MUSIC) {\n    const normalizedMediaId = normalizeMusicBrainzId(mediaId);\n    const media = await getRepository(Media).findOne({\n      where: { mbId: normalizedMediaId, mediaType: MediaType.MUSIC },\n    });\n\n    if (media?.status === MediaStatus.BLOCKLISTED) {\n      return 'This album is blocklisted.';\n    }\n\n    if (media?.status === MediaStatus.AVAILABLE) {\n      return 'This album is already available.';\n    }\n\n    const hasActiveRequest = media\n      ? await getRepository(MediaRequest)\n          .createQueryBuilder('request')\n          .where('request.media = :mediaId', { mediaId: media.id })\n          .andWhere('request.status NOT IN (:...inactiveStatuses)', {\n            inactiveStatuses: inactiveMediaRequestStatuses,\n          })\n          .getExists()\n      : false;\n    if (hasActiveRequest) {\n      return 'Request for this album already exists.';\n    }\n\n    return undefined;\n  }\n\n  const normalizedOpenLibraryId = normalizeOpenLibraryWorkId(mediaId);\n  const identifier = await getRepository(MediaIdentifier).findOne({\n    where: {\n      provider: MediaIdentifierProvider.OPENLIBRARY,\n      value: normalizedOpenLibraryId,\n    },\n    relations: { media: true },\n    relationLoadStrategy: 'query',\n  });\n  const media = identifier?.media;\n\n  if (!media || media.mediaType !== MediaType.BOOK) {\n    return undefined;\n  }\n\n  if (media.status === MediaStatus.BLOCKLISTED) {\n    return 'This book is blocklisted.';\n  }\n\n  const requestedFormat = format ?? 'ebook';\n  const observedMedia =\n    (await projectBookFileObservations([media])).get(media.id) ?? media;\n  const ebookAvailable = hasAvailableBookFormat(observedMedia, 'ebook');\n  const audiobookAvailable = hasAvailableBookFormat(observedMedia, 'audiobook');\n\n  if (requestedFormat === 'ebook' && ebookAvailable) {\n    return 'This ebook is already available.';\n  }\n\n  if (requestedFormat === 'audiobook' && audiobookAvailable) {\n    return 'This audiobook is already available.';\n  }\n\n  if (requestedFormat === 'both' && ebookAvailable && audiobookAvailable) {\n    return 'Both requested book formats are already available.';\n  }\n\n  if (await hasActiveOverlappingBookRequest(media.id, requestedFormat)) {\n    return 'Request for this book already exists.';\n  }\n\n  return undefined;\n}",
@@ -89893,7 +89893,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2266,
+      "line": 2267,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "undefined",
@@ -89902,7 +89902,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2281,
+      "line": 2282,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "undefined",
@@ -89911,7 +89911,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2310,
+      "line": 2311,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "undefined",
@@ -89920,7 +89920,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2328,
+      "line": 2329,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedIncludeStatus.error",
@@ -89929,7 +89929,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2337,
+      "line": 2338,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMediaType.error",
@@ -89938,7 +89938,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2347,
+      "line": 2348,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedFilter.error",
@@ -89947,7 +89947,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2357,
+      "line": 2358,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSort.error",
@@ -89956,7 +89956,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 2379,
+      "line": 2380,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSortDirection.error",
@@ -89965,7 +89965,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3111,
+      "line": 3140,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -89974,7 +89974,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3122,
+      "line": 3151,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : 'Unable to retrieve requests.'",
@@ -89983,7 +89983,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3237,
+      "line": 3266,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "getUnavailableCategoryMessage(disabledCategory)",
@@ -89992,7 +89992,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3273,
+      "line": 3302,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "redundant.reason",
@@ -90001,70 +90001,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3314,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "error.message",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/request.ts",
-      "line": 3315,
-      "kind": "authored-message-field",
-      "field": "reason",
-      "expression": "error.reason",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/request.ts",
-      "line": 3323,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "error.message",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/request.ts",
-      "line": 3331,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "error.message",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/request.ts",
-      "line": 3335,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "error.message",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/request.ts",
-      "line": 3338,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "error.message",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/request.ts",
-      "line": 3340,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "error.message",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/request.ts",
-      "line": 3342,
+      "line": 3343,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90075,14 +90012,14 @@
       "path": "server/routes/request.ts",
       "line": 3344,
       "kind": "authored-message-field",
-      "field": "message",
-      "expression": "error.message",
+      "field": "reason",
+      "expression": "error.reason",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3346,
+      "line": 3352,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90091,7 +90028,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3348,
+      "line": 3360,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90100,7 +90037,70 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3407,
+      "line": 3364,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "error.message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/request.ts",
+      "line": 3367,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "error.message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/request.ts",
+      "line": 3369,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "error.message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/request.ts",
+      "line": 3371,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "error.message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/request.ts",
+      "line": 3373,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "error.message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/request.ts",
+      "line": 3375,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "error.message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/request.ts",
+      "line": 3377,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "error.message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/request.ts",
+      "line": 3436,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "getUnavailableCategoryMessage(disabledCategory)",
@@ -90109,7 +90109,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3431,
+      "line": 3460,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "error.message",
@@ -90118,7 +90118,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3440,
+      "line": 3469,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "error.message",
@@ -90127,7 +90127,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3442,
+      "line": 3471,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "error.message",
@@ -90136,7 +90136,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3451,
+      "line": 3480,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90145,7 +90145,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3538,
+      "line": 3567,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "getUnavailableCategoryMessage(disabledCategory)",
@@ -90154,7 +90154,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3584,
+      "line": 3613,
       "kind": "authored-message-variable",
       "field": "coveredReason",
       "expression": "await getBulkCoveredReason(\n            body.mediaType,\n            item.mediaId,\n            body.format\n          )",
@@ -90163,7 +90163,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3594,
+      "line": 3623,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "coveredReason",
@@ -90172,7 +90172,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3617,
+      "line": 3646,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "error.message",
@@ -90181,7 +90181,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3627,
+      "line": 3656,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90190,7 +90190,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3631,
+      "line": 3660,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90199,7 +90199,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3703,
+      "line": 3732,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "error.message",
@@ -90208,7 +90208,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3713,
+      "line": 3742,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90217,7 +90217,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3717,
+      "line": 3746,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90226,7 +90226,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3946,
+      "line": 3975,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -90235,7 +90235,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3985,
+      "line": 4014,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMediaType.error",
@@ -90244,7 +90244,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 3993,
+      "line": 4022,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBookFormat.error",
@@ -90253,7 +90253,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 4015,
+      "line": 4044,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedFilter.error",
@@ -90262,7 +90262,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 4023,
+      "line": 4052,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSort.error",
@@ -90271,7 +90271,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 4034,
+      "line": 4063,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSortDirection.error",
@@ -90280,7 +90280,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 4042,
+      "line": 4071,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedTimeFrame.error",
@@ -90289,7 +90289,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 4049,
+      "line": 4078,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSearch.error",
@@ -90298,7 +90298,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 4507,
+      "line": 4536,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -90307,7 +90307,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5184,
+      "line": 5213,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "503",
@@ -90316,7 +90316,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5190,
+      "line": 5219,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "503",
@@ -90325,7 +90325,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5208,
+      "line": 5237,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "403",
@@ -90334,7 +90334,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5416,
+      "line": 5445,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "null",
@@ -90343,7 +90343,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5469,
+      "line": 5498,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -90352,7 +90352,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5472,
+      "line": 5501,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -90361,7 +90361,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5475,
+      "line": 5504,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -90370,7 +90370,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5527,
+      "line": 5556,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -90379,7 +90379,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5610,
+      "line": 5639,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -90388,16 +90388,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5615,
-      "kind": "authored-message-field",
-      "field": "errorMessage",
-      "expression": "e instanceof Error ? e.message : String(e)",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/request.ts",
-      "line": 5615,
+      "line": 5644,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -90406,7 +90397,16 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 5984,
+      "line": 5644,
+      "kind": "authored-message-field",
+      "field": "errorMessage",
+      "expression": "e instanceof Error ? e.message : String(e)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/request.ts",
+      "line": 6013,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "null",
@@ -90415,7 +90415,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6028,
+      "line": 6057,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -90424,7 +90424,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6031,
+      "line": 6060,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -90433,7 +90433,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6034,
+      "line": 6063,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -90442,7 +90442,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6039,
+      "line": 6068,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -90451,7 +90451,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6127,
+      "line": 6156,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90460,7 +90460,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6133,
+      "line": 6162,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -90469,7 +90469,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6133,
+      "line": 6162,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -90478,7 +90478,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6180,
+      "line": 6209,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90487,7 +90487,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6183,
+      "line": 6212,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90496,7 +90496,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6186,
+      "line": 6215,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -90505,7 +90505,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6191,
+      "line": 6220,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -90514,7 +90514,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6191,
+      "line": 6220,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
