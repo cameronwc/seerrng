@@ -61,12 +61,26 @@ export const BOOK_RATE_LIMIT = {
   windowMs: 60 * 1000,
   limit: 30,
 } as const;
+/**
+ * Requests the book limit does not count. The limit protects the outside
+ * services behind book lookups; the owned-library list is answered from a
+ * shared copy, and the interface reads up to 20 pages of it to mark owned
+ * books on one screen. Counted, those pages alone used up most of a minute's
+ * 30 requests, and the book page opened next answered "Too many requests".
+ */
+export const skipBookRateLimit = (
+  req: { method: string; path: string },
+  env: Record<string, string | undefined> = process.env
+): boolean =>
+  env.NODE_ENV === 'test' ||
+  env.E2E_TESTS === 'true' ||
+  (req.method === 'GET' && req.path === '/library');
+
 const bookRateLimit = rateLimit({
   ...BOOK_RATE_LIMIT,
   standardHeaders: true,
   legacyHeaders: false,
-  skip: () =>
-    process.env.NODE_ENV === 'test' || process.env.E2E_TESTS === 'true',
+  skip: (req) => skipBookRateLimit(req),
   keyGenerator: (req) => `user:${req.user?.id ?? 'anonymous'}`,
 });
 

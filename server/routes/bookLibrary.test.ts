@@ -13,7 +13,7 @@ import express from 'express';
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it, mock } from 'node:test';
 import request from 'supertest';
-import bookRoutes, { resetBookLibraryCache } from './book';
+import bookRoutes, { resetBookLibraryCache, skipBookRateLimit } from './book';
 
 setupTestDb();
 const app = express();
@@ -372,5 +372,48 @@ describe('GET /book/library sharing', () => {
     assert.strictEqual(first.status, 200);
     assert.strictEqual(second.status, 200);
     assert.strictEqual(getBooks.mock.callCount(), 1);
+  });
+});
+
+describe('book request limit', () => {
+  const live = { NODE_ENV: 'production' };
+
+  it('does not count owned-library pages: the interface reads up to 20 of them for one screen', () => {
+    assert.equal(
+      skipBookRateLimit({ method: 'GET', path: '/library' }, live),
+      true
+    );
+  });
+
+  it('still counts lookups that reach outside services', () => {
+    assert.equal(
+      skipBookRateLimit({ method: 'GET', path: '/OL245401W' }, live),
+      false
+    );
+    assert.equal(
+      skipBookRateLimit({ method: 'GET', path: '/search' }, live),
+      false
+    );
+    assert.equal(
+      skipBookRateLimit({ method: 'POST', path: '/library' }, live),
+      false
+    );
+  });
+
+  it('is off in tests', () => {
+    assert.equal(
+      skipBookRateLimit(
+        { method: 'GET', path: '/search' },
+        { NODE_ENV: 'test' }
+      ),
+      true
+    );
+    assert.equal(
+      skipBookRateLimit(
+        { method: 'GET', path: '/search' },
+        { E2E_TESTS: 'true' }
+      ),
+      true
+    );
   });
 });
