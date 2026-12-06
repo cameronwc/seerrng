@@ -15,7 +15,10 @@ import { getSettings } from '@server/lib/settings';
 import { is4kResolution } from '@server/lib/videoResolution';
 import { mapWithConcurrency } from '@server/utils/concurrency';
 import { getHostname } from '@server/utils/getHostname';
-import { normalizeJellyfinGuid } from '@server/utils/jellyfin';
+import {
+  normalizeJellyfinGuid,
+  normalizeMediaServerItemId,
+} from '@server/utils/jellyfin';
 import { parsePositiveRouteId } from '@server/utils/routeId';
 import { createHash } from 'node:crypto';
 
@@ -395,7 +398,7 @@ const verifyNativeItemAccess = async (
     };
   }
 
-  const normalizedNativeId = normalizeJellyfinGuid(nativeId);
+  const normalizedNativeId = normalizeMediaServerItemId(nativeId);
   const normalizedUserId = normalizeJellyfinGuid(context.linkedIdentity);
   if (!normalizedNativeId || !normalizedUserId) return unavailable;
 
@@ -419,7 +422,7 @@ const verifyNativeItemAccess = async (
   const expectedType = media.mediaType === MediaType.MOVIE ? 'Movie' : 'Series';
   if (
     !item ||
-    normalizeJellyfinGuid(item.Id) !== normalizedNativeId ||
+    normalizeMediaServerItemId(item.Id) !== normalizedNativeId ||
     item.Type !== expectedType ||
     !matchesProviderIdentity(media, {
       tmdb: [item.ProviderIds.Tmdb, item.ProviderIds.TheMovieDb].filter(

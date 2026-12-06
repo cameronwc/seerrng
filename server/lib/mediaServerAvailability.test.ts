@@ -285,6 +285,79 @@ describe('viewer-scoped media-server availability', () => {
   });
 });
 
+describe('Emby viewer library projection', () => {
+  // Emby's item ids are plain numbers; its user ids are 32-hex like Jellyfin's
+  const viewer = 'a'.repeat(32);
+  const embyItem = '1280382';
+  const setup = async () => {
+    getSettings().main.mediaServerType = MediaServerType.EMBY;
+    await getRepository(User).update(
+      { id: 1 },
+      {
+        jellyfinUserId: viewer,
+        jellyfinAuthToken: 'viewer-fixture-token',
+        jellyfinDeviceId: 'fixture-device',
+      }
+    );
+    const entry = media();
+    entry.jellyfinMediaId = embyItem;
+    return entry;
+  };
+
+  it('keeps a title available for a viewer whose Emby account can see the item', async () => {
+    const entry = await setup();
+    const check = mock.method(
+      JellyfinAPI.prototype,
+      'getUserItemForAvailabilityCheck',
+      async (id: string, userId: string) => {
+        assert.equal(id, embyItem);
+        assert.equal(userId, viewer);
+        return {
+          Id: embyItem,
+          Type: 'Movie',
+          ProviderIds: { Tmdb: '550' },
+        } as JellyfinLibraryItemExtended;
+      }
+    );
+
+    await applyUserMediaServerAvailability([entry], await context());
+
+    assert.equal(check.mock.callCount(), 1);
+    assert.equal(entry.status, MediaStatus.AVAILABLE);
+  });
+
+  it('hides a title from a viewer whose Emby account cannot see the item', async () => {
+    const entry = await setup();
+    mock.method(
+      JellyfinAPI.prototype,
+      'getUserItemForAvailabilityCheck',
+      async () => undefined
+    );
+
+    await applyUserMediaServerAvailability([entry], await context());
+
+    assert.equal(entry.status, MediaStatus.UNKNOWN);
+  });
+
+  it('hides a title when Emby answers with a different item', async () => {
+    const entry = await setup();
+    mock.method(
+      JellyfinAPI.prototype,
+      'getUserItemForAvailabilityCheck',
+      async () =>
+        ({
+          Id: '999',
+          Type: 'Movie',
+          ProviderIds: { Tmdb: '550' },
+        }) as JellyfinLibraryItemExtended
+    );
+
+    await applyUserMediaServerAvailability([entry], await context());
+
+    assert.equal(entry.status, MediaStatus.UNKNOWN);
+  });
+});
+
 describe('Jellyfin viewer library projection', () => {
   const viewer = 'a'.repeat(32);
   const nativeId = 'b'.repeat(32);

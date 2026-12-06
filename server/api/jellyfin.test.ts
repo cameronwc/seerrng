@@ -83,6 +83,79 @@ describe('Jellyfin viewer item visibility', () => {
   }
 });
 
+describe('Emby viewer item visibility', () => {
+  // Emby's item ids are plain numbers; its user ids are 32-hex like Jellyfin's
+  const embyItem = '1280382';
+  const viewer = 'b'.repeat(32);
+
+  it('checks an Emby item, whose id is a number, through the user-item route', async () => {
+    const api = new TestJellyfinAPI('http://localhost:8096', 'viewer-token');
+    mock.method(api.getTransport(), 'get', async (path: string) => {
+      assert.equal(
+        new URL(path).pathname,
+        `/Users/${viewer}/Items/${embyItem}`
+      );
+      return {
+        data: { Id: embyItem, Type: 'Movie', ProviderIds: { Tmdb: '550' } },
+      };
+    });
+
+    assert.equal(
+      (await api.getUserItemForAvailabilityCheck(embyItem, viewer))?.Id,
+      embyItem
+    );
+  });
+
+  it("reads an Emby item in the library sync, which runs in the owner's scope", async () => {
+    const api = new TestJellyfinAPI('http://localhost:8096', 'api-key');
+    api.setUserId(viewer);
+    mock.method(api.getTransport(), 'get', async () => ({
+      data: { Id: embyItem, Type: 'Movie', ProviderIds: { Tmdb: '550' } },
+    }));
+
+    assert.equal((await api.getItemData(embyItem))?.Id, embyItem);
+  });
+
+  it('reads the seasons of an Emby series the viewer can see', async () => {
+    const api = new TestJellyfinAPI('http://localhost:8096', 'viewer-token');
+    mock.method(api.getTransport(), 'get', async (path: string) => {
+      assert.equal(new URL(path).pathname, `/Shows/${embyItem}/Seasons`);
+      return { data: { Items: [] } };
+    });
+
+    assert.deepEqual(await api.getUserSeasons(embyItem, viewer), []);
+  });
+
+  it('still refuses an Emby answer about a different item', async () => {
+    const api = new TestJellyfinAPI('http://localhost:8096', 'viewer-token');
+    mock.method(api.getTransport(), 'get', async () => ({
+      data: { Id: '999', Type: 'Movie', ProviderIds: { Tmdb: '550' } },
+    }));
+
+    await assert.rejects(api.getUserItemForAvailabilityCheck(embyItem, viewer));
+  });
+
+  for (const bad of [
+    '',
+    '12/../34',
+    '-5',
+    '1e9',
+    '0x10',
+    ' 12',
+    '1'.repeat(25),
+  ]) {
+    it(`refuses the item id ${JSON.stringify(bad)} without asking the server`, async () => {
+      const api = new TestJellyfinAPI('http://localhost:8096', 'viewer-token');
+      const transport = mock.method(api.getTransport(), 'get', async () => ({
+        data: {},
+      }));
+
+      await assert.rejects(api.getUserItemForAvailabilityCheck(bad, viewer));
+      assert.equal(transport.mock.callCount(), 0);
+    });
+  }
+});
+
 describe('JellyfinAPI authorization headers', () => {
   it('uses modern Jellyfin and compatible Emby authorization headers', () => {
     const settings = getSettings();

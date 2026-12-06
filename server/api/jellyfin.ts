@@ -6,7 +6,10 @@ import availabilitySync from '@server/lib/availabilitySync';
 import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
 import { ApiError } from '@server/types/error';
-import { normalizeJellyfinGuid } from '@server/utils/jellyfin';
+import {
+  normalizeJellyfinGuid,
+  normalizeMediaServerItemId,
+} from '@server/utils/jellyfin';
 import { getMediaBrowserAuthorizationHeaders } from '@server/utils/mediaServerAuthorization';
 
 export interface JellyfinUserResponse {
@@ -1014,7 +1017,7 @@ class JellyfinAPI extends ExternalAPI {
     id: string,
     userId: string
   ): Promise<JellyfinLibraryItemExtended | undefined> {
-    const safeId = normalizeJellyfinGuid(id);
+    const safeId = normalizeMediaServerItemId(id);
     const safeUserId = normalizeJellyfinGuid(userId);
     if (!safeId || !safeUserId) {
       throw new ApiError(400, ApiErrorCode.InvalidAuthToken);
@@ -1028,7 +1031,7 @@ class JellyfinAPI extends ExternalAPI {
       );
       const item = sanitizeJellyfinLibraryItem(response, true) as
         JellyfinLibraryItemExtended | undefined;
-      if (!item || normalizeJellyfinGuid(item.Id) !== safeId) {
+      if (!item || normalizeMediaServerItemId(item.Id) !== safeId) {
         throw new Error('Media server returned an unverified item.');
       }
       return item;
@@ -1053,7 +1056,7 @@ class JellyfinAPI extends ExternalAPI {
     seriesId: string,
     userId: string
   ): Promise<JellyfinLibraryItem[]> {
-    const safeSeriesId = normalizeJellyfinGuid(seriesId);
+    const safeSeriesId = normalizeMediaServerItemId(seriesId);
     const safeUserId = normalizeJellyfinGuid(userId);
     if (!safeSeriesId || !safeUserId) {
       throw new ApiError(400, ApiErrorCode.InvalidAuthToken);

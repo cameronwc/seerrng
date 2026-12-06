@@ -6905,7 +6905,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 977,
+          "line": 980,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin returned an invalid user library response.'",
@@ -7803,7 +7803,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1459,
+          "line": 1462,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'A playback session and at least one media item are required.'",
@@ -7896,7 +7896,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1032,
+          "line": 1035,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Media server returned an unverified item.'",
@@ -12843,7 +12843,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1161,
+          "line": 1164,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin returned an invalid library inventory.'",
@@ -20928,7 +20928,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1490,
+          "line": 1493,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'A playlist name, user, and at least one media item are required.'",
@@ -39672,7 +39672,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1676,
+          "line": 1679,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin did not return the created API key'",
@@ -44314,7 +44314,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1068,
+          "line": 1071,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Media server returned an invalid seasons response.'",
@@ -45621,7 +45621,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1633,
+          "line": 1636,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin episode inventory is incomplete'",
@@ -48935,7 +48935,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1301,
+          "line": 1304,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Unverified media-server item identity'",
@@ -50205,7 +50205,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 863,
+          "line": 866,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin returned an invalid user'",
@@ -50310,7 +50310,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1539,
+          "line": 1542,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`${this.mediaServerType === MediaServerType.EMBY ? 'Emby' : 'Jellyfin'} did not create the replacement playlist.`",
@@ -52176,7 +52176,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1296,
+          "line": 1299,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid media-server item response'",
@@ -54258,7 +54258,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 461,
+          "line": 464,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin returned an invalid authentication response'",
@@ -54266,7 +54266,7 @@
         },
         {
           "path": "server/api/jellyfin.ts",
-          "line": 471,
+          "line": 474,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin returned an invalid authentication response'",
@@ -54285,7 +54285,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1653,
+          "line": 1656,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin API key application name is invalid'",
@@ -54981,7 +54981,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 801,
+          "line": 804,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin returned invalid system information'",
@@ -58798,7 +58798,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1576,
+          "line": 1579,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin season inventory is incomplete'",
@@ -60006,7 +60006,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 1539,
+          "line": 1542,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`${this.mediaServerType === MediaServerType.EMBY ? 'Emby' : 'Jellyfin'} did not create the replacement playlist.`",
@@ -71018,7 +71018,7 @@
       "callsites": [
         {
           "path": "server/api/jellyfin.ts",
-          "line": 821,
+          "line": 824,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin returned an invalid server name'",
@@ -73189,7 +73189,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 605,
+      "line": 608,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.statusText",
@@ -73198,7 +73198,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 610,
+      "line": 613,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "404",
@@ -73207,7 +73207,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 614,
+      "line": 617,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "e.response?.status",
@@ -73216,7 +73216,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 622,
+      "line": 625,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "e.response?.status",
@@ -73225,19 +73225,10 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 629,
+      "line": 632,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 635,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73246,25 +73237,25 @@
       "line": 638,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 641,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 652,
+      "line": 655,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 656,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73273,25 +73264,25 @@
       "line": 659,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 662,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 676,
+      "line": 679,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 680,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73300,25 +73291,25 @@
       "line": 683,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 686,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 699,
+      "line": 702,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 703,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73327,16 +73318,16 @@
       "line": 706,
       "kind": "app-error-candidate",
       "field": "message",
-      "expression": "e.response.status",
+      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 806,
+      "line": 709,
       "kind": "app-error-candidate",
       "field": "message",
-      "expression": "502",
+      "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73345,25 +73336,25 @@
       "line": 809,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 812,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 827,
+      "line": 830,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 831,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73372,25 +73363,25 @@
       "line": 834,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 837,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 846,
+      "line": 849,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 850,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73399,25 +73390,25 @@
       "line": 853,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 856,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 869,
+      "line": 872,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 873,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73426,13 +73417,22 @@
       "line": 876,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 879,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 899,
+      "line": 902,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
@@ -73441,7 +73441,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 904,
+      "line": 907,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "502",
@@ -73450,25 +73450,25 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 919,
+      "line": 922,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "409",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 929,
-      "kind": "authored-message-field",
-      "field": "error",
-      "expression": "e.response?.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
       "line": 932,
+      "kind": "authored-message-field",
+      "field": "error",
+      "expression": "e.response?.status",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 935,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "502",
@@ -73477,7 +73477,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 934,
+      "line": 937,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "e.response.status",
@@ -73486,7 +73486,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 948,
+      "line": 951,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "409",
@@ -73495,7 +73495,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 999,
+      "line": 1002,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
@@ -73504,7 +73504,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1002,
+      "line": 1005,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "502",
@@ -73513,7 +73513,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1004,
+      "line": 1007,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "e.response.status",
@@ -73522,52 +73522,16 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1020,
+      "line": 1023,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "400",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 1042,
-      "kind": "authored-message-field",
-      "field": "error",
-      "expression": "e.response?.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
       "line": 1045,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 1047,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "e.response.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 1059,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "400",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 1079,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
@@ -73576,7 +73540,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1083,
+      "line": 1048,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "502",
@@ -73585,7 +73549,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1085,
+      "line": 1050,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "e.response.status",
@@ -73594,7 +73558,43 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1235,
+      "line": 1062,
+      "kind": "app-error-candidate",
+      "field": "message",
+      "expression": "400",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 1082,
+      "kind": "authored-message-field",
+      "field": "error",
+      "expression": "e.response?.status",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 1086,
+      "kind": "app-error-candidate",
+      "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 1088,
+      "kind": "app-error-candidate",
+      "field": "message",
+      "expression": "e.response.status",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 1238,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e?.response?.status",
@@ -73603,7 +73603,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1239,
+      "line": 1242,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "502",
@@ -73612,7 +73612,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1242,
+      "line": 1245,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "e.response.status",
@@ -73621,19 +73621,10 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1273,
+      "line": 1276,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 1277,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73642,13 +73633,22 @@
       "line": 1280,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 1283,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1309,
+      "line": 1312,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "400",
@@ -73657,19 +73657,10 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1333,
+      "line": 1336,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 1336,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73678,25 +73669,25 @@
       "line": 1339,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 1342,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1581,
+      "line": 1584,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 1585,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73705,25 +73696,25 @@
       "line": 1588,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 1591,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1638,
+      "line": 1641,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/api/jellyfin.ts",
-      "line": 1642,
-      "kind": "app-error-candidate",
-      "field": "message",
-      "expression": "502",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -73732,13 +73723,22 @@
       "line": 1645,
       "kind": "app-error-candidate",
       "field": "message",
+      "expression": "502",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/jellyfin.ts",
+      "line": 1648,
+      "kind": "app-error-candidate",
+      "field": "message",
       "expression": "e.response.status",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1680,
+      "line": 1683,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.response?.status",
@@ -73747,7 +73747,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1684,
+      "line": 1687,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "502",
@@ -73756,7 +73756,7 @@
     },
     {
       "path": "server/api/jellyfin.ts",
-      "line": 1687,
+      "line": 1690,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "e.response.status",
@@ -78427,7 +78427,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 251,
+      "line": 254,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "media[format === '4k' ? 'status4k' : 'status']",
@@ -78436,7 +78436,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 502,
+      "line": 505,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78445,7 +78445,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 510,
+      "line": 513,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -78454,7 +78454,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 531,
+      "line": 534,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "hiddenAvailableSeason",
@@ -78463,16 +78463,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 599,
-      "kind": "message-helper-return",
-      "field": "message",
-      "expression": "false",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/lib/mediaServerAvailability.ts",
-      "line": 606,
+      "line": 602,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78490,7 +78481,16 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 617,
+      "line": 612,
+      "kind": "message-helper-return",
+      "field": "message",
+      "expression": "false",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/mediaServerAvailability.ts",
+      "line": 620,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -78499,7 +78499,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 639,
+      "line": 642,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "hiddenAvailableSeason",
