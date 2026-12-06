@@ -203,6 +203,8 @@ const albumState = (album: LidarrAlbum): 'owned' | 'partial' | null => {
 };
 
 const albumArtCache = new Map<string, { url: string | null; at: number }>();
+// cover checks in flight: the album's address is unchecked until one ends
+const albumArtChecks = new Map<string, Promise<void>>();
 
 class LidarrMusicApi extends LidarrAPI {
   /** Artists in Lidarr; `fresh` skips the short cache (before a change). */
@@ -1326,15 +1328,41 @@ export class LidarrMusicProvider {
   }
 
   /** Cover Art Archive first, then Deezer by artist and title. */
+  private static albumArtKey(mbid: string, artist?: string, title?: string) {
+    return `${mbid.trim().toLowerCase()}\u0000${musicMatchKey(
+      artist ?? ''
+    )}\u0000${musicMatchKey(title ?? '')}`;
+  }
+
+  /**
+   * True while the cover address for this album is still the unchecked first
+   * answer (see getAlbumArtUrl): callers must not let it be kept for long.
+   */
+  public albumArtIsProvisional(
+    mbid: string,
+    artist?: string,
+    title?: string
+  ): boolean {
+    return albumArtChecks.has(
+      LidarrMusicProvider.albumArtKey(mbid, artist, title)
+    );
+  }
+
+  /**
+   * Where an album's cover is. The first ask answers at once with the Cover
+   * Art Archive address, unchecked, and the check runs on its own: Cover Art
+   * Archive takes about 1.3 s per album to say whether it has a cover, and an
+   * artist page asks for twenty at a time. Once checked, the answer is that
+   * address, or Deezer's cover when Cover Art Archive has none, or nothing.
+   * An album without a cover there shows a broken image until then.
+   */
   public async getAlbumArtUrl(
     mbid: string,
     artist?: string,
     title?: string
   ): Promise<string | null> {
     if (!MBID_PATTERN.test(mbid.trim())) return null;
-    const key = `${mbid.trim().toLowerCase()}\u0000${musicMatchKey(
-      artist ?? ''
-    )}\u0000${musicMatchKey(title ?? '')}`;
+    const key = LidarrMusicProvider.albumArtKey(mbid, artist, title);
     const cached = albumArtCache.get(key);
     if (
       cached &&
@@ -1343,10 +1371,25 @@ export class LidarrMusicProvider {
     ) {
       return cached.url;
     }
-    let url: string | null = null;
     const caa = `https://coverartarchive.org/release-group/${encodeURIComponent(
       mbid.trim().toLowerCase()
     )}/front-500`;
+    if (!albumArtChecks.has(key)) {
+      const check = this.checkAlbumArt(key, caa, artist, title)
+        .catch(() => undefined)
+        .finally(() => albumArtChecks.delete(key));
+      albumArtChecks.set(key, check);
+    }
+    return caa;
+  }
+
+  private async checkAlbumArt(
+    key: string,
+    caa: string,
+    artist?: string,
+    title?: string
+  ): Promise<void> {
+    let url: string | null = null;
     // Cover Art Archive's own answer says whether it has a cover (a redirect)
     // or not (404). Its redirects lead to archive.org's storage, which took
     // about 3 s per album to answer, so they are not followed. A cover whose
@@ -1380,7 +1423,6 @@ export class LidarrMusicProvider {
       if (oldest !== undefined) albumArtCache.delete(oldest);
     }
     albumArtCache.set(key, { url, at: Date.now() });
-    return url;
   }
 }
 

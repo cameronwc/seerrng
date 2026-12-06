@@ -346,30 +346,44 @@ describe('LidarrMusicProvider', () => {
     ).rejects.toThrow();
   });
 
-  it("checks for a cover with Cover Art Archive's first answer only, not its redirects", async () => {
-    // CAA answers 307 at once when it has a cover; following the redirect to
-    // archive.org's storage took about 3 s per album
-    const head = vi
+  const caaUrl = (mbid: string) =>
+    `https://coverartarchive.org/release-group/${mbid}/front-500`;
+  const headAnswers = (status: number) =>
+    vi
       .spyOn(axios, 'head')
-      .mockResolvedValue({ status: 307 } as Awaited<
-        ReturnType<typeof axios.head>
-      >);
-    const provider = new LidarrMusicProvider(lidarrSettings());
-    const mbid = 'f1392450-e666-3926-a536-22c65f83aaa1';
+      .mockResolvedValue({ status } as Awaited<ReturnType<typeof axios.head>>);
 
-    const url = await provider.getAlbumArtUrl(mbid, 'Radiohead', 'OK Computer');
-
-    expect(url).toBe(
-      `https://coverartarchive.org/release-group/${mbid}/front-500`
+  it('answers with the Cover Art Archive address at once, before its check comes back', async () => {
+    // the check takes about 1.3 s per album from a busy server
+    let finishCheck: (value: { status: number }) => void = () => undefined;
+    const head = vi.spyOn(axios, 'head').mockReturnValue(
+      new Promise((resolve) => {
+        finishCheck = resolve as typeof finishCheck;
+      }) as ReturnType<typeof axios.head>
     );
+    const provider = new LidarrMusicProvider(lidarrSettings());
+    const mbid = 'f1392450-e666-3926-a536-22c65f83aaa0';
+    const ask = () => provider.getAlbumArtUrl(mbid, 'Radiohead', 'OK Computer');
+    const provisional = () =>
+      provider.albumArtIsProvisional(mbid, 'Radiohead', 'OK Computer');
+
+    expect(await ask()).toBe(caaUrl(mbid));
+    expect(provisional()).toBe(true);
+    // only the first answer of Cover Art Archive is read, not its redirects
     expect(head.mock.calls[0][1]).toMatchObject({ maxRedirects: 0 });
+    // a second ask while the check runs starts no second check
+    await ask();
+    expect(head).toHaveBeenCalledTimes(1);
+
+    finishCheck({ status: 307 });
+    await settle();
+    expect(await ask()).toBe(caaUrl(mbid));
+    expect(provisional()).toBe(false);
     expect(deezer.searchAlbums).not.toHaveBeenCalled();
   });
 
-  it('looks the cover up on Deezer when Cover Art Archive has none', async () => {
-    vi.spyOn(axios, 'head').mockResolvedValue({ status: 404 } as Awaited<
-      ReturnType<typeof axios.head>
-    >);
+  it('switches to the Deezer cover once Cover Art Archive says it has none', async () => {
+    headAnswers(404);
     deezer.searchAlbums.mockResolvedValue([
       {
         artistName: 'Radiohead',
@@ -378,14 +392,29 @@ describe('LidarrMusicProvider', () => {
       },
     ]);
     const provider = new LidarrMusicProvider(lidarrSettings());
+    const mbid = 'f1392450-e666-3926-a536-22c65f83aaa2';
+    const ask = () => provider.getAlbumArtUrl(mbid, 'Radiohead', 'OK Computer');
 
-    const url = await provider.getAlbumArtUrl(
-      'f1392450-e666-3926-a536-22c65f83aaa2',
-      'Radiohead',
-      'OK Computer'
-    );
+    // the first answer is the optimistic one
+    expect(await ask()).toBe(caaUrl(mbid));
+    await settle();
 
-    expect(url).toBe('https://cdn.deezer.example/ok.jpg');
+    expect(await ask()).toBe('https://cdn.deezer.example/ok.jpg');
+    expect(
+      provider.albumArtIsProvisional(mbid, 'Radiohead', 'OK Computer')
+    ).toBe(false);
+  });
+
+  it('answers "no cover" once neither source has one', async () => {
+    headAnswers(404);
+    deezer.searchAlbums.mockResolvedValue([]);
+    const provider = new LidarrMusicProvider(lidarrSettings());
+    const mbid = 'f1392450-e666-3926-a536-22c65f83aaa3';
+
+    await provider.getAlbumArtUrl(mbid, 'Nobody', 'Nothing');
+    await settle();
+
+    expect(await provider.getAlbumArtUrl(mbid, 'Nobody', 'Nothing')).toBeNull();
   });
 
   it('loads the full library once for concurrent reads on one provider', async () => {

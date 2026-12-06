@@ -2668,7 +2668,23 @@ musicRoutes.get(
       if (!safeUrl) {
         return res.status(404).json({ message: 'Album art not found.' });
       }
-      res.set('Cache-Control', 'private, max-age=86400');
+      // An unchecked first answer (the Lidarr provider checks the cover in
+      // the background) is kept only briefly, so the browser asks again and
+      // gets the checked address.
+      const provisional =
+        'albumArtIsProvisional' in aurral &&
+        typeof aurral.albumArtIsProvisional === 'function' &&
+        (
+          aurral.albumArtIsProvisional as (
+            mbid: string,
+            artist?: string,
+            title?: string
+          ) => boolean
+        )(rawMbid.toLowerCase(), parsedArtist.value, parsedTitle.value);
+      res.set(
+        'Cache-Control',
+        provisional ? 'private, max-age=30' : 'private, max-age=86400'
+      );
       return res.redirect(302, safeUrl);
     } catch (error) {
       logger.warn('Album art lookup failed', {
