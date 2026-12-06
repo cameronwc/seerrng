@@ -7,7 +7,10 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
-import { isBrowserTransportReady } from './Setup/transportReadiness';
+import {
+  isBrowserTransportReady,
+  showsProxyHttpsNotice,
+} from './Setup/transportReadiness';
 
 const messages = defineMessages('components.TransportSecurityNotice', {
   httpsRequiredTitle: 'HTTPS is required for browser sign-in',
@@ -321,6 +324,9 @@ const TransportSecurityNotice = ({
   }
 
   if (data.mode === 'disabled' && !data.httpAuthAllowed && browserUsesHttps) {
+    // first-run guidance only: a finished installation's sign-in page stays
+    // clear (setupControls is empty once setup is done)
+    if (!showsProxyHttpsNotice(data, browserUsesHttps)) return setupControls;
     return (
       <Alert type="info" title={intl.formatMessage(messages.proxyHttpsTitle)}>
         {intl.formatMessage(messages.proxyHttpsDescription)}

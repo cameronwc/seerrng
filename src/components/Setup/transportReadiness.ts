@@ -24,3 +24,19 @@ export const isBrowserTransportReady = (
     status.httpAuthAllowed
   );
 };
+
+/**
+ * Whether to say "HTTPS is active through your reverse proxy". That note is
+ * first-run guidance (it tells the administrator setup can go on without the
+ * built-in HTTPS listener): it shows while setup is still required, and not
+ * on the sign-in page of a finished installation, where it only stood between
+ * every visitor and the sign-in form.
+ */
+export const showsProxyHttpsNotice = (
+  status: Pick<TlsStatusResponse, 'mode' | 'httpAuthAllowed' | 'setupRequired'>,
+  browserUsesHttps: boolean
+): boolean =>
+  status.mode === 'disabled' &&
+  !status.httpAuthAllowed &&
+  browserUsesHttps &&
+  status.setupRequired;

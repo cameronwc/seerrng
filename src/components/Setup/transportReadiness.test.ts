@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { isBrowserTransportReady } from './transportReadiness';
+import {
+  isBrowserTransportReady,
+  showsProxyHttpsNotice,
+} from './transportReadiness';
 
 const status = (
   overrides: Partial<Parameters<typeof isBrowserTransportReady>[0]> = {}
@@ -52,6 +55,50 @@ describe('isBrowserTransportReady', () => {
         true
       ),
       true
+    );
+  });
+});
+
+describe('showsProxyHttpsNotice', () => {
+  const proxied = (
+    overrides: Partial<Parameters<typeof showsProxyHttpsNotice>[0]> = {}
+  ) => ({
+    mode: 'disabled' as const,
+    httpAuthAllowed: false,
+    setupRequired: false,
+    ...overrides,
+  });
+
+  it('tells a first-run administrator that the reverse proxy already provides HTTPS', () => {
+    assert.equal(
+      showsProxyHttpsNotice(proxied({ setupRequired: true }), true),
+      true
+    );
+  });
+
+  it('says nothing on the sign-in page of a finished installation', () => {
+    // "you can continue setup" is no use to someone signing in
+    assert.equal(showsProxyHttpsNotice(proxied(), true), false);
+  });
+
+  it('does not apply over plain HTTP, with direct HTTP sign-in, or with built-in TLS', () => {
+    assert.equal(
+      showsProxyHttpsNotice(proxied({ setupRequired: true }), false),
+      false
+    );
+    assert.equal(
+      showsProxyHttpsNotice(
+        proxied({ setupRequired: true, httpAuthAllowed: true }),
+        true
+      ),
+      false
+    );
+    assert.equal(
+      showsProxyHttpsNotice(
+        proxied({ setupRequired: true, mode: 'self-signed' }),
+        true
+      ),
+      false
     );
   });
 });
