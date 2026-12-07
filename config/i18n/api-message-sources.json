@@ -915,7 +915,7 @@
       "callsites": [
         {
           "path": "server/routes/playlist.ts",
-          "line": 590,
+          "line": 609,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Spotify did not return any importable tracks from this playlist.'",
@@ -12349,7 +12349,7 @@
         },
         {
           "path": "server/routes/playlist.ts",
-          "line": 533,
+          "line": 549,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12357,7 +12357,7 @@
         },
         {
           "path": "server/routes/playlist.ts",
-          "line": 623,
+          "line": 642,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -15485,7 +15485,7 @@
       "callsites": [
         {
           "path": "server/routes/playlist.ts",
-          "line": 331,
+          "line": 347,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'No confident MusicBrainz album match was found.'",
@@ -15493,7 +15493,7 @@
         },
         {
           "path": "server/routes/playlist.ts",
-          "line": 426,
+          "line": 442,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'No confident MusicBrainz album match was found.'",
@@ -17590,7 +17590,7 @@
       "callsites": [
         {
           "path": "server/routes/playlist.ts",
-          "line": 576,
+          "line": 592,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Enter a supported Spotify or YouTube playlist URL.'",
@@ -34919,7 +34919,7 @@
       "callsites": [
         {
           "path": "server/routes/playlist.ts",
-          "line": 603,
+          "line": 622,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'YouTube playlist integration is not configured by an administrator.'",
@@ -40223,7 +40223,7 @@
       "callsites": [
         {
           "path": "server/routes/playlist.ts",
-          "line": 459,
+          "line": 475,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Set the SeerrNG application URL before connecting Spotify.'",
@@ -40311,6 +40311,27 @@
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Could not load session movies.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m8c8b39e06b21d6731bad",
+      "id": "utils.ApiMessage.m8c8b39e06b21d6731bad",
+      "source": "Spotify rejected the saved connection. Reconnect Spotify and try again.",
+      "defaultMessage": "Spotify rejected the saved connection. Reconnect Spotify and try again.",
+      "sourceHash": "8c8b39e06b21d6731bad811d806eebef8085afcea126bb6c23766e730c5d58b7",
+      "parts": [
+        "Spotify rejected the saved connection. Reconnect Spotify and try again."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/playlist.ts",
+          "line": 57,
+          "kind": "message-helper-return",
+          "field": "message",
+          "expression": "'Spotify rejected the saved connection. Reconnect Spotify and try again.'",
           "captured": []
         }
       ]
@@ -48514,7 +48535,7 @@
       "callsites": [
         {
           "path": "server/routes/playlist.ts",
-          "line": 611,
+          "line": 630,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'YouTube did not return any importable videos from this playlist.'",
@@ -50291,7 +50312,7 @@
       "callsites": [
         {
           "path": "server/routes/playlist.ts",
-          "line": 445,
+          "line": 461,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'A browser session is required.'",
@@ -56514,7 +56535,7 @@
       "callsites": [
         {
           "path": "server/routes/playlist.ts",
-          "line": 453,
+          "line": 469,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Spotify playlist integration is not configured by an administrator.'",
@@ -58105,7 +58126,7 @@
       "callsites": [
         {
           "path": "server/routes/playlist.ts",
-          "line": 628,
+          "line": 647,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The playlist could not be read or matched right now.'",
@@ -60753,7 +60774,7 @@
         },
         {
           "path": "server/routes/playlist.ts",
-          "line": 162,
+          "line": 178,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'User missing from request.'",
@@ -61218,6 +61239,27 @@
           "kind": "authored-message-variable",
           "field": "message",
           "expression": "options.bookorbitRequestPending\n      ? 'Waiting for BookOrbit to approve this request. Configure approval and download automation in BookOrbit to continue automatically.'\n      : options.binderyRequestPending\n        ? 'Waiting for Bindery to approve this request. Enable Auto-approve requests for this account in Bindery if acquisition should start immediately.'\n        : pendingFormat\n          ? `ChaptarrNG is preparing the requested ${pendingFormat === 'audiobook' ? 'audiobook' : 'ebook'} while it imports the author.`\n          : 'Waiting for Bookshelf to prepare the requested book.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "mda962debb6d07c3af123",
+      "id": "utils.ApiMessage.mda962debb6d07c3af123",
+      "source": "Spotify only shares playlists you own or collaborate on. Copy this playlist into your own Spotify account, then import the copy.",
+      "defaultMessage": "Spotify only shares playlists you own or collaborate on. Copy this playlist into your own Spotify account, then import the copy.",
+      "sourceHash": "da962debb6d07c3af123d56e3fe345ad6f35661193b869e1c13e10dbae5f0300",
+      "parts": [
+        "Spotify only shares playlists you own or collaborate on. Copy this playlist into your own Spotify account, then import the copy."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/playlist.ts",
+          "line": 54,
+          "kind": "message-helper-return",
+          "field": "message",
+          "expression": "'Spotify only shares playlists you own or collaborate on. Copy this playlist into your own Spotify account, then import the copy.'",
           "captured": []
         }
       ]
@@ -64051,7 +64093,7 @@
       "callsites": [
         {
           "path": "server/routes/playlist.ts",
-          "line": 177,
+          "line": 193,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Connect Spotify before importing a Spotify playlist.'",
@@ -88210,7 +88252,25 @@
     },
     {
       "path": "server/routes/playlist.ts",
-      "line": 533,
+      "line": 48,
+      "kind": "authored-message-variable",
+      "field": "spotifyRefusalMessage",
+      "expression": "(error: unknown): string | undefined => {\n  const status =\n    typeof error === 'object' && error !== null && 'response' in error\n      ? (error as { response?: { status?: unknown } }).response?.status\n      : undefined;\n  if (status === 403 || status === 404) {\n    return 'Spotify only shares playlists you own or collaborate on. Copy this playlist into your own Spotify account, then import the copy.';\n  }\n  if (status === 401) {\n    return 'Spotify rejected the saved connection. Reconnect Spotify and try again.';\n  }\n  return undefined;\n}",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/playlist.ts",
+      "line": 59,
+      "kind": "message-helper-return",
+      "field": "message",
+      "expression": "undefined",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/playlist.ts",
+      "line": 549,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -88219,7 +88279,25 @@
     },
     {
       "path": "server/routes/playlist.ts",
-      "line": 619,
+      "line": 602,
+      "kind": "authored-message-variable",
+      "field": "message",
+      "expression": "spotifyRefusalMessage(error)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/playlist.ts",
+      "line": 603,
+      "kind": "app-error-candidate",
+      "field": "message",
+      "expression": "message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/playlist.ts",
+      "line": 638,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -88228,7 +88306,7 @@
     },
     {
       "path": "server/routes/playlist.ts",
-      "line": 623,
+      "line": 642,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",

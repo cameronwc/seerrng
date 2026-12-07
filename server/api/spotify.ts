@@ -241,10 +241,16 @@ export class SpotifyAPI extends ExternalAPI {
       }
 
       for (const item of page.items) {
-        if (!isRecord(item) || !isRecord(item.track)) {
+        // Since February 2026 Spotify sends the track as `item`; `track` is
+        // deprecated and no longer sent to Development Mode apps.
+        const track = isRecord(item)
+          ? isRecord(item.item)
+            ? item.item
+            : item.track
+          : undefined;
+        if (!isRecord(track)) {
           continue;
         }
-        const track = item.track;
         const title = text(track.name);
         const album = isRecord(track.album) ? track.album : undefined;
         const albumTitle = text(album?.name);

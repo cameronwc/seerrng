@@ -43,6 +43,22 @@ class PlaylistUserError extends Error {
   }
 }
 
+// Spotify answers 403 or 404 for a playlist the connected account neither owns nor collaborates
+// on (its rule for Development Mode apps since March 2026), and for its own editorial playlists.
+const spotifyRefusalMessage = (error: unknown): string | undefined => {
+  const status =
+    typeof error === 'object' && error !== null && 'response' in error
+      ? (error as { response?: { status?: unknown } }).response?.status
+      : undefined;
+  if (status === 403 || status === 404) {
+    return 'Spotify only shares playlists you own or collaborate on. Copy this playlist into your own Spotify account, then import the copy.';
+  }
+  if (status === 401) {
+    return 'Spotify rejected the saved connection. Reconnect Spotify and try again.';
+  }
+  return undefined;
+};
+
 const playlistResolveRateLimit = rateLimit({
   windowMs: 60 * 1_000,
   limit: 10,
@@ -580,9 +596,12 @@ playlistRoutes.post(
       const musicbrainz = new MusicBrainz();
       if (parsed.provider === 'spotify') {
         const accessToken = await getSpotifyAccessToken(req);
-        const playlist = await new SpotifyAPI(accessToken).getPlaylistItems(
-          parsed
-        );
+        const playlist = await new SpotifyAPI(accessToken)
+          .getPlaylistItems(parsed)
+          .catch((error: unknown) => {
+            const message = spotifyRefusalMessage(error);
+            throw message ? new PlaylistUserError(message, 400) : error;
+          });
         if (playlist.tracks.length === 0) {
           return next({
             status: 400,
@@ -631,6 +650,11 @@ playlistRoutes.post(
   }
 );
 
-export { parsePlaylistUrl, resolveSpotifyPlaylist, resolveYouTubePlaylist };
+export {
+  parsePlaylistUrl,
+  resolveSpotifyPlaylist,
+  resolveYouTubePlaylist,
+  spotifyRefusalMessage,
+};
 
 export default playlistRoutes;

@@ -2117,6 +2117,8 @@ export const apiMessages: Record<
   m8c4e4c407c9dc15fe4a6: 'Unable to retrieve this comic.',
   m8c55b74bdc50be81cb5b: 'Magazine request details are available in SeerrNG.',
   m8c8633f9d2f0446be73a: 'Could not load session movies.',
+  m8c8b39e06b21d6731bad:
+    'Spotify rejected the saved connection. Reconnect Spotify and try again.',
   m8c90ca408dfb21981742: 'Plex returned an invalid library container.',
   m8cab0f88674a2db83d81:
     'lumenPreferences.musicPlayer must be aurral, plex, or shelf.',
@@ -3264,6 +3266,8 @@ export const apiMessages: Record<
     'No usable release is available from the connected comics service. Check the requested comic and the service catalog or acquisition sources, then retry when they are ready.',
   mda877da575fd468588ed:
     'Waiting for Bindery to approve this request. Enable Auto-approve requests for this account in Bindery if acquisition should start immediately.',
+  mda962debb6d07c3af123:
+    'Spotify only shares playlists you own or collaborate on. Copy this playlist into your own Spotify account, then import the copy.',
   mdaa77eaca97b358aca00:
     'The requested episode queue must be between 0 and 5 episodes.',
   mdac059ef3ba45d8b4335: 'Tunerr hostname is invalid.',

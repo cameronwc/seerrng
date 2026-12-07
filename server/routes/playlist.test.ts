@@ -24,6 +24,7 @@ import {
   default as playlistRoutes,
   resolveSpotifyPlaylist,
   resolveYouTubePlaylist,
+  spotifyRefusalMessage,
 } from './playlist';
 
 const album: MbAlbumDetails = {
@@ -331,5 +332,30 @@ describe('playlist routes behind the OpenAPI validator', () => {
 
     assert.strictEqual(res.status, 400);
     assert.match(res.body.message, /supported Spotify or YouTube playlist URL/);
+  });
+});
+
+describe('spotifyRefusalMessage', () => {
+  const spotifyError = (status: number) =>
+    Object.assign(new Error(`Request failed with status code ${status}`), {
+      response: { status },
+    });
+
+  it('explains that Spotify only shares playlists the user owns', () => {
+    for (const status of [403, 404]) {
+      assert.match(
+        spotifyRefusalMessage(spotifyError(status)) ?? '',
+        /playlists you own or collaborate on/u
+      );
+    }
+  });
+
+  it('asks the user to reconnect when Spotify rejects the token', () => {
+    assert.match(spotifyRefusalMessage(spotifyError(401)) ?? '', /Reconnect/u);
+  });
+
+  it('leaves other failures to the generic message', () => {
+    assert.equal(spotifyRefusalMessage(spotifyError(500)), undefined);
+    assert.equal(spotifyRefusalMessage(new Error('socket hang up')), undefined);
   });
 });
