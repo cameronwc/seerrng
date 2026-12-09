@@ -149,6 +149,48 @@ describe('Bookshelf catalog identities', () => {
     expect(unrated.firstPublishYear).toBeUndefined();
   });
 
+  it('takes the author from authorTitle when a lookup row has no author object', () => {
+    expect(
+      mapBookshelfBook(
+        {
+          title: 'The Way of Kings',
+          foreignBookId: '386446',
+          authorTitle: 'sanderson, brandon The Way of Kings',
+        },
+        7
+      ).author
+    ).toBe('Brandon Sanderson');
+    // A single-name author and an author object both still work.
+    expect(
+      mapBookshelfBook(
+        { title: 'Dune', foreignBookId: '1', authorTitle: 'herbert Dune' },
+        7
+      ).author
+    ).toBe('Herbert');
+    expect(
+      mapBookshelfBook(
+        {
+          title: 'Dune',
+          foreignBookId: '1',
+          authorTitle: 'x, y Dune',
+          author: { authorName: 'Frank Herbert' },
+        } as never,
+        7
+      ).author
+    ).toBe('Frank Herbert');
+    // An authorTitle that does not end with the title is not guessed at.
+    expect(
+      mapBookshelfBook(
+        {
+          title: 'Dune',
+          foreignBookId: '1',
+          authorTitle: 'herbert, frank Other',
+        },
+        7
+      ).author
+    ).toBeUndefined();
+  });
+
   it('maps source IDs and ISBN editions without coercing them to Open Library IDs', () => {
     const result: ReadarrBookLookupResult = {
       title: 'Example title',

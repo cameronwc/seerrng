@@ -391,6 +391,32 @@ const getBookshelfReleaseDate = (value?: string): string | undefined => {
     : undefined;
 };
 
+/**
+ * Lookup rows from Readarr-family catalogs often carry no author object, only
+ * `authorTitle`: the sort name followed by the title ("sanderson, brandon The
+ * Way of Kings"). Recover a display name from it, and only when the row's own
+ * title closes it, so nothing is guessed from a malformed value.
+ */
+const authorFromAuthorTitle = (
+  result: Pick<ReadarrBookLookupResult, 'authorTitle' | 'title'>
+): string | undefined => {
+  const authorTitle = result.authorTitle?.trim();
+  const title = result.title?.trim();
+  if (!authorTitle || !title || !authorTitle.endsWith(` ${title}`)) return;
+  const sortName = authorTitle.slice(0, -title.length - 1).trim();
+  if (!sortName) return;
+  const comma = sortName.indexOf(',');
+  const name =
+    comma > 0
+      ? `${sortName.slice(comma + 1).trim()} ${sortName.slice(0, comma).trim()}`
+      : sortName;
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toLocaleUpperCase() + word.slice(1))
+    .join(' ');
+};
+
 export const mapBookshelfBook = (
   result: ReadarrBookLookupResult,
   serviceId: number,
@@ -479,7 +505,7 @@ export const mapBookshelfBook = (
     mediaType: 'book',
     bookFormat: server?.serviceType === 'audiobook' ? 'audiobook' : 'ebook',
     title: result.title,
-    author: result.author?.authorName,
+    author: result.author?.authorName ?? authorFromAuthorTitle(result),
     authorId: result.author?.foreignAuthorId
       ? makeBookshelfAuthorId(
           serviceId,

@@ -216,6 +216,8 @@ export type RankableResult = {
   genreIds?: number[];
   popularity?: number;
   score?: number;
+  /** Books: how many readers rated it (Hardcover, Goodreads, Open Library). */
+  ratingsCount?: number;
   mediaInfo?: { status?: number; status4k?: number } | null;
   ownedTrackCount?: number;
   owned?: boolean;
@@ -241,12 +243,22 @@ const STATUS_PARTIALLY_AVAILABLE = 4;
 const STATUS_PROCESSING = 3;
 const STATUS_PENDING = 2;
 
-const resultNames = (result: RankableResult): unknown[] => [
-  result.title,
-  result.name,
-  result.originalTitle,
-  result.originalName,
-];
+const resultNames = (result: RankableResult): unknown[] => {
+  const names: unknown[] = [
+    result.title,
+    result.name,
+    result.originalTitle,
+    result.originalName,
+  ];
+  // "way of kings sanderson": a book query often names the author too.
+  if (result.mediaType === 'book' && result.title && result.author) {
+    names.push(
+      `${result.title} ${result.author}`,
+      `${result.author} ${result.title}`
+    );
+  }
+  return names;
+};
 
 const resultYear = (result: RankableResult): number | undefined => {
   const raw =
@@ -274,6 +286,16 @@ const availabilityScore = (result: RankableResult): number => {
 };
 
 const popularityScore = (result: RankableResult): number => {
+  if (
+    result.mediaType === 'book' &&
+    typeof result.ratingsCount === 'number' &&
+    result.ratingsCount >= 0
+  ) {
+    // Book popularity (votes x average rating) is far larger than TMDB's, so
+    // a 66-rating summary and a 6,600-rating novel would both saturate.
+    // Use the ratings count on its own scale: 10 ≈ 0.26, 100 ≈ 0.5, 10,000 = 1.
+    return Math.min(1, Math.log10(1 + result.ratingsCount) / 4);
+  }
   if (typeof result.popularity === 'number' && result.popularity > 0) {
     // TMDB popularity is open ended: 1 is obscure, 10 known, 100+ a hit.
     return Math.min(1, Math.log10(1 + result.popularity) / 2);
@@ -330,8 +352,9 @@ const intentFitScore = (
  *               than a title that happens to equal the entity ("Nate").
  *   owned       10 points: already in the library (available > partly
  *               available > requested), so what can be played now rises.
- *   popularity  7 points: TMDB popularity on a log scale, or half the
- *               MusicBrainz score when that is all there is.
+ *   popularity  7 points: TMDB popularity on a log scale, a book's ratings
+ *               count on its own log scale, or half the MusicBrainz score
+ *               when that is all there is.
  *   provider    5 points: the provider's own order, as a tie breaker;
  *               position 0 earns all 5, position 40 and later nothing.
  */

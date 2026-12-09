@@ -155,6 +155,77 @@ describe('search result ranking', () => {
     assert.ok(ranked.every((result) => typeof result.matchScore === 'number'));
   });
 
+  it('ranks a much-rated book above a summary with the same title fit', () => {
+    const ranked = rankSearchResults(
+      [
+        {
+          id: 'summary',
+          mediaType: 'book',
+          title: 'The Martian: A Novel by Andy Weir | Summary & Analysis',
+          ratingsCount: 66,
+          popularity: 304,
+        },
+        {
+          id: 'novel',
+          mediaType: 'book',
+          title:
+            'The Martian: Stranded on Mars, one astronaut fights to survive',
+          ratingsCount: 6598,
+          popularity: 29353,
+        },
+      ],
+      { query: 'the martian' }
+    );
+    assert.equal(ranked[0].id, 'novel');
+  });
+
+  it('matches a book query that names the author', () => {
+    const ranked = rankSearchResults(
+      [
+        {
+          id: 'sampler',
+          mediaType: 'book',
+          title: 'Brandon Sanderson Sampler: The Way of Kings and Mistborn',
+          author: 'Brandon Sanderson',
+          ratingsCount: 15,
+        },
+        {
+          id: 'set',
+          mediaType: 'book',
+          title:
+            'Brandon Sanderson 5 Books Collection Set (The Way of Kings Book)',
+          author: 'Brandon Sanderson',
+          ratingsCount: 2,
+        },
+        {
+          id: 'book',
+          mediaType: 'book',
+          title: 'The Way of Kings',
+          author: 'Brandon Sanderson',
+          ratingsCount: 4499,
+        },
+      ],
+      { query: 'way of kings sanderson' }
+    );
+    assert.equal(ranked[0].id, 'book');
+  });
+
+  it('keeps an exact book title above a more popular partial one', () => {
+    const exact = scoreSearchResult(
+      { mediaType: 'book', title: 'Red Rising', ratingsCount: 20 },
+      { query: 'red rising' }
+    );
+    const partial = scoreSearchResult(
+      {
+        mediaType: 'book',
+        title: 'Red Rising: Sons of Ares',
+        ratingsCount: 9000,
+      },
+      { query: 'red rising' }
+    );
+    assert.ok(exact > partial, `${exact} vs ${partial}`);
+  });
+
   it('dedupes across providers and keeps the intent flag', () => {
     const deduped = dedupeSearchResults([
       { id: 1, mediaType: 'movie', title: 'A' },
