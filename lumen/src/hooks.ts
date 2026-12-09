@@ -487,8 +487,11 @@ export type OwnedBooks = {
   complete: boolean;
   unavailable: boolean;
 };
-// SeerrNG pages the owned list 50 at a time; past this the rest is left to the server
-const MAX_LIBRARY_PAGES = 20;
+// SeerrNG pages the owned list 50 at a time; past this the rest is left to the server.
+// 200 pages = 10,000 books (a 1,448-book audiobook library needed 29, and the old
+// limit of 20 left every unowned card on "Library check incomplete").
+const MAX_LIBRARY_PAGES = 200;
+const LIBRARY_PAGE_CONCURRENCY = 5;
 const LIBRARY_PAGE_SIZE = 50;
 const owned = new Map<BookFormat, { at: number; p: Promise<OwnedBooks> }>();
 // The Hardcover work number of a Bookshelf id, for matching owned rows only: rows from
@@ -505,9 +508,7 @@ const ownedWorkKey = (id: string): string | null => {
   }
 };
 async function fetchOwnedBooks(format: BookFormat): Promise<OwnedBooks> {
-  const rows: BookResult[] = [];
-  let complete = false;
-  for (let page = 1; page <= MAX_LIBRARY_PAGES; page++) {
+  const fetchPage = async (page: number) => {
     const d = await cachedApi<
       Partial<Paged<BookResult>> & { totalResults?: number }
     >(`/book/library?format=${format}&page=${page}`);
@@ -527,13 +528,28 @@ async function fetchOwnedBooks(format: BookFormat): Promise<OwnedBooks> {
     ) {
       throw new Error('Invalid book library pagination');
     }
-    rows.push(...d.results);
-    const totalPages = d.totalPages;
-    if (page >= totalPages) {
-      complete = true;
-      break;
+    return d as Paged<BookResult>;
+  };
+  const first = await fetchPage(1);
+  const rows: BookResult[] = [...first.results];
+  const totalPages = first.totalPages;
+  const lastPage = Math.min(totalPages, MAX_LIBRARY_PAGES);
+  // the rest a few at a time: a 1,500-book library is ~30 pages
+  for (let start = 2; start <= lastPage; start += LIBRARY_PAGE_CONCURRENCY) {
+    const pages = await Promise.all(
+      Array.from(
+        { length: Math.min(LIBRARY_PAGE_CONCURRENCY, lastPage - start + 1) },
+        (_, index) => fetchPage(start + index)
+      )
+    );
+    for (const d of pages) {
+      if (d.totalPages !== totalPages) {
+        throw new Error('Invalid book library pagination');
+      }
+      rows.push(...d.results);
     }
   }
+  const complete = totalPages <= MAX_LIBRARY_PAGES;
   const out: OwnedBooks = {
     byId: new Map(),
     byWork: new Map(),

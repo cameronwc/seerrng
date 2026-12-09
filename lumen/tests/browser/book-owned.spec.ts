@@ -339,7 +339,7 @@ test('Not yet hides results when the library check fails', async ({ page }) => {
 test('Not yet hides results when the library exceeds the bounded scan', async ({
   page,
 }) => {
-  const calls = await fixtures(page, { libraryTotalPages: 21 });
+  const calls = await fixtures(page, { libraryTotalPages: 201 });
   await page.goto(testAppPath('/books?show=not'));
 
   await expect(page.getByRole('alert')).toContainText(
@@ -349,6 +349,25 @@ test('Not yet hides results when the library exceeds the bounded scan', async ({
   expect(
     calls.filter((call) => call.startsWith('/discover/books'))
   ).toHaveLength(1);
+});
+
+test('a library of more than 1,000 books still completes the owned check', async ({
+  page,
+}) => {
+  const calls = await fixtures(page, { libraryTotalPages: 29 });
+  await page.goto(testAppPath('/audiobooks?sort=ranked'));
+  await expectOwned(
+    page,
+    'A Court of Thorns and Roses (10th Anniversary Recording)',
+    true
+  );
+  // an unowned book gets no "Library check incomplete" clock
+  await expect(
+    poster(page, 'Not Owned Recording').locator('.glyph')
+  ).toHaveCount(0);
+  expect(
+    calls.filter((c) => c.startsWith('/book/library?format=audiobook')).length
+  ).toBeGreaterThanOrEqual(29);
 });
 
 test('Not yet hides results when library pagination is malformed', async ({
