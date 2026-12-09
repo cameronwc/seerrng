@@ -51,6 +51,14 @@
   .tq {
     display: grid;
   }
+  /* the watchlist star takes the top-right corner on touch screens; drop the
+     owned/requested badge below it instead of letting the star cover it
+     (the top-left corner holds series numbers on book rails) */
+  .poster .art > .glyph,
+  .poster .art > .glyph-stack {
+    top: 48px;
+    right: 10px;
+  }
 }
 
 /* long-pressing artwork shouldn't pop the browser's save-image menu or start a drag */
