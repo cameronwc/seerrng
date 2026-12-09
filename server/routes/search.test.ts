@@ -692,6 +692,58 @@ describe('GET /search', () => {
     assert.strictEqual(audiobookSearch.mock.callCount(), 1);
   });
 
+  it('marks owned audiobooks from the Bookshelf catalog as in the library', async () => {
+    getSettings().readarr = [
+      {
+        id: 0,
+        hostname: 'audiobookshelf.test',
+        port: 8787,
+        apiKey: 'audio-key',
+        useSsl: false,
+        baseUrl: '',
+        serviceType: 'audiobook',
+      } as ReadarrSettings,
+    ];
+    mock.method(ReadarrAPI.prototype, 'lookupBook', async () => [
+      {
+        title: 'The Way of Kings',
+        foreignBookId: '386446',
+        authorTitle: 'sanderson, brandon The Way of Kings',
+      },
+    ]);
+    const owned = await getRepository(Media).save(
+      new Media({
+        tmdbId: 0,
+        mediaType: MediaType.BOOK,
+        status: MediaStatus.AVAILABLE,
+      })
+    );
+    await getRepository(MediaIdentifier).save(
+      new MediaIdentifier({
+        media: owned,
+        provider: MediaIdentifierProvider.BOOKSHELF,
+        value: 'bookshelf:0:Mzg2NDQ2',
+        canonical: true,
+      })
+    );
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const res = await agent.get('/search').query({
+      query: 'The Way of Kings',
+      type: 'book',
+      format: 'audiobook',
+    });
+
+    assert.strictEqual(res.status, 200);
+    const book = res.body.results.find(
+      (result: { id: string }) => result.id === 'bookshelf:0:Mzg2NDQ2'
+    );
+    assert.ok(book, JSON.stringify(res.body.results));
+    assert.strictEqual(book.author, 'Brandon Sanderson');
+    assert.strictEqual(book.mediaInfo?.id, owned.id);
+    assert.strictEqual(book.mediaInfo?.status, MediaStatus.AVAILABLE);
+  });
+
   it('explains when the configured audiobook catalog is unavailable', async () => {
     getSettings().readarr = [
       {

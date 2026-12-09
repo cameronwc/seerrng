@@ -2272,10 +2272,10 @@ const runGlobalSearch = async (
         'mediaType' in result && result.mediaType === 'book'
     );
     const bookIds = bookResults
-      .filter(
-        (result) =>
-          result.mediaInfo === undefined && result.provider !== 'bookshelf'
-      )
+      // Bookshelf results need the library match too: nothing upstream of
+      // here attaches mediaInfo to them, so skipping them left every owned
+      // audiobook unmarked in search.
+      .filter((result) => result.mediaInfo === undefined)
       .map((result) => normalizeOpenLibraryWorkId(result.id));
 
     const [movieTvMedia, musicMedia, bookMediaMap] = await Promise.all([

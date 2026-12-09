@@ -29927,7 +29927,7 @@
       "callsites": [
         {
           "path": "server/utils/bookshelfCatalog.ts",
-          "line": 738,
+          "line": 764,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Configured Bookshelf catalogs are unavailable.'",
@@ -69310,7 +69310,7 @@
       "callsites": [
         {
           "path": "server/utils/bookshelfCatalog.ts",
-          "line": 811,
+          "line": 837,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Configured audiobook catalogs are unavailable.'",
@@ -69318,7 +69318,7 @@
         },
         {
           "path": "server/utils/bookshelfCatalog.ts",
-          "line": 853,
+          "line": 879,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Configured audiobook catalogs are unavailable.'",
@@ -69326,7 +69326,7 @@
         },
         {
           "path": "server/utils/bookshelfCatalog.ts",
-          "line": 901,
+          "line": 927,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Configured audiobook catalogs are unavailable.'",
@@ -96235,7 +96235,7 @@
     },
     {
       "path": "server/utils/bookshelfCatalog.ts",
-      "line": 1136,
+      "line": 1162,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -96244,7 +96244,7 @@
     },
     {
       "path": "server/utils/bookshelfCatalog.ts",
-      "line": 1136,
+      "line": 1162,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
