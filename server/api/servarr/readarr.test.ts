@@ -1725,6 +1725,49 @@ describe('ReadarrAPI Chaptarr compatibility', () => {
     assert.deepEqual(lookupTerms, ['hc:374541', '9780306406157']);
   });
 
+  it('looks a bare numeric work ID up as work:<id> on Bookshelf/Readarr', async () => {
+    const api = new ReadarrAPI({
+      url: 'http://localhost:8787/api/v1',
+      apiKey: 'key',
+      mediaType: 'audiobook',
+    });
+    const internalApi = api as unknown as {
+      detectedSystemStatus?: { appName?: string };
+      ensureProvider: () => Promise<void>;
+    };
+    internalApi.detectedSystemStatus = { appName: 'Readarr' };
+    mock.method(internalApi, 'ensureProvider', async () => undefined);
+    const lookupTerms: string[] = [];
+    mock.method(
+      api as unknown as {
+        lookupBook: (term: string) => Promise<ReadarrBookLookupResult[]>;
+      },
+      'lookupBook',
+      async (term: string) => {
+        lookupTerms.push(term);
+        // A bare number is a free-text search in Bookshelf: unrelated books.
+        return term === 'work:376832'
+          ? [
+              {
+                title: 'The Institute',
+                foreignBookId: '376832',
+                author: { foreignAuthorId: '1', authorName: 'Stephen King' },
+              },
+            ]
+          : [{ title: 'Unrelated review', foreignBookId: '1045540' }];
+      }
+    );
+
+    const result = await api.lookupBookByProviderIdentity('376832');
+    const isbnResult = await api.lookupBookByProviderIdentity('9780306406157');
+
+    assert.equal(result?.title, 'The Institute');
+    assert.equal(lookupTerms[0], 'work:376832');
+    // ISBNs keep their own lookup and are never turned into work ids.
+    assert.equal(isbnResult, undefined);
+    assert.ok(!lookupTerms.includes('work:9780306406157'));
+  });
+
   it('uses the supported Chaptarr narrator routes and preserves query values', async () => {
     const api = new ReadarrAPI({
       url: 'http://localhost:8787/api/v1',

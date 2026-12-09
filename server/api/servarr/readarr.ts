@@ -3150,12 +3150,18 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
   ): Promise<ReadarrBookLookupResult | undefined> {
     await this.ensureProvider();
     const bareNumericProviderBookId = providerBookId.trim().match(/^\d+$/)?.[0];
-    const lookupProviderBookId =
-      this.isChaptarr() &&
+    const bareWorkId =
       bareNumericProviderBookId &&
       !normalizeValidIsbn(bareNumericProviderBookId)
-        ? `${this.chaptarrDialect ?? 'hc'}:${bareNumericProviderBookId}`
-        : providerBookId;
+        ? bareNumericProviderBookId
+        : undefined;
+    // Bookshelf and Readarr treat a bare number as free text ("376832" finds
+    // unrelated books); only "work:<id>" looks the work up by its id.
+    const lookupProviderBookId = bareWorkId
+      ? this.isChaptarr()
+        ? `${this.chaptarrDialect ?? 'hc'}:${bareWorkId}`
+        : `work:${bareWorkId}`
+      : providerBookId;
     const addressableEditionId =
       this.isChaptarr() &&
       this.chaptarrCapabilities?.features?.providerScopedEditionIdentity !==
