@@ -1157,8 +1157,14 @@ describe('ReadarrAPI.addBook', () => {
     const result = await api.addBook(bookOptions);
 
     assert.strictEqual(result.id, 11);
-    assert.strictEqual(postMock.mock.calls.length, 1);
+    // the add, then the search the request asked for
+    assert.strictEqual(postMock.mock.calls.length, 2);
     assert.strictEqual(postMock.mock.calls[0].arguments[0], '/book');
+    assert.strictEqual(postMock.mock.calls[1].arguments[0], '/command');
+    assert.deepStrictEqual(postMock.mock.calls[1].arguments[1], {
+      name: 'BookSearch',
+      bookIds: [11],
+    });
     assert.equal(
       get.mock.calls[0].arguments[1]?.maxContentLength,
       MAX_SERVARR_LIBRARY_RESPONSE_BYTES
@@ -1884,6 +1890,79 @@ describe('ReadarrAPI Chaptarr compatibility', () => {
       server.closeAllConnections();
       server.close();
       await once(server, 'close');
+    }
+  });
+
+  it('searches a newly added Bookshelf book when the request asks for acquisition', async () => {
+    const requests: string[] = [];
+    const commands: unknown[] = [];
+    const addedBook = {
+      ...bookOptions,
+      id: 42,
+      monitored: true,
+      author: { id: 7, foreignAuthorId: 'author-1', authorName: 'An Author' },
+    };
+    const server = createServer((request, response) => {
+      void (async () => {
+        const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+        const body = await readJsonBody(request);
+        requests.push(`${request.method ?? 'GET'} ${pathname}`);
+        if (pathname === '/api/v1/system/status') {
+          writeJson(response, 200, { appName: 'Readarr', version: '0.4.21' });
+          return;
+        }
+        if (request.method === 'POST' && pathname === '/api/v1/command') {
+          commands.push(body);
+          writeJson(response, 201, {
+            id: 1,
+            name: 'BookSearch',
+            status: 'queued',
+          });
+          return;
+        }
+        if (request.method === 'POST' && pathname === '/api/v1/book') {
+          writeJson(response, 201, addedBook);
+          return;
+        }
+        if (pathname === '/api/v1/book/42') {
+          writeJson(response, 200, addedBook);
+          return;
+        }
+        if (pathname === '/api/v1/author') {
+          // the author is already in the library: Bookshelf skips the
+          // post-add rescan, and with it its own search-on-add
+          writeJson(response, 200, [
+            { id: 7, foreignAuthorId: 'author-1', authorName: 'An Author' },
+          ]);
+          return;
+        }
+        writeJson(response, 200, []);
+      })();
+    });
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const address = server.address();
+    assert.ok(address && typeof address === 'object');
+    try {
+      const api = new ReadarrAPI({
+        url: `http://127.0.0.1:${address.port}/api/v1`,
+        apiKey: 'key',
+        mediaType: 'audiobook',
+      });
+      const result = await api.addBook(bookOptions);
+      assert.strictEqual(result.id, 42);
+      assert.deepStrictEqual(commands, [{ name: 'BookSearch', bookIds: [42] }]);
+
+      commands.length = 0;
+      await api.addBook(bookOptionsWithoutSearch);
+      assert.ok(
+        !commands.some(
+          (command) => (command as { name?: string }).name === 'BookSearch'
+        ),
+        JSON.stringify(commands)
+      );
+    } finally {
+      server.close();
     }
   });
 

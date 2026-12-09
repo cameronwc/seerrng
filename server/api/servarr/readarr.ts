@@ -3501,6 +3501,21 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
         !this.isChaptarr() && ensuredBook.id
           ? await this.getFreshBook(ensuredBook.id).catch(() => ensuredBook)
           : ensuredBook;
+      // Bookshelf/Readarr run a new book's search-on-add only from the author
+      // rescan that follows the add, and skip that rescan for an existing
+      // author unless "Rescan after refresh" is Always, so the requested book
+      // was added but never searched. Ask for the search directly.
+      if (
+        !this.isChaptarr() &&
+        options.addOptions?.searchForNewBook &&
+        persistedBook.id
+      ) {
+        await this.post(
+          '/command',
+          { name: 'BookSearch', bookIds: [persistedBook.id] },
+          this.getRequestConfig()
+        );
+      }
       return {
         ...persistedBook,
         createdBook: true,
