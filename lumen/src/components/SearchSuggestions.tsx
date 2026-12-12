@@ -19,8 +19,10 @@ import { hasMusicPagesService, type TrackRequestStatus } from '../extras';
 import { useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { useDefaultBookFormat } from '../mediaCategoryAccess';
 import { resultArt } from '../resultArt';
 import {
+  scopeBookFormat,
   scopeKinds,
   scopeSuggestions,
   suggestionHref,
@@ -173,6 +175,9 @@ export function useSuggestionCombobox({
     setDismissed(false);
   }, [trimmed]);
 
+  // books open in the box's format (Audiobooks opens audiobook pages), or the one this
+  // account has on when the box searches everything
+  const bookFormat = scopeBookFormat(scope, useDefaultBookFormat());
   // a box that takes its picks keeps rows without a page of their own
   const picking = Boolean(onPick);
   const options = useMemo<Option[]>(() => {
@@ -216,7 +221,7 @@ export function useSuggestionCombobox({
       ]),
     ];
     for (const [item, group] of items) {
-      const href = suggestionHref(item);
+      const href = suggestionHref(item, bookFormat);
       if (!href && !item.query && !picking) continue;
       list.push({
         key: `${item.mediaType}:${item.id}`,
@@ -236,7 +241,7 @@ export function useSuggestionCombobox({
       });
     }
     return list;
-  }, [reply, recent, trimmed, picking]);
+  }, [reply, recent, trimmed, picking, bookFormat]);
 
   useEffect(() => {
     setActive(-1);

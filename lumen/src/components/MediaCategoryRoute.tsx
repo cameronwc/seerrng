@@ -1,14 +1,16 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { isAdministrator, useAuth } from '../auth';
-import type { PublicSettings } from '../hooks';
-import { useApi } from '../hooks';
+import { isAdministrator } from '../auth';
 import { useLumenLocale } from '../i18n';
+import {
+  useMediaCategoryAccess,
+  type MediaCategory,
+} from '../mediaCategoryAccess';
 import { usePrefs } from '../settings';
 import { fullSeerrUrl } from './Shell';
 import { ServiceNote } from './extra';
 
-type Category = 'movie' | 'tv' | 'ebook' | 'audiobook';
+type Category = MediaCategory;
 const labels: Record<Category, [string, string]> = {
   movie: ['components.Layout.Sidebar.browsemovies', 'Movies'],
   tv: ['components.Layout.Sidebar.browsetv', 'Series'],
@@ -38,18 +40,9 @@ export function MediaCategoryRoute({
               : 'ebook',
           ]
         : requestedCategories;
-  const pub = useApi<PublicSettings>('/settings/public');
-  const { user } = useAuth();
+  const { pub, mine, user, userSettled, allows } = useMediaCategoryAccess();
   const { t } = useLumenLocale();
-  const mine = useApi<{ enabledMediaCategories?: Record<string, boolean> }>(
-    user ? `/user/${user.id}/settings/main` : null
-  );
-  const userSettled = user !== undefined && (!user || !!mine.data);
-  const enabled = pub.data?.enabledMediaCategories || {};
-  const personal = mine.data?.enabledMediaCategories || {};
-  const visible = categories.filter(
-    (key) => enabled[key] !== false && personal[key] !== false
-  );
+  const visible = categories.filter(allows);
   const { seerrPublicUrl } = usePrefs();
   const isAdmin = isAdministrator(user?.permissions);
   const locked = pub.data?.lockLumenForNonAdmins && !isAdmin;

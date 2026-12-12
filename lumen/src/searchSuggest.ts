@@ -2,7 +2,7 @@
 // index (library, recent answers, trending, popular people) in about 100 ms. Music and
 // Podcasts suggest from their own catalog searches instead (the same asks their pages make).
 import { useEffect, useMemo, useState } from 'react';
-import { api } from './api';
+import { api, bookDetailPath } from './api';
 import type { AurralAlbum, AurralSearchResponse, AurralTrack } from './extras';
 import { cachedApi } from './hooks';
 import { albumArt, artistArt } from './musicArt';
@@ -83,8 +83,24 @@ export const podcastShowHref = (show: {
       ? `/podcasts/preview?feed=${encodeURIComponent(show.feedUrl)}`
       : null;
 
-/** Where a suggestion opens, or null when it has no page of its own. */
-export function suggestionHref(item: SuggestionItem): string | null {
+export type SuggestionBookFormat = 'ebook' | 'audiobook';
+
+/** The book format a box's scope opens: Audiobooks opens audiobook pages, Ebooks ebook pages. */
+export const scopeBookFormat = (
+  scope: SuggestionScope,
+  fallback: SuggestionBookFormat
+): SuggestionBookFormat =>
+  scope === 'audio' ? 'audiobook' : scope === 'ebook' ? 'ebook' : fallback;
+
+/**
+ * Where a suggestion opens, or null when it has no page of its own. A book opens the same
+ * page its search result card opens for that format (`?f=audio` for audiobooks), so a pick
+ * from the list never lands on a format that is turned off.
+ */
+export function suggestionHref(
+  item: SuggestionItem,
+  bookFormat: SuggestionBookFormat = 'ebook'
+): string | null {
   if (item.href) return item.href;
   if (item.query) return null;
   const id = encodeURIComponent(String(item.id));
@@ -102,7 +118,7 @@ export function suggestionHref(item: SuggestionItem): string | null {
     case 'artist':
       return `/artist/${id}`;
     case 'book':
-      return `/book/${id}`;
+      return bookDetailPath(String(item.id), bookFormat, item.title);
     case 'author':
       return `/author/${id}`;
     case 'comic':
