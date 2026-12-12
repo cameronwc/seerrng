@@ -3,7 +3,7 @@
 // asked for by season opens at that season.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { type TitleResult } from '../api';
+import { bookDetailPath, type TitleResult } from '../api';
 import { useLumenLocale } from '../i18n';
 import { resultArt } from '../resultArt';
 import type { TopResult } from '../searchStream';
@@ -29,7 +29,11 @@ const isTitle = (item: TopItem): item is TitleResult & TopItem =>
   (item.mediaType === 'movie' || item.mediaType === 'tv') &&
   typeof item.id === 'number';
 
-const hrefFor = (item: TopItem, season?: number) => {
+const hrefFor = (
+  item: TopItem,
+  season: number | undefined,
+  bookFormat: 'ebook' | 'audiobook'
+) => {
   const id = encodeURIComponent(String(item.id));
   switch (item.mediaType) {
     case 'person':
@@ -47,7 +51,12 @@ const hrefFor = (item: TopItem, season?: number) => {
     case 'author':
       return `/author/${id}`;
     case 'book':
-      return `/book/${id}`;
+      // the same page the book's result card opens for this format
+      return bookDetailPath(
+        String(item.id),
+        bookFormat,
+        item.title ?? item.name
+      );
     case 'comic':
       return `/comic/${id}`;
     default:
@@ -55,13 +64,20 @@ const hrefFor = (item: TopItem, season?: number) => {
   }
 };
 
-export function TopResultCard({ top }: { top: TopResult<TopItem> }) {
+export function TopResultCard({
+  top,
+  bookFormat = 'ebook',
+}: {
+  top: TopResult<TopItem>;
+  /** The format a book opens in: the search's own scope, or the one this account has on. */
+  bookFormat?: 'ebook' | 'audiobook';
+}) {
   const { t } = useLumenLocale();
   // a picture that does not load leaves the tidy placeholder
   const [failedImage, setFailed] = useState<string | null>(null);
   const item = top.item;
   const name = item.title ?? item.name ?? '';
-  const href = hrefFor(item, top.season);
+  const href = hrefFor(item, top.season, bookFormat);
   if (!href || !name) return null;
   // by kind: an artist's photo or an album cover is not a TMDB path
   const image = resultArt(item, 'w185');

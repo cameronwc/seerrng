@@ -1276,7 +1276,17 @@ function SearchResults({
           if ((e.target as HTMLElement).closest('a,button')) remember(term0);
         }}
       >
-        {topShown && <TopResultCard top={topShown} />}
+        {topShown && (
+          <TopResultCard
+            top={topShown}
+            bookFormat={
+              f === 'audio' ||
+              (f !== 'ebook' && !ebookEnabled && audiobookEnabled)
+                ? 'audiobook'
+                : 'ebook'
+            }
+          />
+        )}
         {(
           [
             [
