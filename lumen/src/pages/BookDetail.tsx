@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   api,
+  audiobookEditionsByTitlePath,
   audiobookEditionsPath,
   audiobookshelfLink,
   bookArt,
@@ -12,6 +13,7 @@ import {
   hardcoverWorkId,
   MediaStatus,
   narratorKey,
+  pickEnglishAudioEdition,
   requestBook,
   type BookDetails,
   type BookResult,
@@ -354,11 +356,19 @@ export default function BookDetail() {
   const reload = first.reload;
   const work = hardcoverWorkId(bookId);
   const showNarr = f === 'audiobook' && prefs.narratorChoice;
+  // A Hardcover work asks for its recordings by id; an Open Library work by its title and
+  // author, the same lookup its request makes, so a recording picked here is one the request
+  // can find again.
+  const narrPath = work
+    ? audiobookEditionsPath(work)
+    : audiobookEditionsByTitlePath({
+        title: firstData?.title,
+        author: firstData?.author,
+        mediaId: firstData?.mediaInfo?.id,
+      });
   // narrations load on the ebook page too, so its Audiobook button reads the same as on the audiobook page
-  const narrData = prefs.narratorChoice && !!work;
-  const eds = useApi<EditionList>(
-    narrData && work ? audiobookEditionsPath(work) : null
-  );
+  const narrData = prefs.narratorChoice && !!narrPath;
+  const eds = useApi<EditionList>(narrData ? narrPath : null);
   const allRows = useMemo(
     () => narrations(eds.data?.editions || []),
     [eds.data]
@@ -499,7 +509,7 @@ export default function BookDetail() {
     .slice(0, 50);
   const audio = f === 'audiobook';
   // nothing to choose between: no narrator details, or no recordings found at all
-  const noChoice = !anotherMode && (!work || (!!eds.data && !rows.length));
+  const noChoice = !anotherMode && (!narrPath || (!!eds.data && !rows.length));
   // owned in this format: an audiobook in the library doesn't make the ebook owned (or the reverse)
   const available =
     bookMediaForFormat(b.mediaInfo, f)?.status === MediaStatus.AVAILABLE;
@@ -606,7 +616,10 @@ export default function BookDetail() {
       const fallback =
         audio && !exact
           ? rows.find((r) => r.selected && r.narrators?.length && pinnable(r))
-              ?.id || (await englishAudioEdition(work))
+              ?.id ||
+            (work
+              ? await englishAudioEdition(work)
+              : pickEnglishAudioEdition(eds.data?.editions ?? []))
           : undefined;
       await requestBook(
         bookId,
@@ -961,7 +974,7 @@ export default function BookDetail() {
                         )}
                   </p>
                 )}
-                {!work && (
+                {!narrPath && (
                   <p className="note">
                     {t(
                       'lumen.bookDetail.noNarratorDetails',
@@ -969,7 +982,7 @@ export default function BookDetail() {
                     )}
                   </p>
                 )}
-                {work && !eds.data && !eds.error && (
+                {narrPath && !eds.data && !eds.error && (
                   <p className="note">
                     {t(
                       'lumen.bookDetail.lookingUpRecordings',

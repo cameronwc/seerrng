@@ -643,34 +643,65 @@ const englishLang = (l?: string) => !l || /^(en|eng|english)$/i.test(l);
 // work as foreignBookId alongside the search term
 export const audiobookEditionsPath = (workId: string) =>
   `/editions/book?format=audiobook&term=${encodeURIComponent('work:' + workId)}&foreignBookId=${encodeURIComponent('hc:' + workId)}`;
+/**
+ * Recordings of a book with no Hardcover work id (an Open Library work): SeerrNG looks the
+ * title up in the audiobook service, as a request for it does, and keeps only listings with
+ * this title and author. Null when there is no title to look up.
+ */
+export const audiobookEditionsByTitlePath = (book: {
+  title?: string | null;
+  author?: string | null;
+  mediaId?: number | null;
+}) => {
+  const title = book.title?.trim();
+  if (!title || title.length > 256) return null;
+  const params = new URLSearchParams({
+    format: 'audiobook',
+    term: title,
+    title,
+  });
+  const author = book.author?.trim();
+  if (author && author.length <= 256) params.set('author', author);
+  // already requested or in the library: the service's own list says what it holds
+  if (book.mediaId && Number.isSafeInteger(book.mediaId) && book.mediaId > 0)
+    params.set('mediaId', String(book.mediaId));
+  return `/editions/book?${params}`;
+};
+type AudioEditionChoice = {
+  id: string;
+  language?: string;
+  narrators?: string[] | null;
+  selected?: boolean;
+  durationSeconds?: number | null;
+  requestable?: boolean;
+};
+/** The English recording "any narrator" names: one already chosen, then one with a length. */
+export function pickEnglishAudioEdition(
+  editions: readonly AudioEditionChoice[]
+): string | undefined {
+  // copies SeerrNG can't pin come with an empty id; naming one would pin nothing
+  const en = editions.filter(
+    (e) =>
+      englishLang(e.language) &&
+      e.narrators?.length &&
+      e.id &&
+      e.requestable !== false
+  );
+  return (
+    en.find((e) => e.selected) ||
+    en.find((e) => e.durationSeconds) ||
+    en[0]
+  )?.id;
+}
 export async function englishAudioEdition(
   workId: string | null
 ): Promise<string | undefined> {
   if (!workId) return undefined;
   try {
     const d = await api<{
-      editions: {
-        id: string;
-        language?: string;
-        narrators?: string[] | null;
-        selected?: boolean;
-        durationSeconds?: number | null;
-        requestable?: boolean;
-      }[];
+      editions: AudioEditionChoice[];
     }>(audiobookEditionsPath(workId));
-    // copies SeerrNG can't pin come with an empty id; naming one would pin nothing
-    const en = d.editions.filter(
-      (e) =>
-        englishLang(e.language) &&
-        e.narrators?.length &&
-        e.id &&
-        e.requestable !== false
-    );
-    return (
-      en.find((e) => e.selected) ||
-      en.find((e) => e.durationSeconds) ||
-      en[0]
-    )?.id;
+    return pickEnglishAudioEdition(d.editions);
   } catch {
     return undefined;
   }
