@@ -354,3 +354,44 @@ test('a recommended recording SeerrNG can only list without an id is not offered
   expect(sent[0].body).toMatchObject({ format: 'audiobook' });
   expect(sent[0].body).not.toHaveProperty('editionPolicy', 'only');
 });
+
+// An Open Library work has no Hardcover id: its recordings come from a title and author
+// lookup (the one its request makes), and a picked narrator is pinned like any other.
+test('an Open Library audiobook lists narrators from its title lookup', async ({
+  page,
+}) => {
+  const asked: URL[] = [];
+  page.on('request', (req) => {
+    const url = new URL(req.url());
+    if (url.pathname.endsWith('/api/v1/editions/book')) asked.push(url);
+  });
+  const sent = await fixtures(page, {
+    editions: [
+      ed('31877632', ['Edoardo Ballerini'], { durationSeconds: 54000 }),
+      ed('31747196', ['Susannah Harker']),
+    ],
+    source: 'lookup',
+    supportsAlongside: true,
+  });
+  await page.goto(testAppPath('/book/OL893415W?f=audio'));
+  await expect(row(page, 'Susannah Harker')).toBeVisible();
+  await expect(
+    page.getByText('This listing has no narrator details.')
+  ).toHaveCount(0);
+  const lookup = asked.at(-1);
+  expect(lookup?.searchParams.get('format')).toBe('audiobook');
+  expect(lookup?.searchParams.get('term')).toBe('Wool');
+  expect(lookup?.searchParams.get('title')).toBe('Wool');
+  expect(lookup?.searchParams.get('author')).toBe('Hugh Howey');
+
+  await row(page, 'Susannah Harker').click();
+  await requestButton(page).click();
+  await expect.poll(() => sent.length).toBe(1);
+  expect(sent[0].body).toMatchObject({
+    mediaType: 'book',
+    mediaId: 'OL893415W',
+    format: 'audiobook',
+    preferredEditionId: '31747196',
+    editionPolicy: 'only',
+  });
+});

@@ -194,6 +194,36 @@ test('uses the default destination and rejects ambiguous title matches', async (
   expect((await compareBookEditions(query)).editions).toHaveLength(0);
 });
 
+test('duplicate listings of one title and author pool their recordings', async () => {
+  const [first] = await fixture.lookup();
+  fixture.lookup.mockResolvedValue([
+    first,
+    {
+      ...first,
+      foreignBookId: 'duplicate-work',
+      editions: [
+        { foreignEditionId: 'audio-1', isEbook: false, narrators: ['Voice'] },
+        { foreignEditionId: 'audio-2', isEbook: false, narrators: ['Other'] },
+      ],
+    },
+    {
+      ...first,
+      foreignBookId: 'other-author',
+      author: { authorName: 'Someone Else' },
+      editions: [{ foreignEditionId: 'audio-3', isEbook: false }],
+    },
+  ]);
+  const ids = (
+    await compareBookEditions({
+      format: 'audiobook',
+      term: 'A Book',
+      title: 'A Book',
+      author: 'Author',
+    })
+  ).editions.map((item) => item.id);
+  expect(ids).toEqual(['audio-1', 'audio-2']);
+});
+
 test('a library copy stored with the bare work id still uses the library catalog', async () => {
   vi.spyOn(
     ReadarrAPI.prototype,

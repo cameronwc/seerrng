@@ -126,6 +126,20 @@ const compareLibraryEditions = async (
   return undefined;
 };
 
+const MAX_MERGED_LISTINGS = 5;
+
+/** Each edition once: duplicate listings of one work can carry the same recording. */
+const uniqueEditions = (editions: LookupEdition[]): LookupEdition[] => {
+  const seen = new Set<string>();
+  return editions.filter((edition) => {
+    const key = edition.foreignEditionId?.trim();
+    if (!key) return true;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};
+
 const compareBookEditionsUnfiltered = async (options: {
   mediaId?: number;
   bookId?: string;
@@ -227,7 +241,21 @@ const compareBookEditionsUnfiltered = async (options: {
         if (comparison) return comparison;
       }
     }
-    const editions = (match?.editions ?? []) as LookupEdition[];
+    // One book listed more than once by the metadata source (the same title by the same
+    // author): together those listings hold its recordings. Only a title lookup that also
+    // names the author merges them; a provider id names one work, and a title alone can
+    // belong to different books.
+    const duplicates =
+      !match && !foreignBookId && options.title && options.author
+        ? matches.slice(0, MAX_MERGED_LISTINGS)
+        : [];
+    const editions = uniqueEditions(
+      (match
+        ? (match.editions ?? [])
+        : duplicates.flatMap(
+            (entry) => entry.editions ?? []
+          )) as LookupEdition[]
+    );
     if (editions.length) {
       return {
         format: options.format,
